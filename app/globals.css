@@ -1,4 +1,7 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
   /* Real values are injected from site.config.json in app/layout.tsx */
@@ -7,6 +10,36 @@
   --muted: #8a857b;
   --accent: #b08d57;
   --accent-ink: #1b1712;
+
+  /* shadcn tokens (used by components/ui, e.g. the clothing rail) */
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--ink);
+  --color-border: color-mix(in oklab, var(--ink) 14%, transparent);
+  --color-ring: var(--accent);
+}
+
+/* Dark "boutique" scope for the hanger rail hero (also styles its detail dialog). */
+.rail-dark {
+  --color-background: var(--ink);
+  --color-foreground: var(--paper);
+  --color-muted-foreground: #a69c8a;
+  --color-card: var(--paper);
+  --color-card-foreground: var(--ink);
+  --color-border: color-mix(in oklab, var(--paper) 18%, transparent);
+  --color-ring: var(--accent);
+}
+
+@theme {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-card: #ffffff;
+  --color-card-foreground: var(--ink);
+  --color-border: color-mix(in oklab, var(--ink) 14%, transparent);
+  --color-ring: var(--accent);
 }
 
 @theme inline {

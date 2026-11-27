@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Banknote, RotateCcw, Truck } from "lucide-react";
-import { ProductRailGallery, type RailProduct } from "@/components/ui/product-rail-gallery";
+import type { GarmentKind } from "@/components/ui/product-rail-gallery";
+import { WinterRail, type WinterRailItem } from "@/components/store/winter-rail";
 import { ProductCard } from "@/components/store/product-card";
 import { Reveal } from "@/components/store/reveal";
 import { GarmentArt } from "@/components/store/garment-art";
@@ -27,16 +28,43 @@ export default async function HomePage() {
     getSettings(),
   ]);
 
-  const railSource = featured.length ? featured : latest;
-  const rail: RailProduct[] = railSource.map((p) => ({
+  // Map our garment types onto the rail's built-in illustrations.
+  // Trousers have no rail illustration, so they only appear when they have a photo.
+  const kindFor = (garment: string, name: string): GarmentKind | null => {
+    if (/parka|coat|overcoat/i.test(name)) return "coat";
+    switch (garment) {
+      case "puffer":
+      case "jacket":
+        return /hoodie/i.test(name) ? "hoodie" : "jacket";
+      case "hoodie":
+        return "hoodie";
+      case "sweatshirt":
+      case "knit":
+        return "knit";
+      case "tshirt":
+        return "tee";
+      default:
+        return null;
+    }
+  };
+  const railSource = (featured.length >= 4 ? featured : [...featured, ...latest.filter((p) => !featured.some((f) => f.id === p.id))]).filter(
+    (p) => p.images[0] || kindFor(p.garment, p.name),
+  );
+  const rail: WinterRailItem[] = railSource.slice(0, 10).map((p) => ({
     id: p.id,
     name: p.name,
-    tag: formatPrice(p.price),
-    href: `/product/${p.slug}`,
-    garment: p.garment,
+    description: p.description.length > 140 ? `${p.description.slice(0, 137)}…` : p.description,
+    kind: kindFor(p.garment, p.name) ?? "tee",
     color: p.color,
-    image: p.images[0] ?? null,
-    category: p.category?.name ?? null,
+    image: p.images[0] || undefined,
+    tag: formatPrice(p.price),
+    details: [
+      formatPrice(p.price),
+      ...(p.category ? [p.category.name] : []),
+      `${new Set(p.variants.map((v) => v.colorName)).size} colours`,
+      ...p.details.slice(0, 2),
+    ],
+    href: `/product/${p.slug}`,
   }));
 
   return (
@@ -59,15 +87,12 @@ export default async function HomePage() {
         </div>
         <div className="relative mt-14 sm:mt-16" data-testid="hanger-rail">
           {rail.length ? (
-            <ProductRailGallery products={rail} />
+            <div className="rail-dark">
+              <WinterRail items={rail} caption="Hover a piece to turn it · click to lift it and see the back" />
+            </div>
           ) : (
             <p className="pb-16 text-center text-paper/60">Add products in the admin panel to fill the rail.</p>
           )}
-        </div>
-        <div className="relative flex justify-center gap-3 pb-16 pt-6">
-          <Link href="/shop" className={buttonVariants({ variant: "accent", size: "lg" })}>
-            Shop the collection <ArrowRight className="h-4 w-4" />
-          </Link>
         </div>
       </section>
 

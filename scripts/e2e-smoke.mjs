@@ -20,11 +20,24 @@ const shot = (name, full = false) => page.screenshot({ path: `${OUT}/${name}.png
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 await page.waitForTimeout(1800);
 await shot("01-home");
-const railItem = page.locator('[data-testid="hanger-rail"] a').nth(2);
+const garments = page.locator('[data-testid="hanger-rail"] [data-garment]');
+log("rail garments:", await garments.count());
+const railItem = garments.nth(2);
 await railItem.hover();
-await page.waitForTimeout(1200);
+await page.waitForTimeout(1500);
+log("hovered garment turned to front:", (await railItem.getAttribute("data-front")) === "true", "| label:", await railItem.getAttribute("aria-label"));
+log("view-product link:", await page.locator('[data-testid="rail-view-product"]').innerText().catch(() => "none"));
 await shot("02-home-rail-hover");
 await shot("03-home-full", true);
+// click → detail view → product link
+await railItem.click();
+await page.waitForSelector('[role="dialog"]', { timeout: 5000 });
+await page.waitForTimeout(900);
+await shot("02b-home-rail-detail");
+await page.locator('[data-testid="rail-detail-link"]').click();
+await page.waitForURL(/\/product\//, { timeout: 10000, waitUntil: "commit" });
+log("detail link opened:", new URL(page.url()).pathname);
+await page.goto(BASE + "/", { waitUntil: "networkidle" });
 log("home ok");
 
 // Shop
@@ -153,7 +166,15 @@ const mob = await browser.newContext({ viewport: { width: 390, height: 844 }, is
 const mp = await mob.newPage();
 await mp.goto(BASE + "/", { waitUntil: "networkidle" });
 await mp.waitForTimeout(1500);
+await mp.locator('[data-testid="hanger-rail"]').scrollIntoViewIfNeeded();
+await mp.evaluate(() => window.scrollBy(0, -60));
+await mp.waitForTimeout(600);
 await mp.screenshot({ path: `${OUT}/14-mobile-home.png` });
+console.log("• mobile rail mode:", await mp.locator('[data-slot="clothing-rail-hero"]').getAttribute("data-mode"));
+await mp.locator('[data-testid="hanger-rail"] [data-garment][data-front]').first().tap().catch(() => {});
+await mp.waitForTimeout(1000);
+console.log("• mobile tap opened detail:", (await mp.locator('[role="dialog"]').count()) > 0);
+await mp.screenshot({ path: `${OUT}/14b-mobile-rail-detail.png` });
 await mp.goto(BASE + "/product/heavyweight-pullover-hoodie", { waitUntil: "networkidle" });
 await mp.waitForTimeout(800);
 await mp.screenshot({ path: `${OUT}/15-mobile-product.png`, fullPage: true });
