@@ -20,7 +20,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
   return (
     <>
       <Link href="/admin/customers" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Customers</Link>
-      <h1 className="font-serif text-4xl">{c.name}</h1>
+      <h1 className="text-2xl font-semibold tracking-tight sm:text-[28px]">{c.name}</h1>
       <p className="mt-1 text-sm text-muted">
         <a href={`tel:${c.phone}`}>{c.phone}</a> · <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="text-emerald-700 underline">WhatsApp</a>
         {c.email && <> · <a href={`mailto:${c.email}`}>{c.email}</a></>} · {c.address}, {c.city}

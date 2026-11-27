@@ -23,6 +23,7 @@ model Category {
   name        String
   slug        String    @unique
   description String    @default("")
+  image       String    @default("")
   sortOrder   Int       @default(0)
   products    Product[]
   createdAt   DateTime  @default(now())
@@ -149,4 +150,10 @@ model Setting {
   key       String   @id
   value     Json
   updatedAt DateTime @updatedAt
+}
+
+model Subscriber {
+  id        String   @id @default(cuid())
+  email     String   @unique
+  createdAt DateTime @default(now())
 }

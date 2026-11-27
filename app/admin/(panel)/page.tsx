@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle } from "lucide-react";
+import { AlertTriangle, Banknote, CalendarDays, ShoppingBag, TrendingUp } from "lucide-react";
 import { db } from "@/lib/db";
 import { formatPrice, site } from "@/lib/config";
 import { STATUS_LABEL, ORDER_STATUSES } from "@/lib/order-status";
@@ -47,20 +47,23 @@ export default async function Dashboard() {
   const aov = allTime._count ? Math.round((allTime._sum.total ?? 0) / allTime._count) : 0;
 
   const stats = [
-    { label: "Sales (30 days)", value: formatPrice(revenue30), sub: `${last30.length} orders` },
-    { label: "Today", value: formatPrice(todayAgg._sum.total ?? 0), sub: `${todayAgg._count} orders` },
-    { label: "Collected (delivered)", value: formatPrice(delivered._sum.total ?? 0), sub: "Cash received on delivery" },
-    { label: "Avg. order value", value: formatPrice(aov), sub: `${allTime._count} orders · ${customers} customers · ${products} live products` },
+    { label: "Sales (30 days)", icon: TrendingUp, value: formatPrice(revenue30), sub: `${last30.length} orders` },
+    { label: "Today", icon: CalendarDays, value: formatPrice(todayAgg._sum.total ?? 0), sub: `${todayAgg._count} orders` },
+    { label: "Collected (delivered)", icon: Banknote, value: formatPrice(delivered._sum.total ?? 0), sub: "Cash received on delivery" },
+    { label: "Avg. order value", icon: ShoppingBag, value: formatPrice(aov), sub: `${allTime._count} orders · ${customers} customers · ${products} live products` },
   ];
 
   return (
     <>
       <PageHeader title="Dashboard" description={`Welcome back. Here is how ${site.brand.name} is doing.`} />
-      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4" data-testid="admin-stats">
+      <div className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" data-testid="admin-stats">
         {stats.map((s) => (
-          <Card key={s.label}>
-            <p className="text-xs uppercase tracking-[0.14em] text-muted">{s.label}</p>
-            <p className="mt-2 text-2xl font-semibold">{s.value}</p>
+          <Card key={s.label} className="p-4 sm:p-6">
+            <div className="flex items-center justify-between">
+              <p className="text-xs font-medium text-ink/70 sm:text-sm">{s.label}</p>
+              <s.icon className="h-4 w-4 text-muted" />
+            </div>
+            <p className="mt-3 text-lg font-semibold tracking-tight tabular-nums sm:text-2xl">{s.value}</p>
             <p className="mt-1 text-xs text-muted">{s.sub}</p>
           </Card>
         ))}

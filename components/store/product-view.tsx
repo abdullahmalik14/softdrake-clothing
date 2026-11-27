@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, Minus, Plus, Truck, Banknote, RotateCcw } from "lucide-react";
+import { Minus, Plus } from "lucide-react";
+import Link from "next/link";
 import { toast } from "sonner";
 import { formatPrice, site } from "@/lib/config";
 import { useCart } from "@/lib/cart-store";
-import { Button } from "@/components/ui/button";
 import { ProductThumb } from "@/components/store/product-thumb";
 import { cn } from "@/lib/utils";
 
@@ -41,6 +41,8 @@ export function ProductView({ p }: { p: ProductViewData }) {
   const [size, setSize] = React.useState<string>("");
   const [qty, setQty] = React.useState(1);
   const [active, setActive] = React.useState(0);
+  const [openAcc, setOpenAcc] = React.useState<string | null>("details");
+  const scroller = React.useRef<HTMLDivElement>(null);
   const variant = sizes.find((v) => v.size === size);
   const hex = colors.find((c) => c.name === color)?.hex ?? p.color;
 
@@ -72,134 +74,209 @@ export function ProductView({ p }: { p: ProductViewData }) {
     toast.success(`${p.name} added to your bag`);
   }
 
+  const onSale = p.compareAtPrice != null && p.compareAtPrice > p.price;
+  const accordions = [
+    { id: "details", title: "Details & care", body: p.details.length ? <ul className="list-disc space-y-1.5 pl-4">{p.details.map((d) => <li key={d}>{d}</li>)}</ul> : <p>{p.description}</p> },
+    {
+      id: "delivery",
+      title: "Delivery & cash on delivery",
+      body: (
+        <p>
+          Pay in cash when your parcel arrives — no card needed. Shipping is {formatPrice(site.commerce.shippingFee)}, free on orders over{" "}
+          {formatPrice(site.commerce.freeShippingThreshold)}. Every order gets a tracking page.
+        </p>
+      ),
+    },
+    { id: "returns", title: "Size exchange", body: <p>Wrong size? Message us within {site.commerce.returnDays} days of delivery and we will arrange an exchange.</p> },
+  ];
+
   return (
-    <div className="grid gap-10 lg:grid-cols-[1.2fr_1fr] lg:gap-16">
-      <div className="lg:sticky lg:top-28 lg:self-start">
-        <div className="relative overflow-hidden rounded-[1.75rem]">
-          <AnimatePresence mode="wait">
+    <div className="grid gap-8 lg:grid-cols-12 lg:gap-14">
+      {/* gallery */}
+      <div className="lg:col-span-7">
+        {/* mobile: swipe carousel */}
+        <div className="relative -mx-5 sm:-mx-10 lg:hidden">
+          <div
+            ref={scroller}
+            className="no-scrollbar flex snap-x snap-mandatory overflow-x-auto"
+            onScroll={(e) => {
+              const el = e.currentTarget;
+              setActive(Math.round(el.scrollLeft / el.clientWidth));
+            }}
+          >
+            {slides.map((s, i) => (
+              <div key={s.key} className="w-full shrink-0 snap-center" style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}>
+                <ProductThumb image={s.image} garment={p.garment} color={hex} name={p.name} className="aspect-[4/5]" sizes="100vw" priority={i === 0} artClassName="p-[16%]" />
+              </div>
+            ))}
+          </div>
+          {slides.length > 1 && (
+            <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 gap-1.5">
+              {slides.map((s, i) => (
+                <button
+                  key={s.key}
+                  aria-label={`Image ${i + 1}`}
+                  onClick={() => scroller.current?.scrollTo({ left: i * scroller.current.clientWidth, behavior: "smooth" })}
+                  className={cn("h-1 rounded-full bg-ink transition-all duration-500", active === i ? "w-6" : "w-1.5 opacity-30")}
+                />
+              ))}
+            </div>
+          )}
+        </div>
+        {/* desktop: editorial stack */}
+        <div className="hidden gap-2 lg:grid lg:grid-cols-2">
+          {slides.map((s, i) => (
             <motion.div
-              key={`${slides[active]?.key}-${hex}`}
-              initial={{ opacity: 0, scale: 1.04 }}
-              animate={{ opacity: 1, scale: 1 }}
-              exit={{ opacity: 0, scale: 0.98 }}
-              transition={{ duration: 0.45 }}
+              key={`${s.key}-${hex}`}
+              initial={{ opacity: 0, y: 24 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className={cn("group overflow-hidden", i === 0 && "col-span-2")}
+              style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}
             >
               <ProductThumb
-                image={slides[active]?.image}
+                image={s.image}
                 garment={p.garment}
                 color={hex}
                 name={p.name}
-                className="aspect-[4/5]"
+                className={i === 0 ? "aspect-[4/5]" : "aspect-[3/4]"}
+                sizes={i === 0 ? "58vw" : "29vw"}
+                priority={i === 0}
+                imgClassName="transition-transform duration-[1.6s] ease-luxe group-hover:scale-[1.04]"
                 artClassName="p-[16%]"
               />
             </motion.div>
-          </AnimatePresence>
+          ))}
         </div>
-        {slides.length > 1 && (
-          <div className="mt-4 grid grid-cols-4 gap-3">
-            {slides.map((s, i) => (
-              <button
-                key={s.key}
-                onClick={() => setActive(i)}
-                className={cn("overflow-hidden rounded-xl ring-offset-2 ring-offset-paper transition", active === i ? "ring-2 ring-ink" : "opacity-70 hover:opacity-100")}
-                aria-label={`Image ${i + 1}`}
-              >
-                <div style={{ transform: `rotate(${s.rotate}deg)` }}>
-                  <ProductThumb image={s.image} garment={p.garment} color={hex} name={p.name} className="aspect-square" />
-                </div>
-              </button>
-            ))}
-          </div>
-        )}
       </div>
 
-      <div>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-[color:var(--color-accent)]">{p.category}</p>
-        <h1 className="mt-3 font-serif text-4xl leading-tight sm:text-6xl">{p.name}</h1>
-        <div className="mt-4 flex items-baseline gap-3">
-          <span className="text-2xl font-semibold">{formatPrice(p.price)}</span>
-          {p.compareAtPrice && p.compareAtPrice > p.price && <span className="text-muted line-through">{formatPrice(p.compareAtPrice)}</span>}
-        </div>
-        <p className="mt-6 leading-relaxed text-ink/80">{p.description}</p>
-
-        <div className="mt-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em]">
-            Colour <span className="ml-2 font-normal normal-case tracking-normal text-muted">{color}</span>
+      {/* info */}
+      <div className="lg:col-span-5">
+        <div className="lg:sticky lg:top-[104px]">
+          <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted" aria-label="Breadcrumb">
+            <Link href="/shop" className="hover:text-ink">Shop</Link>
+            {p.category && (
+              <>
+                <span>/</span>
+                <span>{p.category}</span>
+              </>
+            )}
+          </nav>
+          <h1 className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.75rem)] leading-[0.98]">{p.name}</h1>
+          <div className="mt-4 flex items-baseline gap-3 text-lg">
+            <span className={cn(onSale && "text-accent")}>{formatPrice(p.price)}</span>
+            {onSale && <span className="text-sm text-muted line-through">{formatPrice(p.compareAtPrice!)}</span>}
+            <span className="ml-auto text-[11px] uppercase tracking-[0.16em] text-muted">Cash on delivery</span>
           </div>
-          <div className="mt-3 flex gap-3">
-            {colors.map((c) => (
-              <button
-                key={c.name}
-                onClick={() => {
-                  setColor(c.name);
-                  setSize("");
-                }}
-                aria-label={c.name}
-                className={cn("h-9 w-9 rounded-full border border-ink/20 ring-offset-2 ring-offset-paper transition", color === c.name && "ring-2 ring-ink")}
-                style={{ background: c.hex }}
-              />
-            ))}
-          </div>
-        </div>
+          <p className="mt-6 text-[15px] leading-relaxed text-ink/75">{p.description}</p>
 
-        <div className="mt-8">
-          <div className="text-xs font-semibold uppercase tracking-[0.18em]">Size</div>
-          <div className="mt-3 flex flex-wrap gap-2">
-            {sizes.map((v) => (
-              <button
-                key={v.id}
-                disabled={v.stock <= 0}
-                onClick={() => {
-                  setSize(v.size);
-                  setQty(1);
-                }}
-                data-testid={`size-${v.size}`}
-                className={cn(
-                  "relative h-11 min-w-14 rounded-full border px-4 text-sm font-medium transition",
-                  size === v.size ? "border-ink bg-ink text-paper" : "border-ink/20 hover:border-ink",
-                  v.stock <= 0 && "cursor-not-allowed text-muted line-through opacity-50",
-                )}
-              >
-                {v.size}
-              </button>
-            ))}
-          </div>
-          <p className="mt-2 h-5 text-xs text-muted">
-            {variant ? (variant.stock <= 5 ? `Only ${variant.stock} left in ${variant.size}` : "In stock — ready to ship") : ""}
-          </p>
-        </div>
-
-        <div className="mt-4 flex gap-3">
-          <div className="flex items-center rounded-full border border-ink/20">
-            <button className="p-3.5" aria-label="Decrease" onClick={() => setQty((q) => Math.max(1, q - 1))}>
-              <Minus className="h-4 w-4" />
-            </button>
-            <span className="w-6 text-center">{qty}</span>
-            <button className="p-3.5" aria-label="Increase" onClick={() => setQty((q) => Math.min(variant?.stock ?? 10, q + 1))}>
-              <Plus className="h-4 w-4" />
-            </button>
-          </div>
-          <Button size="lg" className="flex-1" onClick={onAdd} disabled={variant ? variant.stock <= 0 : false} data-testid="add-to-cart">
-            {variant && variant.stock <= 0 ? "Sold out" : "Add to bag"}
-          </Button>
-        </div>
-
-        <ul className="mt-8 space-y-3 rounded-2xl border border-ink/10 p-5 text-sm">
-          <li className="flex gap-3"><Banknote className="h-5 w-5 text-[color:var(--color-accent)]" /> Cash on delivery — pay when it arrives</li>
-          <li className="flex gap-3"><Truck className="h-5 w-5 text-[color:var(--color-accent)]" /> Free shipping over {formatPrice(site.commerce.freeShippingThreshold)}</li>
-          <li className="flex gap-3"><RotateCcw className="h-5 w-5 text-[color:var(--color-accent)]" /> {site.commerce.returnDays}-day size exchange</li>
-        </ul>
-
-        {p.details.length > 0 && (
-          <details className="group mt-6 border-t border-ink/10 pt-5" open>
-            <summary className="cursor-pointer list-none text-xs font-semibold uppercase tracking-[0.18em]">Details & care</summary>
-            <ul className="mt-4 space-y-2 text-sm text-ink/80">
-              {p.details.map((d) => (
-                <li key={d} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-[color:var(--color-accent)]" /> {d}</li>
+          <div className="mt-8 border-t border-ink/10 pt-6">
+            <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.14em]">
+              <span>Colour</span>
+              <span className="normal-case tracking-normal text-muted">{color}</span>
+            </div>
+            <div className="mt-3 flex gap-2.5">
+              {colors.map((c) => (
+                <button
+                  key={c.name}
+                  onClick={() => {
+                    setColor(c.name);
+                    setSize("");
+                  }}
+                  aria-label={c.name}
+                  className={cn("h-8 w-8 rounded-full ring-1 ring-ink/15 ring-offset-[3px] ring-offset-paper transition", color === c.name && "ring-ink")}
+                  style={{ background: c.hex }}
+                />
               ))}
-            </ul>
-          </details>
-        )}
+            </div>
+          </div>
+
+          <div className="mt-7">
+            <div className="flex items-center justify-between text-[12px] font-medium uppercase tracking-[0.14em]">
+              <span>Size</span>
+              <button className="normal-case tracking-normal text-muted underline-offset-4 hover:underline" onClick={() => setOpenAcc("returns")}>
+                Size exchange
+              </button>
+            </div>
+            <div className="mt-3 grid grid-cols-6 gap-1.5">
+              {sizes.map((v) => (
+                <button
+                  key={v.id}
+                  disabled={v.stock <= 0}
+                  onClick={() => {
+                    setSize(v.size);
+                    setQty(1);
+                  }}
+                  data-testid={`size-${v.size}`}
+                  className={cn(
+                    "h-12 border text-[13px] font-medium transition-colors duration-300",
+                    size === v.size ? "border-ink bg-ink text-paper" : "border-ink/15 hover:border-ink",
+                    v.stock <= 0 && "cursor-not-allowed border-ink/10 text-ink/30 line-through hover:border-ink/10",
+                  )}
+                >
+                  {v.size}
+                </button>
+              ))}
+            </div>
+            <p className="mt-2 h-5 text-xs text-muted" aria-live="polite">
+              {variant ? (variant.stock <= 5 ? `Only ${variant.stock} left in ${variant.size}` : "In stock — ships in 1–2 days") : "Select a size"}
+            </p>
+          </div>
+
+          <div className="mt-3 flex gap-2">
+            <div className="flex items-center border border-ink/15">
+              <button className="flex h-14 w-11 items-center justify-center" aria-label="Decrease" onClick={() => setQty((q) => Math.max(1, q - 1))}>
+                <Minus className="h-3.5 w-3.5" />
+              </button>
+              <span className="w-6 text-center text-sm tabular-nums">{qty}</span>
+              <button className="flex h-14 w-11 items-center justify-center" aria-label="Increase" onClick={() => setQty((q) => Math.min(variant?.stock ?? 10, q + 1))}>
+                <Plus className="h-3.5 w-3.5" />
+              </button>
+            </div>
+            <button
+              onClick={onAdd}
+              disabled={variant ? variant.stock <= 0 : false}
+              data-testid="add-to-cart"
+              className="group relative h-14 flex-1 overflow-hidden bg-ink text-[12px] font-medium uppercase tracking-[0.18em] text-paper disabled:opacity-50"
+            >
+              <span className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-700 ease-luxe group-hover:scale-x-100" />
+              <span className="relative">
+                {variant && variant.stock <= 0 ? "Sold out" : `Add to bag — ${formatPrice(p.price * qty)}`}
+              </span>
+            </button>
+          </div>
+
+          <div className="mt-8 border-t border-ink/10">
+            {accordions.map((a) => {
+              const isOpen = openAcc === a.id;
+              return (
+                <div key={a.id} className="border-b border-ink/10">
+                  <button
+                    onClick={() => setOpenAcc(isOpen ? null : a.id)}
+                    className="flex w-full items-center justify-between py-5 text-left text-[12px] font-medium uppercase tracking-[0.14em]"
+                    aria-expanded={isOpen}
+                  >
+                    {a.title}
+                    <Plus className={cn("h-4 w-4 transition-transform duration-500", isOpen && "rotate-45")} />
+                  </button>
+                  <AnimatePresence initial={false}>
+                    {isOpen && (
+                      <motion.div
+                        initial={{ height: 0, opacity: 0 }}
+                        animate={{ height: "auto", opacity: 1 }}
+                        exit={{ height: 0, opacity: 0 }}
+                        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
+                        className="overflow-hidden"
+                      >
+                        <div className="pb-6 text-sm leading-relaxed text-ink/75">{a.body}</div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );

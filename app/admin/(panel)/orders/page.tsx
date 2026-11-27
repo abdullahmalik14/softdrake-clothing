@@ -42,9 +42,9 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
     <>
       <PageHeader title="Orders" description="Confirm, pack, dispatch and track every order." />
       <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto">
-        <Link href={tab()} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold", !status ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>All · {total}</Link>
+        <Link href={tab()} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", !status ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>All · {total}</Link>
         {ORDER_STATUSES.map((s) => (
-          <Link key={s} href={tab(s)} className={cn("shrink-0 rounded-full border px-3 py-1.5 text-xs font-semibold", status === s ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>
+          <Link key={s} href={tab(s)} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", status === s ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>
             {STATUS_LABEL[s]} · {counts.find((c) => c.status === s)?._count ?? 0}
           </Link>
         ))}

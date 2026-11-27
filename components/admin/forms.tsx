@@ -56,7 +56,7 @@ export function SettingsForm({ settings }: { settings: { shippingFee: number; fr
         <div><Label>Shipping fee</Label><Input name="shippingFee" type="number" min={0} defaultValue={settings.shippingFee} /></div>
         <div><Label>Free shipping from</Label><Input name="freeShippingThreshold" type="number" min={0} defaultValue={settings.freeShippingThreshold} /></div>
       </div>
-      <div><Label>Announcement bar</Label><Input name="announcement" defaultValue={settings.announcement} placeholder="Leave empty to hide" /></div>
+      <div><Label>Announcement bar</Label><Input name="announcement" defaultValue={settings.announcement} placeholder="Empty = rotate messages from site.config.json · separate several with ·" /></div>
       <div><Label>New-order notification email</Label><Input name="notifyEmail" type="email" defaultValue={settings.notifyEmail} placeholder="Defaults to ADMIN_NOTIFY_EMAIL" /></div>
       <label className="flex items-center gap-2 text-sm"><Checkbox name="acceptingOrders" defaultChecked={settings.acceptingOrders} /> Accepting new orders</label>
       <Button type="submit" disabled={pending}>{pending && <Loader2 className="h-4 w-4 animate-spin" />} Save settings</Button>

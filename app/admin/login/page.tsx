@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/auth";
 import { site } from "@/lib/config";
@@ -10,14 +11,22 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/admin");
   return (
-    <div className="relative flex min-h-screen items-center justify-center overflow-hidden bg-ink px-5 text-paper grain">
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(50%_40%_at_50%_20%,rgba(176,141,87,0.3),transparent_70%)]" />
-      <div className="relative w-full max-w-sm">
-        <div className="text-center">
-          <div className="text-2xl font-extrabold tracking-[0.34em]">{site.brand.logoText}</div>
-          <div className="text-[10px] font-semibold tracking-[0.6em] text-[color:var(--color-accent)]">ADMIN</div>
+    <div className="admin grid min-h-screen bg-[#fafaf9] lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-ink lg:block">
+        <Image src={site.brand.editorialImage} alt="" fill sizes="50vw" className="object-cover opacity-80" priority />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+        <div className="absolute bottom-10 left-10 right-10 text-paper">
+          <p className="font-serif text-5xl leading-none">{site.brand.tagline}</p>
+          <p className="mt-4 text-sm text-paper/70">Orders, products and customers — one place.</p>
         </div>
-        <LoginForm />
+      </div>
+      <div className="flex items-center justify-center px-5 py-16">
+        <div className="w-full max-w-sm">
+          <div className="text-sm font-semibold tracking-[0.3em]">{site.brand.logoText}</div>
+          <h1 className="mt-8 text-2xl font-semibold tracking-tight">Sign in to admin</h1>
+          <p className="mt-1 text-sm text-muted">Use the admin email and password from your environment settings.</p>
+          <LoginForm />
+        </div>
       </div>
     </div>
   );

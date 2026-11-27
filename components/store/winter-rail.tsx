@@ -33,11 +33,37 @@ export function WinterRail({ items, caption }: { items: WinterRailItem[]; captio
     return () => mo.disconnect();
   }, []);
 
+  // The rail changes height a little as pieces are lifted / autoplay pauses.
+  // Hold the tallest height seen (per width) so content below never jumps.
+  const box = React.useRef<HTMLDivElement>(null);
+  React.useEffect(() => {
+    const el = box.current;
+    if (!el) return;
+    let width = 0;
+    let max = 0;
+    const ro = new ResizeObserver(() => {
+      const w = Math.round(el.clientWidth);
+      if (w !== width) {
+        width = w;
+        max = 0;
+        el.style.minHeight = "";
+      }
+      const h = Math.ceil((el.firstElementChild as HTMLElement | null)?.getBoundingClientRect().height ?? 0);
+      if (h > max) {
+        max = h;
+        el.style.minHeight = `${h}px`;
+      }
+    });
+    ro.observe(el);
+    if (el.firstElementChild) ro.observe(el.firstElementChild);
+    return () => ro.disconnect();
+  }, []);
+
   const current = active !== null ? items[active] : null;
   const opened = open !== null ? items[open] : null;
 
   return (
-    <>
+    <div ref={box}>
       <ClothingRailHero
         ref={ref}
         items={items}
@@ -49,13 +75,13 @@ export function WinterRail({ items, caption }: { items: WinterRailItem[]; captio
         labels={{ front: "Front", back: "Back", close: "Close", show: "Show" }}
         className="bg-transparent!"
         action={
-          <div className="flex flex-wrap items-center justify-center gap-3">
+          <div className="flex min-h-[7.75rem] flex-wrap content-start items-start justify-center gap-3 sm:min-h-14">
             {current ? (
-              <Link href={current.href} className={buttonVariants({ variant: "accent", size: "lg" })} data-testid="rail-view-product">
+              <Link href={current.href} className={buttonVariants({ size: "lg", className: "bg-paper text-ink hover:bg-paper/85" })} data-testid="rail-view-product">
                 View {current.name.split(" · ")[0]} · {current.tag} <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : null}
-            <Link href="/shop" className={buttonVariants({ variant: current ? "outline" : "accent", size: "lg", className: current ? "border-paper/30 text-paper hover:bg-paper hover:text-ink" : "" })}>
+            <Link href="/shop" className={buttonVariants({ variant: current ? "outline" : "accent", size: "lg", className: current ? "border-paper/30 text-paper hover:bg-paper hover:text-ink" : "bg-paper text-ink hover:bg-paper/85" })}>
               Shop the collection <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
@@ -74,6 +100,6 @@ export function WinterRail({ items, caption }: { items: WinterRailItem[]; captio
           </div>,
           document.body,
         )}
-    </>
+    </div>
   );
 }

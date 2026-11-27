@@ -8,15 +8,15 @@ export function RevenueChart({ data, currency }: { data: { day: string; revenue:
       <AreaChart data={data} margin={{ left: 0, right: 8, top: 8 }}>
         <defs>
           <linearGradient id="rev" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor="var(--accent)" stopOpacity={0.45} />
-            <stop offset="100%" stopColor="var(--accent)" stopOpacity={0} />
+            <stop offset="0%" stopColor="var(--ink)" stopOpacity={0.18} />
+            <stop offset="100%" stopColor="var(--ink)" stopOpacity={0} />
           </linearGradient>
         </defs>
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
         <XAxis dataKey="day" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
         <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={60} />
         <Tooltip formatter={(v) => [`${currency} ${Number(v).toLocaleString()}`, "Revenue"]} contentStyle={{ borderRadius: 12, border: "1px solid rgba(0,0,0,0.08)" }} />
-        <Area type="monotone" dataKey="revenue" stroke="var(--accent)" strokeWidth={2} fill="url(#rev)" />
+        <Area type="monotone" dataKey="revenue" stroke="var(--ink)" strokeWidth={2} fill="url(#rev)" />
       </AreaChart>
     </ResponsiveContainer>
   );

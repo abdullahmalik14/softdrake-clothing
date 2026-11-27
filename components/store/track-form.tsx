@@ -18,7 +18,7 @@ export function TrackForm({ defaultOrder }: { defaultOrder?: string }) {
   }
   return (
     <>
-      <form onSubmit={onSubmit} className="mt-10 grid max-w-3xl gap-4 rounded-3xl border border-ink/10 bg-white/70 p-7 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
+      <form onSubmit={onSubmit} className="mt-10 grid max-w-3xl gap-4 border border-ink/10 bg-white/50 p-6 sm:p-8 sm:grid-cols-[1fr_1fr_auto] sm:items-end">
         <div>
           <Label htmlFor="order">Order number</Label>
           <Input id="order" name="order" defaultValue={defaultOrder} placeholder="SDC-123456" required />

@@ -6,9 +6,21 @@
     "logoSubText": "CLOTHING",
     "tagline": "Winter, tailored for the city.",
     "description": "Premium winter wear — jackets, hoodies, sweatshirts, knitwear, tees and trousers. Cash on delivery nationwide.",
-    "heroTitle": "The Winter Rail",
-    "heroSubtitle": "Brush along the rail, tap a piece to turn it, lift it to see the back. Every garment here is live from our store.",
-    "orderPrefix": "SDC"
+    "heroTitle": "Built for the cold.",
+    "heroSubtitle": "Heavyweight fleece, quilted shells and soft knits — cut clean, made to be lived in. Cash on delivery nationwide.",
+    "orderPrefix": "SDC",
+    "announcements": [
+      "Free shipping on orders over Rs. 7,500",
+      "Cash on delivery nationwide",
+      "7-day easy size exchange"
+    ],
+    "heroImage": "https://images.pexels.com/photos/7026420/pexels-photo-7026420.jpeg?auto=compress&cs=tinysrgb&w=2400",
+    "editorialImage": "https://images.pexels.com/photos/7026421/pexels-photo-7026421.jpeg?auto=compress&cs=tinysrgb&w=1600",
+    "lookbook": [
+      "https://images.unsplash.com/photo-1552374196-1ab2a1c593e8?auto=format&fit=crop&w=1200&q=80",
+      "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "https://images.unsplash.com/photo-1495121605193-b116b5b9c5fe?auto=format&fit=crop&w=1200&q=80"
+    ]
   },
   "contact": {
     "email": "hello@softdrake.com",
@@ -42,11 +54,12 @@
     "timeZone": "Asia/Karachi"
   },
   "theme": {
-    "ink": "#111110",
-    "paper": "#f4f1ea",
-    "muted": "#8a857b",
-    "accent": "#b08d57",
-    "accentInk": "#1b1712"
+    "ink": "#0f0f0e",
+    "paper": "#f6f4ef",
+    "stone": "#ebe7df",
+    "muted": "#7a756c",
+    "accent": "#9a7a52",
+    "accentInk": "#fbf8f2"
   },
   "seo": {
     "title": "SoftDrake Clothing — Premium Winter Wear",

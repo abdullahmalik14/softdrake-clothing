@@ -5,6 +5,17 @@ const nextConfig: NextConfig = {
   // classic dynamic rendering model instead of Cache Components.
   cacheComponents: false,
   poweredByHeader: false,
+  images: {
+    formats: ["image/avif", "image/webp"],
+    // Only for sandboxes whose DNS maps public hosts to private IPs. Leave unset on Vercel.
+    dangerouslyAllowLocalIP: process.env.NEXT_IMAGE_ALLOW_LOCAL_IP === "1",
+    remotePatterns: [
+      { protocol: "https", hostname: "images.unsplash.com" },
+      { protocol: "https", hostname: "images.pexels.com" },
+      { protocol: "https", hostname: "res.cloudinary.com" },
+      { protocol: "https", hostname: "*.supabase.co" },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {

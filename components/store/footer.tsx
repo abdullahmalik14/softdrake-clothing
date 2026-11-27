@@ -1,50 +1,70 @@
 import Link from "next/link";
 import { site } from "@/lib/config";
+import { NewsletterForm } from "@/components/store/newsletter-form";
+
+const SOCIAL_LABEL: Record<string, string> = { instagram: "Instagram", facebook: "Facebook", tiktok: "TikTok", x: "X", youtube: "YouTube", pinterest: "Pinterest" };
 
 export function Footer({ categories }: { categories: { name: string; slug: string }[] }) {
   const socials = Object.entries(site.social).filter(([, url]) => url);
+  const linkCls = "text-paper/70 transition-colors hover:text-paper";
   return (
-    <footer className="relative mt-24 overflow-hidden bg-ink text-paper grain">
-      <div className="mx-auto grid max-w-7xl gap-12 px-5 py-16 sm:px-8 md:grid-cols-4">
-        <div className="md:col-span-2">
-          <div className="text-2xl font-extrabold tracking-[0.34em]">{site.brand.logoText}</div>
-          <div className="text-[10px] font-semibold tracking-[0.6em] text-[color:var(--color-accent)]">{site.brand.logoSubText}</div>
-          <p className="mt-6 max-w-sm font-serif text-2xl italic text-paper/80">{site.brand.tagline}</p>
-          <p className="mt-4 max-w-sm text-sm text-paper/60">{site.brand.description}</p>
-        </div>
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-paper/50">Shop</h3>
-          <ul className="mt-4 space-y-2 text-sm">
-            <li><Link href="/shop" className="hover:text-[color:var(--color-accent)]">All products</Link></li>
-            {categories.map((c) => (
-              <li key={c.slug}>
-                <Link href={`/shop?category=${c.slug}`} className="hover:text-[color:var(--color-accent)]">{c.name}</Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-        <div>
-          <h3 className="text-xs font-semibold uppercase tracking-[0.2em] text-paper/50">Help</h3>
-          <ul className="mt-4 space-y-2 text-sm text-paper/80">
-            <li><Link href="/track" className="hover:text-[color:var(--color-accent)]">Track your order</Link></li>
-            <li>{site.contact.phone}</li>
-            <li><a href={`mailto:${site.contact.email}`} className="hover:text-[color:var(--color-accent)]">{site.contact.email}</a></li>
-            <li>{site.contact.hours}</li>
-            <li>{site.commerce.returnDays}-day easy returns</li>
-          </ul>
-          {socials.length > 0 && (
-            <div className="mt-6 flex flex-wrap gap-3 text-xs uppercase tracking-[0.18em]">
-              {socials.map(([name, url]) => (
-                <a key={name} href={url} target="_blank" rel="noreferrer" className="rounded-full border border-paper/20 px-3 py-1.5 hover:border-[color:var(--color-accent)] hover:text-[color:var(--color-accent)]">
-                  {name}
-                </a>
-              ))}
+    <footer className="relative mt-28 bg-ink text-paper">
+      <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10">
+        <div className="grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <p className="eyebrow text-paper/50">Newsletter</p>
+            <h2 className="mt-5 max-w-md font-serif text-4xl leading-[1.05] sm:text-5xl">First to know when the cold drops land.</h2>
+            <div className="mt-8 max-w-md">
+              <NewsletterForm />
             </div>
-          )}
+          </div>
+          <div className="grid grid-cols-2 gap-10 sm:grid-cols-3 lg:col-span-6 lg:col-start-7">
+            <div>
+              <h3 className="eyebrow text-paper/40">Shop</h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                <li><Link href="/shop" className={linkCls}>All products</Link></li>
+                {categories.map((c) => (
+                  <li key={c.slug}><Link href={`/shop?category=${c.slug}`} className={linkCls}>{c.name}</Link></li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="eyebrow text-paper/40">Help</h3>
+              <ul className="mt-5 space-y-3 text-sm">
+                <li><Link href="/track" className={linkCls}>Track your order</Link></li>
+                <li><span className="text-paper/70">Cash on delivery</span></li>
+                <li><span className="text-paper/70">{site.commerce.returnDays}-day size exchange</span></li>
+                <li><a href={`mailto:${site.contact.email}`} className={linkCls}>{site.contact.email}</a></li>
+                <li><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={linkCls}>{site.contact.phone}</a></li>
+              </ul>
+            </div>
+            <div className="col-span-2 sm:col-span-1">
+              <h3 className="eyebrow text-paper/40">Visit</h3>
+              <ul className="mt-5 space-y-3 text-sm text-paper/70">
+                <li>{site.contact.address}</li>
+                <li>{site.contact.hours}</li>
+              </ul>
+              {socials.length > 0 && (
+                <ul className="mt-6 space-y-3 text-sm">
+                  {socials.map(([name, url]) => (
+                    <li key={name}>
+                      <a href={url} target="_blank" rel="noreferrer" className={linkCls}>{SOCIAL_LABEL[name] ?? name} ↗</a>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
         </div>
       </div>
-      <div className="border-t border-paper/10 py-6 text-center text-xs text-paper/40">
-        © {new Date().getFullYear()} {site.brand.name}. All rights reserved.
+      <div className="mx-auto mt-20 max-w-[1400px] overflow-hidden px-5 sm:px-10">
+        <p className="select-none whitespace-nowrap text-center font-semibold leading-none tracking-[0.18em] text-paper/[0.07] text-[clamp(3rem,13vw,13rem)]" aria-hidden>
+          {site.brand.logoText}
+        </p>
+      </div>
+      <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-paper/10 px-5 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between sm:px-10">
+        <span>© {new Date().getFullYear()} {site.brand.name}. All rights reserved.</span>
+        <span>{site.brand.tagline}</span>
       </div>
     </footer>
   );

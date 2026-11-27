@@ -34,7 +34,7 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
 
   if (closed) {
     return (
-      <div className="flex items-start gap-4 rounded-2xl bg-rose-50 p-5 text-rose-900">
+      <div className="flex items-start gap-4 bg-rose-50 p-5 text-rose-900">
         <PackageX className="h-6 w-6 shrink-0" />
         <div>
           <div className="font-semibold">{STATUS_LABEL[order.status]}</div>
@@ -57,7 +57,7 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
               className={cn(
                 "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs",
                 done ? "border-ink bg-ink text-paper" : "border-ink/20 bg-paper text-muted",
-                current && "ring-4 ring-[color:var(--color-accent)]/30",
+                current && "ring-4 ring-ink/10",
               )}
             >
               {done ? <Check className="h-4 w-4" /> : i + 1}
@@ -89,9 +89,9 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
 export function OrderDetails({ order }: { order: OrderForView }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-      <div className="rounded-3xl border border-ink/10 bg-white/70 p-7">
+      <div className="border border-ink/10 bg-white/50 p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-3xl">Order status</h2>
+          <h2 className="font-serif text-[28px] leading-none">Order status</h2>
           <span className="text-sm text-muted">Placed {fmt(order.createdAt)}</span>
         </div>
         <div className="mt-6">
@@ -99,12 +99,12 @@ export function OrderDetails({ order }: { order: OrderForView }) {
         </div>
       </div>
       <aside className="space-y-6">
-        <div className="rounded-3xl border border-ink/10 bg-white/70 p-7">
+        <div className="border border-ink/10 bg-white/50 p-6 sm:p-8">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em]">Items</h3>
           <ul className="mt-4 space-y-4">
             {order.items.map((i) => (
               <li key={i.id} className="flex gap-3 text-sm">
-                <ProductThumb image={i.image || null} garment={i.garment} color={i.color} name={i.name} className="h-16 w-14 rounded-lg" />
+                <ProductThumb image={i.image || null} garment={i.garment} color={i.color} name={i.name} className="h-20 w-16" sizes="64px" />
                 <div className="flex-1">
                   <div className="font-medium">{i.name}</div>
                   <div className="text-muted">{i.colorName} · {i.size} × {i.quantity}</div>
@@ -119,7 +119,7 @@ export function OrderDetails({ order }: { order: OrderForView }) {
             <div className="flex justify-between font-semibold"><dt>Total ({order.paymentMethod === "COD" ? "Cash on Delivery" : order.paymentMethod})</dt><dd>{formatPrice(order.total)}</dd></div>
           </dl>
         </div>
-        <div className="rounded-3xl border border-ink/10 bg-white/70 p-7 text-sm">
+        <div className="border border-ink/10 bg-white/50 p-6 sm:p-8 text-sm">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em]">Delivering to</h3>
           <p className="mt-3 font-medium">{order.name}</p>
           <p className="text-muted">{order.address}, {order.city}</p>

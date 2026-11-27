@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const related = (await getProducts({ category: p.category?.slug, take: 5 })).filter((r) => r.id !== p.id).slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-14">
+    <div className="mx-auto max-w-[1400px] px-5 pt-0 sm:px-10 lg:pt-8">
       <ProductView
         p={{
           id: p.id,
@@ -36,9 +36,10 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
         }}
       />
       {related.length > 0 && (
-        <section className="mt-24">
-          <h2 className="font-serif text-4xl">You may also like</h2>
-          <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-10 lg:grid-cols-4">
+        <section className="mt-28">
+          <p className="eyebrow text-muted">Complete the look</p>
+          <h2 className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.75rem)] leading-none">You may also like</h2>
+          <div className="mt-10 grid grid-cols-2 gap-x-2 gap-y-10 sm:gap-x-3 lg:grid-cols-4">
             {related.map((r, i) => (
               <ProductCard key={r.id} p={toCard(r)} index={i} />
             ))}

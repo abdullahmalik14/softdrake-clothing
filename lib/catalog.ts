@@ -4,7 +4,7 @@ import { db } from "@/lib/db";
 
 export async function getCategories() {
   try {
-    return await db.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, name: true, slug: true, description: true } });
+    return await db.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, name: true, slug: true, description: true, image: true } });
   } catch (err) {
     console.error("[catalog] categories failed", err);
     return [];

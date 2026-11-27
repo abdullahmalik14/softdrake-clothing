@@ -13,7 +13,8 @@ export type StoreSettings = {
 export const DEFAULT_SETTINGS: StoreSettings = {
   shippingFee: site.commerce.shippingFee,
   freeShippingThreshold: site.commerce.freeShippingThreshold,
-  announcement: `Free shipping on orders over ${site.commerce.currencySymbol} ${site.commerce.freeShippingThreshold.toLocaleString("en")} · Cash on delivery nationwide`,
+  // Empty = rotate the announcements from site.config.json. Separate several with " · ".
+  announcement: "",
   notifyEmail: "",
   acceptingOrders: true,
 };

@@ -10,10 +10,10 @@ A full online store built with **Next.js 16 (App Router)**, **TypeScript**, **Ta
 ## Rename the brand — `site.config.json`
 
 Everything about the brand is in **one file**, `site.config.json`:
-name, logo text, tagline, hero text, contact email/phone, social links, currency, shipping fee, free-shipping amount, sizes, theme colours, time zone, order number prefix.
+name, logo text, tagline, hero text, hero / editorial / lookbook photos, rotating announcement messages, contact email/phone, social links (shown in the footer and mobile menu), currency, shipping fee, free-shipping amount, sizes, theme colours, time zone, order number prefix.
 Edit it, commit, and Vercel redeploys with the new name.
 
-Shipping fee, free-shipping amount, the top announcement bar and the order-notification email can also be changed live from **Admin → Settings** (these override the file).
+Shipping fee, free-shipping amount, the top announcement bar and the order-notification email can also be changed live from **Admin → Settings** (these override the file; leave the announcement empty to rotate the messages from the file). Newsletter sign-ups from the footer are listed in **Admin → Settings**.
 
 ## Run it on your computer
 
@@ -56,7 +56,11 @@ npm run dev                 # http://localhost:3000  — admin at /admin
 
 ## Product photos
 
-Each product can have image URLs (one per line in Admin → Products). Until you add photos, the store shows a built-in drawn garment (jacket, puffer, hoodie, sweatshirt, knit, t-shirt, trousers) in the product colour — that is what the sample products use. For photos, upload them anywhere public (e.g. Cloudinary, Supabase Storage, or the `public/` folder) and paste the links.
+Each product can have image URLs (one per line in Admin → Products). The first photo is the main one; the second shows when a shopper hovers the card. The sample products and categories use free-licence photos from Unsplash and Pexels. If a product has no photo, the store shows a drawn garment in the product colour.
+
+Photos go through Next.js image optimisation. Allowed hosts are set in `next.config.ts` (`images.remotePatterns`): `images.unsplash.com`, `images.pexels.com`, `res.cloudinary.com`, `*.supabase.co`. To use another host, add it there. Photos in the `public/` folder always work.
+
+`NEXT_IMAGE_ALLOW_LOCAL_IP=1` is only for sandboxes whose DNS points public sites at private IPs. Do not set it on Vercel.
 
 ## Adding online payments later
 
@@ -72,6 +76,7 @@ Checkout already goes through `lib/payments/index.ts`. Today only `COD` is enabl
 | `npm run db:migrate` | Create a new migration after editing `prisma/schema.prisma` |
 | `npm run db:deploy` | Apply migrations to a database |
 | `npm run db:seed` | Add / refresh sample products |
+| `node scripts/v2-shots.mjs` | Screenshots + checks every page at 375/768/1280/1440 for sideways scroll and layout shift (same env vars as below, plus `OUT`) |
 | `node scripts/e2e-smoke.mjs` | Browser test of the full flow (needs `npx playwright install chromium`; set `BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) |
 
 ## Folder guide

@@ -21,10 +21,10 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
   if (!order || !key || order.accessKey !== key) notFound();
 
   return (
-    <div className="mx-auto max-w-7xl px-5 pt-10 sm:px-8 sm:pt-14">
+    <div className="mx-auto max-w-[1400px] px-5 pt-10 sm:px-10 sm:pt-16">
       <Reveal>
-        <p className="text-[11px] font-semibold uppercase tracking-[0.4em] text-[color:var(--color-accent)]">Order {order.number}</p>
-        <h1 className="mt-3 font-serif text-5xl sm:text-7xl" data-testid="order-heading">
+        <p className="eyebrow text-muted">Order {order.number}</p>
+        <h1 className="mt-3 font-serif text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]" data-testid="order-heading">
           {isNew ? <>Thank you, {order.name.split(" ")[0]}.</> : "Your order"}
         </h1>
         {isNew && (

@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Cormorant_Garamond, Manrope } from "next/font/google";
+import { Instrument_Serif, Inter_Tight } from "next/font/google";
 import { Toaster } from "sonner";
 import { site } from "@/lib/config";
 import "./globals.css";
 
-const sans = Manrope({ variable: "--font-sans-face", subsets: ["latin"] });
-const serif = Cormorant_Garamond({ variable: "--font-serif-face", subsets: ["latin"], weight: ["400", "500", "600"], style: ["normal", "italic"] });
+const sans = Inter_Tight({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
+const serif = Instrument_Serif({ variable: "--font-serif-face", subsets: ["latin"], weight: "400", style: ["normal", "italic"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -23,6 +23,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "--muted": site.theme.muted,
     "--accent": site.theme.accent,
     "--accent-ink": site.theme.accentInk,
+    "--stone": site.theme.stone,
   } as CSSProperties;
   return (
     <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={vars}>

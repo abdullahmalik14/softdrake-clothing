@@ -37,9 +37,12 @@ export function CheckoutForm({
   const [formError, setFormError] = React.useState("");
   const [pending, startTransition] = React.useTransition();
 
+  // Wait for the persisted bag before drawing, so the page does not jump.
+  if (!hydrated) return <div className="min-h-[60vh]" aria-busy="true" />;
+
   if (hydrated && list.length === 0) {
     return (
-      <div className="py-24 text-center">
+      <div className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
         <p className="font-serif text-4xl">Your bag is empty</p>
         <Link href="/shop" className={buttonVariants({ className: "mt-8" })}>Shop now</Link>
       </div>
@@ -88,7 +91,7 @@ export function CheckoutForm({
     <form onSubmit={onSubmit} className="mt-10 grid gap-10 lg:grid-cols-[1fr_400px]" noValidate>
       <div className="space-y-10">
         <section>
-          <h2 className="font-serif text-3xl">Contact</h2>
+          <h2 className="font-serif text-[28px] leading-none">Contact</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             {field("name", "Full name", { autoComplete: "name", required: true })}
             {field("phone", "Phone (for delivery)", { autoComplete: "tel", inputMode: "tel", required: true, placeholder: "03xx xxxxxxx" })}
@@ -96,7 +99,7 @@ export function CheckoutForm({
           </div>
         </section>
         <section>
-          <h2 className="font-serif text-3xl">Delivery address</h2>
+          <h2 className="font-serif text-[28px] leading-none">Delivery address</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">{field("address", "Street address", { autoComplete: "street-address", required: true, placeholder: "House, street, area" })}</div>
             {field("city", "City", { autoComplete: "address-level2", required: true })}
@@ -109,12 +112,12 @@ export function CheckoutForm({
           </div>
         </section>
         <section>
-          <h2 className="font-serif text-3xl">Payment</h2>
+          <h2 className="font-serif text-[28px] leading-none">Payment</h2>
           <div className="mt-5 space-y-3">
             {methods.map((m) => (
-              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition", method === m.id ? "border-ink bg-white" : "border-ink/15")}>
+              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 border p-5 transition", method === m.id ? "border-ink bg-white" : "border-ink/15")}>
                 <input type="radio" name="paymentMethod" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} className="accent-[var(--color-ink)]" />
-                <Banknote className="h-6 w-6 text-[color:var(--color-accent)]" />
+                <Banknote className="h-6 w-6 text-ink/60" />
                 <div>
                   <div className="font-medium">{m.label}</div>
                   <div className="text-sm text-muted">{m.description}</div>
@@ -125,13 +128,13 @@ export function CheckoutForm({
         </section>
       </div>
 
-      <aside className="h-fit rounded-3xl border border-ink/10 bg-white/70 p-7 lg:sticky lg:top-28">
-        <h2 className="font-serif text-3xl">Order summary</h2>
+      <aside className="h-fit border border-ink/10 bg-white/50 p-6 sm:p-8 lg:sticky lg:top-[104px]">
+        <h2 className="font-serif text-[28px] leading-none">Order summary</h2>
         <ul className="mt-6 space-y-4">
           {list.map((i) => (
             <li key={i.variantId} className="flex gap-3">
               <div className="relative">
-                <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-16 w-14 rounded-lg" />
+                <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-20 w-16" sizes="64px" />
                 <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[10px] text-paper">{i.quantity}</span>
               </div>
               <div className="flex-1 text-sm">
@@ -147,8 +150,8 @@ export function CheckoutForm({
           <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd></div>
           <div className="flex justify-between border-t border-ink/10 pt-3 text-lg font-semibold"><dt>Total</dt><dd data-testid="checkout-total">{formatPrice(subtotal + shipping)}</dd></div>
         </dl>
-        {formError && <p className="mt-4 rounded-xl bg-rose-50 p-3 text-sm text-rose-700" role="alert">{formError}</p>}
-        {!acceptingOrders && <p className="mt-4 rounded-xl bg-amber-50 p-3 text-sm text-amber-800">We are not taking new orders right now.</p>}
+        {formError && <p className="mt-4 bg-rose-50 p-3 text-sm text-rose-700" role="alert">{formError}</p>}
+        {!acceptingOrders && <p className="mt-4 bg-amber-50 p-3 text-sm text-amber-800">We are not taking new orders right now.</p>}
         <Button type="submit" size="lg" className="mt-6 w-full" disabled={pending || !hydrated || !acceptingOrders} data-testid="place-order">
           {pending ? <Loader2 className="h-4 w-4 animate-spin" /> : <Lock className="h-4 w-4" />}
           {pending ? "Placing order…" : `Place order · ${formatPrice(subtotal + shipping)}`}
