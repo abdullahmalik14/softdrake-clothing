@@ -1,0 +1,61 @@
+{
+  "brand": {
+    "name": "SoftDrake Clothing",
+    "shortName": "SoftDrake",
+    "logoText": "SOFTDRAKE",
+    "logoSubText": "CLOTHING",
+    "tagline": "Winter, tailored for the city.",
+    "description": "Premium winter wear — jackets, hoodies, sweatshirts, knitwear, tees and trousers. Cash on delivery nationwide.",
+    "heroTitle": "The Winter Rail",
+    "heroSubtitle": "Hover a piece to see it move. Every garment on the rail is live from our store.",
+    "orderPrefix": "SDC"
+  },
+  "contact": {
+    "email": "hello@softdrake.com",
+    "phone": "+92 300 0000000",
+    "whatsapp": "+923000000000",
+    "address": "Karachi, Pakistan",
+    "hours": "Mon–Sat, 10am – 8pm"
+  },
+  "social": {
+    "instagram": "https://www.instagram.com/",
+    "facebook": "https://www.facebook.com/",
+    "tiktok": "",
+    "x": ""
+  },
+  "commerce": {
+    "currency": "PKR",
+    "currencySymbol": "Rs.",
+    "locale": "en-PK",
+    "shippingFee": 250,
+    "freeShippingThreshold": 7500,
+    "codEnabled": true,
+    "returnDays": 7,
+    "sizes": [
+      "XS",
+      "S",
+      "M",
+      "L",
+      "XL",
+      "XXL"
+    ],
+    "timeZone": "Asia/Karachi"
+  },
+  "theme": {
+    "ink": "#111110",
+    "paper": "#f4f1ea",
+    "muted": "#8a857b",
+    "accent": "#b08d57",
+    "accentInk": "#1b1712"
+  },
+  "seo": {
+    "title": "SoftDrake Clothing — Premium Winter Wear",
+    "keywords": [
+      "winter jackets",
+      "hoodies",
+      "sweatshirts",
+      "knitwear",
+      "trousers"
+    ]
+  }
+}
