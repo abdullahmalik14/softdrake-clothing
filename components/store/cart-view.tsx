@@ -36,7 +36,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
         <AnimatePresence initial={false}>
           {list.map((i) => (
             <motion.li key={i.variantId} layout exit={{ opacity: 0, height: 0 }} className="flex gap-5 py-6" data-testid="cart-line">
-              <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-40 w-30 shrink-0" sizes="120px" />
+              <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-40 w-30 shrink-0 rounded-2xl" sizes="120px" />
               <div className="flex flex-1 flex-col">
                 <div className="flex justify-between gap-3">
                   <div>
@@ -52,7 +52,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
                   </button>
                 </div>
                 <div className="mt-auto flex items-center justify-between">
-                  <div className="flex items-center border border-ink/15">
+                  <div className="flex items-center rounded-full border border-ink/25">
                     <button className="p-2.5" aria-label="Decrease" onClick={() => setQty(i.variantId, i.quantity - 1)}>
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -68,15 +68,15 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
           ))}
         </AnimatePresence>
       </ul>
-      <aside className="h-fit bg-stone p-6 sm:p-8 lg:sticky lg:top-[104px]">
+      <aside className="h-fit rounded-3xl bg-ink p-6 text-paper sm:p-8 lg:sticky lg:top-[104px]">
         <h2 className="font-serif text-[28px] leading-none">Summary</h2>
         <dl className="mt-6 space-y-3 text-sm">
-          <div className="flex justify-between"><dt className="text-muted">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
-          <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd></div>
-          <div className="flex justify-between border-t border-ink/15 pt-3 text-base font-semibold"><dt>Total</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
+          <div className="flex justify-between"><dt className="text-paper/70">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
+          <div className="flex justify-between"><dt className="text-paper/70">Shipping</dt><dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd></div>
+          <div className="flex justify-between border-t border-paper/20 pt-3 text-base font-semibold"><dt>Total</dt><dd>{formatPrice(subtotal + shipping)}</dd></div>
         </dl>
-        <p className="mt-4 text-xs text-muted">Payment: Cash on Delivery</p>
-        <Link href="/checkout" className={buttonVariants({ size: "lg", className: "mt-6 w-full" })} data-testid="cart-checkout">
+        <p className="mt-4 text-xs text-paper/70">Payment: Cash on Delivery</p>
+        <Link href="/checkout" className={buttonVariants({ variant: "accent", size: "lg", className: "mt-6 w-full" })} data-testid="cart-checkout">
           Proceed to checkout
         </Link>
       </aside>

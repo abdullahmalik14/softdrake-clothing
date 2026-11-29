@@ -44,7 +44,7 @@ export function ShopFilters({ categories, sizes, count }: { categories: { name: 
               onClick={() => update("category", c.slug || null)}
               className={cn(
                 "relative shrink-0 py-3.5 text-[12px] font-medium uppercase tracking-[0.14em] transition-colors",
-                active === c.slug ? "text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-px after:bg-ink" : "text-muted hover:text-ink",
+                active === c.slug ? "text-ink after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-ink" : "text-muted hover:text-ink",
               )}
             >
               {c.name}
@@ -67,7 +67,7 @@ export function ShopFilters({ categories, sizes, count }: { categories: { name: 
               Size{size ? `: ${size}` : ""} <ChevronDown className={cn("h-3.5 w-3.5 transition-transform", sizeOpen && "rotate-180")} />
             </button>
             {sizeOpen && (
-              <div className="absolute right-0 top-full mt-3 flex w-56 flex-wrap gap-1 border border-ink/10 bg-paper p-2 shadow-xl">
+              <div className="absolute right-0 top-full mt-3 flex w-56 flex-wrap gap-1 rounded-2xl border border-line bg-cream p-2 shadow-xl">
                 {sizes.map((s) => (
                   <button
                     key={s}
@@ -75,7 +75,7 @@ export function ShopFilters({ categories, sizes, count }: { categories: { name: 
                       update("size", size === s ? null : s);
                       setSizeOpen(false);
                     }}
-                    className={cn("h-9 min-w-10 border px-2 text-xs font-medium", size === s ? "border-ink bg-ink text-paper" : "border-ink/10 hover:border-ink")}
+                    className={cn("h-9 min-w-10 rounded-full border px-2 text-xs font-medium", size === s ? "border-ink bg-ink text-paper" : "border-ink/10 hover:border-ink")}
                   >
                     {s}
                   </button>

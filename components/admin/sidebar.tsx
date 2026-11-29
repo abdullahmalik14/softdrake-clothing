@@ -30,9 +30,9 @@ export function AdminSidebar({ brand, email, pendingCount }: { brand: string; em
   const content = (
     <div className="flex h-full flex-col">
       <div className="flex h-16 items-center gap-3 border-b border-ink/10 px-5">
-        <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-ink text-xs font-semibold text-paper">{brand.slice(0, 1)}</span>
+        <span className="flex h-8 w-8 items-center justify-center rounded-full bg-ink font-serif text-sm italic text-paper">{brand.slice(0, 1).toLowerCase()}</span>
         <div className="leading-tight">
-          <div className="text-sm font-semibold tracking-[0.18em]">{brand}</div>
+          <div className="font-serif text-lg italic leading-none">{brand.toLowerCase()}</div>
           <div className="text-[11px] text-muted">Admin · CRM</div>
         </div>
       </div>
@@ -77,8 +77,8 @@ export function AdminSidebar({ brand, email, pendingCount }: { brand: string; em
 
   return (
     <>
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink/10 bg-white lg:block">{content}</aside>
-      <div className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-ink/10 bg-white/90 px-3 backdrop-blur lg:hidden" data-testid="admin-topbar">
+      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 border-r border-ink/10 bg-cream lg:block">{content}</aside>
+      <div className="sticky top-0 z-30 flex h-14 items-center gap-3 border-b border-ink/10 bg-cream px-3 backdrop-blur lg:hidden" data-testid="admin-topbar">
         <button onClick={() => setOpen(true)} aria-label="Open admin menu" className="flex h-10 w-10 items-center justify-center rounded-lg border border-ink/10">
           <Menu className="h-4 w-4" />
         </button>
@@ -90,7 +90,7 @@ export function AdminSidebar({ brand, email, pendingCount }: { brand: string; em
           <div className="fixed inset-0 z-40 lg:hidden">
             <motion.div className="absolute inset-0 bg-ink/40 backdrop-blur-[2px]" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={() => setOpen(false)} />
             <motion.aside
-              className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-white shadow-2xl"
+              className="absolute inset-y-0 left-0 w-72 max-w-[85vw] bg-cream shadow-2xl"
               initial={{ x: "-100%" }}
               animate={{ x: 0 }}
               exit={{ x: "-100%" }}

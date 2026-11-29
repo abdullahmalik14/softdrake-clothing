@@ -54,12 +54,16 @@
     "timeZone": "Asia/Karachi"
   },
   "theme": {
-    "ink": "#0f0f0e",
-    "paper": "#f6f4ef",
-    "stone": "#ebe7df",
-    "muted": "#7a756c",
-    "accent": "#9a7a52",
-    "accentInk": "#fbf8f2"
+    "ink": "#1E3B2F",
+    "inkDeep": "#162C23",
+    "paper": "#F4ECD8",
+    "stone": "#ECE2CA",
+    "card": "#FAF5E8",
+    "line": "#D5CAB0",
+    "muted": "#557063",
+    "sage": "#3E5C4E",
+    "accent": "#1E3B2F",
+    "accentInk": "#F4ECD8"
   },
   "seo": {
     "title": "SoftDrake Clothing — Premium Winter Wear",

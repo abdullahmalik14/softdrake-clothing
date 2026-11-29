@@ -61,8 +61,8 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
         </div>
       </div>
       <div className="mx-auto mt-20 max-w-[1400px] overflow-hidden px-5 sm:px-10">
-        <p className="select-none whitespace-nowrap text-center font-semibold leading-none tracking-[0.18em] text-paper/[0.07] text-[clamp(3rem,13vw,13rem)]" aria-hidden>
-          {site.brand.logoText}
+        <p className="select-none whitespace-nowrap text-center font-serif italic leading-[0.9] tracking-[-0.04em] text-paper/[0.1] text-[clamp(4rem,19vw,19rem)]" aria-hidden>
+          {site.brand.shortName.toLowerCase()}
         </p>
       </div>
       <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-paper/10 px-5 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between sm:px-10">

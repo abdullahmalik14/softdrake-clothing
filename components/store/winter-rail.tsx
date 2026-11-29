@@ -77,11 +77,11 @@ export function WinterRail({ items, caption }: { items: WinterRailItem[]; captio
         action={
           <div className="flex min-h-[7.75rem] flex-wrap content-start items-start justify-center gap-3 sm:min-h-14">
             {current ? (
-              <Link href={current.href} className={buttonVariants({ size: "lg", className: "bg-paper text-ink hover:bg-paper/85" })} data-testid="rail-view-product">
+              <Link href={current.href} className={buttonVariants({ size: "lg" })} data-testid="rail-view-product">
                 View {current.name.split(" · ")[0]} · {current.tag} <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : null}
-            <Link href="/shop" className={buttonVariants({ variant: current ? "outline" : "accent", size: "lg", className: current ? "border-paper/30 text-paper hover:bg-paper hover:text-ink" : "bg-paper text-ink hover:bg-paper/85" })}>
+            <Link href="/shop" className={buttonVariants({ variant: current ? "outline" : "default", size: "lg" })}>
               Shop the collection <ArrowRight className="h-4 w-4" />
             </Link>
           </div>

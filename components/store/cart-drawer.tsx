@@ -42,7 +42,7 @@ export function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold: n
             {list.length > 0 && (
               <div className="border-b border-ink/10 px-6 py-4 text-xs">
                 {left > 0 ? <p>Add {formatPrice(left)} more for free shipping</p> : <p>Free shipping unlocked</p>}
-                <div className="mt-2 h-px overflow-hidden bg-ink/10">
+                <div className="mt-2 h-1 overflow-hidden rounded-full bg-ink/10">
                   <motion.div className="h-full bg-ink" initial={{ width: 0 }} animate={{ width: `${pct}%` }} />
                 </div>
               </div>
@@ -61,7 +61,7 @@ export function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold: n
                   <AnimatePresence initial={false}>
                     {list.map((i) => (
                       <motion.li key={i.variantId} layout exit={{ opacity: 0, x: 40 }} className="flex gap-4 py-5">
-                        <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-32 w-24 shrink-0" sizes="96px" />
+                        <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-32 w-24 shrink-0 rounded-2xl" sizes="96px" />
                         <div className="flex flex-1 flex-col">
                           <div className="flex justify-between gap-2">
                             <Link href={`/product/${i.slug}`} onClick={() => setOpen(false)} className="font-medium leading-snug">
@@ -75,7 +75,7 @@ export function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold: n
                             {i.colorName} · {i.size}
                           </p>
                           <div className="mt-auto flex items-center justify-between">
-                            <div className="flex items-center border border-ink/15">
+                            <div className="flex items-center rounded-full border border-ink/25">
                               <button className="flex h-9 w-9 items-center justify-center" aria-label="Decrease" onClick={() => setQty(i.variantId, i.quantity - 1)}>
                                 <Minus className="h-3 w-3" />
                               </button>

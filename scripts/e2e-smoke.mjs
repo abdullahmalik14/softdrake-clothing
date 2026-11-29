@@ -44,9 +44,9 @@ log("home ok");
 await page.goto(BASE + "/shop", { waitUntil: "networkidle" });
 await page.waitForTimeout(800);
 await shot("04-shop");
-await page.goto(BASE + "/shop?category=uppers", { waitUntil: "networkidle" });
-const uppers = await page.locator('[data-testid="product-card"]').count();
-log("uppers filter cards:", uppers);
+await page.goto(BASE + "/shop?category=hoodies", { waitUntil: "networkidle" });
+const hoodies = await page.locator('[data-testid="product-card"]').count();
+log("hoodies filter cards:", hoodies);
 
 // Product
 await page.locator('[data-testid="product-card"]').first().click();

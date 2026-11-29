@@ -26,16 +26,16 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
     <>
       <PageHeader title="Orders" description="Confirm, pack, dispatch and track every order." />
       <div className="no-scrollbar mb-4 flex gap-2 overflow-x-auto">
-        <Link href={tab()} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", !status ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>All · {total}</Link>
+        <Link href={tab()} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", !status ? "border-ink bg-ink text-paper" : "border-ink/15 bg-cream")}>All · {total}</Link>
         {ORDER_STATUSES.map((s) => (
-          <Link key={s} href={tab(s)} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", status === s ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>
+          <Link key={s} href={tab(s)} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", status === s ? "border-ink bg-ink text-paper" : "border-ink/15 bg-cream")}>
             {STATUS_LABEL[s]} · {counts.find((c) => c.status === s)?.count ?? 0}
           </Link>
         ))}
       </div>
       <form className="mb-4">
         {status && <input type="hidden" name="status" value={status} />}
-        <input name="q" defaultValue={q} placeholder="Search order #, name, phone, city, tracking…" className="h-11 w-full max-w-md rounded-full border border-ink/15 bg-white px-5 text-sm focus:border-ink focus:outline-none" />
+        <input name="q" defaultValue={q} placeholder="Search order #, name, phone, city, tracking…" className="h-11 w-full max-w-md rounded-full border border-ink/15 bg-cream px-5 text-sm focus:border-ink focus:outline-none" />
       </form>
       <Card className="overflow-x-auto p-0">
         <table className="w-full min-w-[760px] text-sm" data-testid="orders-table">

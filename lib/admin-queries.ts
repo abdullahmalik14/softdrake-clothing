@@ -266,7 +266,7 @@ export async function listCustomers(q = ""): Promise<CustomerListRow[]> {
   const { data, error } = await query;
   fail(error);
 
-  let rows = (data ?? []) as {
+  const rows = (data ?? []) as {
     id: string;
     name: string;
     phone: string;

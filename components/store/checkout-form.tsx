@@ -115,7 +115,7 @@ export function CheckoutForm({
           <h2 className="font-serif text-[28px] leading-none">Payment</h2>
           <div className="mt-5 space-y-3">
             {methods.map((m) => (
-              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 border p-5 transition", method === m.id ? "border-ink bg-white" : "border-ink/15")}>
+              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition", method === m.id ? "border-ink bg-cream" : "border-line")}>
                 <input type="radio" name="paymentMethod" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} className="accent-[var(--color-ink)]" />
                 <Banknote className="h-6 w-6 text-ink/60" />
                 <div>
@@ -128,7 +128,7 @@ export function CheckoutForm({
         </section>
       </div>
 
-      <aside className="h-fit border border-ink/10 bg-white/50 p-6 sm:p-8 lg:sticky lg:top-[104px]">
+      <aside className="h-fit rounded-3xl border border-line bg-cream p-6 sm:p-8 lg:sticky lg:top-[104px]">
         <h2 className="font-serif text-[28px] leading-none">Order summary</h2>
         <ul className="mt-6 space-y-4">
           {list.map((i) => (

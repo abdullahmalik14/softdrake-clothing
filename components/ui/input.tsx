@@ -2,7 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 
 const field =
-  "w-full rounded-none in-[.admin]:rounded-lg border border-ink/15 bg-white/60 px-4 text-sm text-ink placeholder:text-muted transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-accent/30 disabled:opacity-60";
+  "w-full rounded-2xl border border-line bg-cream px-4 text-sm text-ink placeholder:text-muted transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/15 disabled:opacity-60";
 
 export function Input({ className, ...props }: React.InputHTMLAttributes<HTMLInputElement>) {
   return <input className={cn(field, "h-12 in-[.admin]:h-10", className)} {...props} />;

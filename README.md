@@ -72,6 +72,7 @@ Checkout already goes through `lib/payments/index.ts`. Today only `COD` is enabl
 | `npm run build` | Production build |
 | `npm run lint` / `npm run typecheck` | Code checks |
 | `npm run db:seed` | Add / refresh sample products (after `supabase/schema.sql` has been run) |
+| `node scripts/v3-shots.mjs` | Screenshots of the scroll line-up hero (start / middle / end, desktop + mobile), shop, product and admin (same env vars, plus `OUT`) |
 | `node scripts/v2-shots.mjs` | Screenshots + checks every page at 375/768/1280/1440 for sideways scroll and layout shift (same env vars as below, plus `OUT`) |
 | `node scripts/e2e-smoke.mjs` | Browser test of the full flow (needs `npx playwright install chromium`; set `BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) |
 

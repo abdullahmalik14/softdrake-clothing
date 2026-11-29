@@ -11,7 +11,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
   const admin = await requireAdmin();
   const pendingCount = await countPendingOrders();
   return (
-    <div className="admin min-h-screen bg-[#fafaf9]">
+    <div className="admin min-h-screen bg-paper">
       <AdminSidebar brand={site.brand.logoText} email={admin.email} pendingCount={pendingCount} />
       <div className="lg:pl-64">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-8 sm:py-10">{children}</div>

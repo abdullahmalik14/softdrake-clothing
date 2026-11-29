@@ -140,7 +140,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={cn("group overflow-hidden", i === 0 && "col-span-2")}
+              className={cn("group overflow-hidden rounded-[2rem]", i === 0 && "col-span-2 rounded-t-[999px]")}
               style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}
             >
               <ProductThumb
@@ -173,7 +173,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
           </nav>
           <h1 className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.75rem)] leading-[0.98]">{p.name}</h1>
           <div className="mt-4 flex items-baseline gap-3 text-lg">
-            <span className={cn(onSale && "text-accent")}>{formatPrice(p.price)}</span>
+            <span className="font-semibold">{formatPrice(p.price)}</span>
             {onSale && <span className="text-sm text-muted line-through">{formatPrice(p.compareAtPrice!)}</span>}
             <span className="ml-auto text-[11px] uppercase tracking-[0.16em] text-muted">Cash on delivery</span>
           </div>
@@ -218,8 +218,8 @@ export function ProductView({ p }: { p: ProductViewData }) {
                   }}
                   data-testid={`size-${v.size}`}
                   className={cn(
-                    "h-12 border text-[13px] font-medium transition-colors duration-300",
-                    size === v.size ? "border-ink bg-ink text-paper" : "border-ink/15 hover:border-ink",
+                    "h-12 rounded-full border text-[13px] font-semibold transition-colors duration-300",
+                    size === v.size ? "border-ink bg-ink text-paper" : "border-line bg-cream hover:border-ink",
                     v.stock <= 0 && "cursor-not-allowed border-ink/10 text-ink/30 line-through hover:border-ink/10",
                   )}
                 >
@@ -233,7 +233,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
           </div>
 
           <div className="mt-3 flex gap-2">
-            <div className="flex items-center border border-ink/15">
+            <div className="flex items-center rounded-full border border-ink/30">
               <button className="flex h-14 w-11 items-center justify-center" aria-label="Decrease" onClick={() => setQty((q) => Math.max(1, q - 1))}>
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -246,9 +246,9 @@ export function ProductView({ p }: { p: ProductViewData }) {
               onClick={onAdd}
               disabled={variant ? variant.stock <= 0 : false}
               data-testid="add-to-cart"
-              className="group relative h-14 flex-1 overflow-hidden bg-ink text-[12px] font-medium uppercase tracking-[0.18em] text-paper disabled:opacity-50"
+              className="group relative h-14 flex-1 overflow-hidden rounded-full bg-ink text-[15px] font-semibold text-paper disabled:opacity-50"
             >
-              <span className="absolute inset-0 origin-left scale-x-0 bg-accent transition-transform duration-700 ease-luxe group-hover:scale-x-100" />
+              <span className="absolute inset-0 origin-left scale-x-0 bg-ink-deep transition-transform duration-700 ease-luxe group-hover:scale-x-100" />
               <span className="relative">
                 {variant && variant.stock <= 0 ? "Sold out" : `Add to bag — ${formatPrice(p.price * qty)}`}
               </span>

@@ -5,7 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ArrowUpRight, Menu, Search, X } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Menu, Search, ShoppingBag, User, X } from "lucide-react";
 import { site } from "@/lib/config";
 import { cartCount, useCart } from "@/lib/cart-store";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -32,7 +32,7 @@ function AnnouncementBar({ messages }: { messages: string[] }) {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: -14, opacity: 0 }}
           transition={{ duration: 0.5, ease: EASE }}
-          className="truncate text-[11px] font-medium uppercase tracking-[0.2em]"
+          className="truncate text-[12px] font-medium tracking-[0.04em]"
         >
           {messages[i]}
         </motion.p>
@@ -43,9 +43,9 @@ function AnnouncementBar({ messages }: { messages: string[] }) {
 
 function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("block text-center leading-none", className)} aria-label={`${site.brand.name} home`}>
-      <span className="block text-[17px] font-semibold tracking-[0.42em] sm:text-[19px]">{site.brand.logoText}</span>
-      <span className="mt-1 block text-[8.5px] font-medium tracking-[0.62em] opacity-70">{site.brand.logoSubText}</span>
+    <Link href="/" className={cn("block font-serif text-[26px] italic leading-none tracking-[-0.03em] sm:text-[30px]", className)} aria-label={`${site.brand.name} home`}>
+      {site.brand.shortName.toLowerCase()}
+      <span className="not-italic text-[0.55em] align-super">®</span>
     </Link>
   );
 }
@@ -67,7 +67,7 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
     <AnimatePresence>
       {open && (
         <>
-          <motion.div className="fixed inset-0 z-[60] bg-ink/40 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
+          <motion.div className="fixed inset-0 z-[60] bg-ink/45 backdrop-blur-sm" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} onClick={onClose} />
           <motion.div
             role="dialog"
             aria-label="Search"
@@ -129,7 +129,7 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
       transition={{ duration: 0.35, ease: EASE }}
-      className="absolute inset-x-0 top-full border-b border-ink/10 bg-paper text-ink shadow-[0_30px_60px_-30px_rgba(0,0,0,0.25)]"
+      className="absolute inset-x-0 top-full border-b border-ink/12 bg-paper text-ink shadow-[0_30px_60px_-30px_rgba(30,59,47,0.35)]"
       data-testid="mega-menu"
     >
       <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-10 py-10">
@@ -155,9 +155,9 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
           {features.map((c, i) => (
             <motion.div key={c.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, duration: 0.5, ease: EASE }}>
               <Link href={`/shop?category=${c.slug}`} onClick={onNavigate} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden bg-stone">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-3xl bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="22vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-[1.06]" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-paper">
                     <span className="font-serif text-2xl">{c.name}</span>
                     <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -217,9 +217,9 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
             </ul>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="no-scrollbar -mx-6 mt-8 flex gap-3 overflow-x-auto px-6">
               {categories.filter((c) => c.image).map((c) => (
-                <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden bg-stone">
+                <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-t-full rounded-b-2xl bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="144px" className="object-cover" />
-                  <span className="absolute inset-0 bg-gradient-to-t from-black/50 to-transparent" />
+                  <span className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
                   <span className="absolute bottom-3 left-3 text-sm font-medium text-paper">{c.name}</span>
                 </Link>
               ))}
@@ -253,7 +253,6 @@ export function Header({ categories, announcements }: { categories: NavCategory[
   const [mobile, setMobile] = React.useState(false);
   const [mega, setMega] = React.useState(false);
   const [search, setSearch] = React.useState(false);
-  const [hovered, setHovered] = React.useState(false);
   const closeTimer = React.useRef<ReturnType<typeof setTimeout> | null>(null);
   const items = useCart((s) => s.items);
   const setOpen = useCart((s) => s.setOpen);
@@ -274,7 +273,6 @@ export function Header({ categories, announcements }: { categories: NavCategory[
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const overHero = pathname === "/" && !scrolled && !mega && !hovered;
   const openMega = () => {
     if (closeTimer.current) clearTimeout(closeTimer.current);
     setMega(true);
@@ -284,61 +282,54 @@ export function Header({ categories, announcements }: { categories: NavCategory[
     closeTimer.current = setTimeout(() => setMega(false), 160);
   };
 
-  const navLink = "relative py-2 text-[13px] font-medium tracking-[0.04em] after:absolute after:inset-x-0 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-luxe hover:after:scale-x-100";
+  const navLink =
+    "relative py-2 text-[14px] font-medium text-ink/80 transition-colors hover:text-ink after:absolute after:inset-x-0 after:bottom-0.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-500 after:ease-luxe hover:after:scale-x-100";
 
   return (
     <>
       <AnnouncementBar messages={announcements} />
       <header
         className={cn(
-          "sticky top-0 z-50 transition-[background-color,color,border-color,backdrop-filter] duration-500 ease-luxe",
-          overHero ? "border-b border-transparent bg-transparent text-paper" : "border-b border-ink/10 bg-paper/85 text-ink backdrop-blur-xl backdrop-saturate-150",
+          "sticky top-0 z-50 border-b bg-paper/90 text-ink backdrop-blur-md transition-[border-color,box-shadow] duration-500",
+          scrolled || mega ? "border-ink/12 shadow-[0_10px_30px_-24px_rgba(30,59,47,0.45)]" : "border-ink/12",
         )}
-        onMouseEnter={() => setHovered(true)}
-        onMouseLeave={() => {
-          setHovered(false);
-          scheduleClose();
-        }}
+        onMouseLeave={scheduleClose}
         data-testid="site-header"
       >
-        <div className="mx-auto grid h-16 max-w-[1400px] grid-cols-[1fr_auto_1fr] items-center px-3 sm:px-6 lg:h-[72px] lg:px-10">
-          <div className="flex items-center">
-            <button className="flex h-12 w-12 items-center justify-center lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)} data-testid="mobile-menu-button">
-              <Menu className="h-[22px] w-[22px]" strokeWidth={1.5} />
+        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:px-10">
+          <Logo className="mr-auto lg:mr-0 lg:justify-self-start" />
+          <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
+            <Link href="/shop" className={navLink} onMouseEnter={scheduleClose}>Shop</Link>
+            <button
+              className={cn(navLink, mega && "text-ink after:scale-x-100")}
+              onMouseEnter={openMega}
+              onFocus={openMega}
+              onClick={() => setMega((m) => !m)}
+              aria-expanded={mega}
+              data-testid="mega-trigger"
+            >
+              Collections
             </button>
-            <button className="flex h-12 w-10 items-center justify-center lg:hidden" aria-label="Search" onClick={() => setSearch(true)}>
-              <Search className="h-5 w-5" strokeWidth={1.5} />
+            <Link href="/shop?sort=new" className={navLink} onMouseEnter={scheduleClose}>New in</Link>
+            <Link href="/about" className={navLink} onMouseEnter={scheduleClose}>The house</Link>
+            <Link href="/track" className={navLink} onMouseEnter={scheduleClose}>Track order</Link>
+          </nav>
+          <div className="flex items-center justify-end gap-1 sm:gap-2 lg:justify-self-end">
+            <button className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06]" aria-label="Search" onClick={() => setSearch(true)}>
+              <Search className="h-[19px] w-[19px]" strokeWidth={1.6} />
             </button>
-            <nav className="hidden items-center gap-8 lg:flex">
-              <button
-                className={cn(navLink, mega && "after:scale-x-100")}
-                onMouseEnter={openMega}
-                onFocus={openMega}
-                onClick={() => setMega((m) => !m)}
-                aria-expanded={mega}
-                data-testid="mega-trigger"
-              >
-                Shop
-              </button>
-              <Link href="/shop?sort=new" className={navLink} onMouseEnter={scheduleClose}>New in</Link>
-              <Link href="/shop?category=jackets" className={navLink} onMouseEnter={scheduleClose}>Outerwear</Link>
-              <Link href="/shop?category=knitwear" className={navLink} onMouseEnter={scheduleClose}>Knitwear</Link>
-              <Link href="/about" className={navLink} onMouseEnter={scheduleClose}>The house</Link>
-            </nav>
-          </div>
-          <Logo />
-          <div className="flex items-center justify-end gap-1 lg:gap-7">
-            <Link href="/track" className={cn(navLink, "hidden lg:block")}>Track order</Link>
-            <button className={cn(navLink, "hidden items-center gap-2 lg:flex")} onClick={() => setSearch(true)} aria-label="Search">
-              Search
-            </button>
-            <button aria-label={`Open bag, ${count} items`} onClick={() => setOpen(true)} className="relative flex h-12 items-center gap-2 px-2 lg:px-0" data-testid="cart-button">
-              <span className={cn(navLink, "hidden lg:inline")}>Bag</span>
-              <svg viewBox="0 0 24 24" className="h-[22px] w-[22px] lg:hidden" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden>
-                <path d="M5 8h14l-1.2 12H6.2L5 8Z" />
-                <path d="M9 8V6.5a3 3 0 0 1 6 0V8" />
-              </svg>
-              <span className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-full bg-current px-1.5">
+            <Link href="/track" className="hidden h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06] sm:flex" aria-label="Your orders">
+              <User className="h-[19px] w-[19px]" strokeWidth={1.6} />
+            </Link>
+            <button
+              aria-label={`Open cart, ${count} items`}
+              onClick={() => setOpen(true)}
+              className="ml-1 flex h-10 items-center gap-2 rounded-full border border-ink px-3.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper sm:px-4"
+              data-testid="cart-button"
+            >
+              <span className="hidden sm:inline">Cart</span>
+              <ShoppingBag className="h-4 w-4 sm:hidden" strokeWidth={1.7} />
+              <span className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-full bg-ink px-1.5 text-paper">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={count}
@@ -346,12 +337,15 @@ export function Header({ categories, announcements }: { categories: NavCategory[
                     animate={{ y: 0, opacity: 1 }}
                     exit={{ y: -10, opacity: 0 }}
                     transition={{ duration: 0.3 }}
-                    className={cn("text-[10px] font-semibold tabular-nums", overHero ? "text-ink" : "text-paper")}
+                    className="text-[10px] font-semibold tabular-nums"
                   >
                     {count}
                   </motion.span>
                 </AnimatePresence>
               </span>
+            </button>
+            <button className="flex h-10 w-10 items-center justify-center rounded-full lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)} data-testid="mobile-menu-button">
+              <Menu className="h-[22px] w-[22px]" strokeWidth={1.5} />
             </button>
           </div>
         </div>

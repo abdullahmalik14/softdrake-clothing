@@ -106,7 +106,7 @@ export function ProductForm({ product, categories, sizes }: { product?: ProductF
                     type="button"
                     key={s}
                     onClick={() => setGen((g) => ({ ...g, sizes: g.sizes.includes(s) ? g.sizes.filter((x) => x !== s) : [...g.sizes, s] }))}
-                    className={`h-9 min-w-9 rounded-full border px-2 text-xs ${gen.sizes.includes(s) ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white"}`}
+                    className={`h-9 min-w-9 rounded-full border px-2 text-xs ${gen.sizes.includes(s) ? "border-ink bg-ink text-paper" : "border-ink/15 bg-cream"}`}
                   >
                     {s}
                   </button>
@@ -174,7 +174,7 @@ export function ProductForm({ product, categories, sizes }: { product?: ProductF
                 <input id="color" name="color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-full rounded-xl border border-ink/15" />
               </div>
             </div>
-            <div className="rounded-xl bg-[#e9e4d9] p-3"><GarmentArt type={garment} color={color} /></div>
+            <div className="rounded-xl bg-stone p-3"><GarmentArt type={garment} color={color} /></div>
           </div>
         </Card>
         <Button type="submit" size="lg" className="w-full" disabled={pending} data-testid="product-save">

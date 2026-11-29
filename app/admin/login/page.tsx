@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/admin");
   return (
-    <div className="admin grid min-h-screen bg-[#fafaf9] lg:grid-cols-2">
+    <div className="admin grid min-h-screen bg-paper lg:grid-cols-2">
       <div className="relative hidden overflow-hidden bg-ink lg:block">
         <Image src={site.brand.editorialImage} alt="" fill sizes="50vw" className="object-cover opacity-80" priority />
         <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />

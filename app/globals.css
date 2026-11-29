@@ -5,28 +5,43 @@
 
 :root {
   /* Real values are injected from site.config.json in app/layout.tsx */
-  --ink: #111110;
-  --paper: #f4f1ea;
-  --muted: #8a857b;
-  --accent: #b08d57;
-  --accent-ink: #1b1712;
-  --stone: #ebe7df;
+  --ink: #1e3b2f; /* forest green — 30% */
+  --ink-deep: #162c23;
+  --paper: #f4ecd8; /* butter cream — 60% */
+  --stone: #ece2ca;
+  --card-cream: #faf5e8;
+  --line: #d5cab0;
+  --muted: #557063;
+  --sage: #3e5c4e;
+  --accent: #1e3b2f;
+  --accent-ink: #f4ecd8;
 
   /* shadcn tokens (used by components/ui, e.g. the clothing rail) */
   --color-background: var(--paper);
   --color-foreground: var(--ink);
   --color-muted-foreground: var(--muted);
-  --color-card: #ffffff;
+  --color-card: var(--card-cream);
   --color-card-foreground: var(--ink);
-  --color-border: color-mix(in oklab, var(--ink) 14%, transparent);
-  --color-ring: var(--accent);
+  --color-border: var(--line);
+  --color-ring: var(--ink);
 }
 
-/* Dark "boutique" scope for the hanger rail hero (also styles its detail dialog). */
+/* Cream scope for the hanger rail (also styles its detail dialog). */
+.rail-cream {
+  --color-background: var(--paper);
+  --color-foreground: var(--ink);
+  --color-muted-foreground: var(--muted);
+  --color-card: var(--card-cream);
+  --color-card-foreground: var(--ink);
+  --color-border: var(--line);
+  --color-ring: var(--ink);
+}
+
+/* Forest scope for the hanger rail hero (also styles its detail dialog). */
 .rail-dark {
   --color-background: var(--ink);
   --color-foreground: var(--paper);
-  --color-muted-foreground: #a69c8a;
+  --color-muted-foreground: color-mix(in oklab, var(--paper) 65%, var(--ink));
   --color-card: var(--paper);
   --color-card-foreground: var(--ink);
   --color-border: color-mix(in oklab, var(--paper) 18%, transparent);
@@ -37,10 +52,10 @@
   --color-background: var(--paper);
   --color-foreground: var(--ink);
   --color-muted-foreground: var(--muted);
-  --color-card: #ffffff;
+  --color-card: var(--card-cream);
   --color-card-foreground: var(--ink);
-  --color-border: color-mix(in oklab, var(--ink) 14%, transparent);
-  --color-ring: var(--accent);
+  --color-border: var(--line);
+  --color-ring: var(--ink);
 }
 
 @theme inline {
@@ -50,6 +65,10 @@
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-stone: var(--stone);
+  --color-ink-deep: var(--ink-deep);
+  --color-cream: var(--card-cream);
+  --color-line: var(--line);
+  --color-sage: var(--sage);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-sans-face);
   --font-serif: var(--font-serif-face);
@@ -73,7 +92,15 @@ body {
 }
 
 .font-serif {
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+  font-variation-settings: "opsz" 144, "SOFT" 50;
+}
+
+.font-serif em,
+em.font-serif,
+.serif-italic {
+  font-style: italic;
+  font-variation-settings: "opsz" 144, "SOFT" 100;
 }
 
 /* eyebrow / micro labels */
@@ -85,12 +112,12 @@ body {
 }
 
 /* Rail hero: blend into the page (drop the component's own lighter glow). */
-.rail-dark [data-slot="clothing-rail-hero"] > div.-z-10 {
+.rail-cream [data-slot="clothing-rail-hero"] > div.-z-10 {
   display: none;
 }
 
 /* Reserve room for the changing caption so autoplay never shifts the page. */
-.rail-dark [data-slot="clothing-rail-hero"] [id$="-caption"] {
+.rail-cream [data-slot="clothing-rail-hero"] [id$="-caption"] {
   min-height: 6.75rem;
 }
 
