@@ -126,7 +126,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
                   key={s.key}
                   aria-label={`Image ${i + 1}`}
                   onClick={() => scroller.current?.scrollTo({ left: i * scroller.current.clientWidth, behavior: "smooth" })}
-                  className={cn("h-1 rounded-full bg-ink transition-all duration-500", active === i ? "w-6" : "w-1.5 opacity-30")}
+                  className={cn("h-1 rounded-[2px] bg-ink transition-all duration-500", active === i ? "w-6" : "w-1.5 opacity-30")}
                 />
               ))}
             </div>
@@ -140,7 +140,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={cn("group overflow-hidden rounded-[2rem]", i === 0 && "col-span-2 rounded-t-[999px]")}
+              className={cn("group overflow-hidden rounded-[2px]", i === 0 && "col-span-2 rounded-[2px]")}
               style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}
             >
               <ProductThumb
@@ -218,7 +218,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
                   }}
                   data-testid={`size-${v.size}`}
                   className={cn(
-                    "h-12 rounded-full border text-[13px] font-semibold transition-colors duration-300",
+                    "h-12 rounded-[2px] border text-[13px] font-semibold transition-colors duration-300",
                     size === v.size ? "border-ink bg-ink text-paper" : "border-line bg-cream hover:border-ink",
                     v.stock <= 0 && "cursor-not-allowed border-ink/10 text-ink/30 line-through hover:border-ink/10",
                   )}
@@ -233,7 +233,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
           </div>
 
           <div className="mt-3 flex gap-2">
-            <div className="flex items-center rounded-full border border-ink/30">
+            <div className="flex items-center rounded-[2px] border border-ink/30">
               <button className="flex h-14 w-11 items-center justify-center" aria-label="Decrease" onClick={() => setQty((q) => Math.max(1, q - 1))}>
                 <Minus className="h-3.5 w-3.5" />
               </button>
@@ -246,7 +246,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
               onClick={onAdd}
               disabled={variant ? variant.stock <= 0 : false}
               data-testid="add-to-cart"
-              className="group relative h-14 flex-1 overflow-hidden rounded-full bg-ink text-[15px] font-semibold text-paper disabled:opacity-50"
+              className="group relative h-14 flex-1 overflow-hidden rounded-[2px] bg-ink text-[15px] font-semibold text-paper disabled:opacity-50"
             >
               <span className="absolute inset-0 origin-left scale-x-0 bg-ink-deep transition-transform duration-700 ease-luxe group-hover:scale-x-100" />
               <span className="relative">

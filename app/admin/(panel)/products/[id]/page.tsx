@@ -28,7 +28,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
           <ConfirmButton message="Delete this product? This cannot be undone.">Delete</ConfirmButton>
         </form>
       </PageHeader>
-      {saved && <p className="mb-6 rounded-xl bg-emerald-50 px-4 py-3 text-sm text-emerald-800" data-testid="saved-banner">Saved. Changes are live in the store.</p>}
+      {saved && <p className="mb-6 rounded-[2px] bg-emerald-50 px-4 py-3 text-sm text-emerald-800" data-testid="saved-banner">Saved. Changes are live in the store.</p>}
       <ProductForm
         key={product.updatedAt.toISOString()}
         categories={categories}

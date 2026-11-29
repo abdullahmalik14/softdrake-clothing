@@ -20,7 +20,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
         <Link href="/admin/products/new" className={buttonVariants()}><Plus className="h-4 w-4" /> New product</Link>
       </PageHeader>
       <form className="mb-4">
-        <input name="q" defaultValue={q} placeholder="Search products…" className="h-11 w-full max-w-md rounded-full border border-ink/15 bg-cream px-5 text-sm focus:border-ink focus:outline-none" />
+        <input name="q" defaultValue={q} placeholder="Search products…" className="h-11 w-full max-w-md rounded-[2px] border border-ink/15 bg-cream px-5 text-sm focus:border-ink focus:outline-none" />
       </form>
       <Card className="overflow-x-auto p-0">
         <table className="w-full min-w-[760px] text-sm">
@@ -34,7 +34,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
                 <tr key={p.id} className="border-t border-ink/5 hover:bg-ink/[0.02]">
                   <td className="px-6 py-3">
                     <Link href={`/admin/products/${p.id}`} className="flex items-center gap-3 font-medium hover:underline">
-                      <ProductThumb image={p.images[0]} garment={p.garment} color={p.color} name={p.name} className="h-12 w-10 rounded-lg" />
+                      <ProductThumb image={p.images[0]} garment={p.garment} color={p.color} name={p.name} className="h-12 w-10 rounded-[2px]" />
                       {p.name}
                     </Link>
                   </td>

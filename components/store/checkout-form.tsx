@@ -115,7 +115,7 @@ export function CheckoutForm({
           <h2 className="font-serif text-[28px] leading-none">Payment</h2>
           <div className="mt-5 space-y-3">
             {methods.map((m) => (
-              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 rounded-2xl border p-5 transition", method === m.id ? "border-ink bg-cream" : "border-line")}>
+              <label key={m.id} className={cn("flex cursor-pointer items-center gap-4 rounded-[2px] border p-5 transition", method === m.id ? "border-ink bg-cream" : "border-line")}>
                 <input type="radio" name="paymentMethod" value={m.id} checked={method === m.id} onChange={() => setMethod(m.id)} className="accent-[var(--color-ink)]" />
                 <Banknote className="h-6 w-6 text-ink/60" />
                 <div>
@@ -128,14 +128,14 @@ export function CheckoutForm({
         </section>
       </div>
 
-      <aside className="h-fit rounded-3xl border border-line bg-cream p-6 sm:p-8 lg:sticky lg:top-[104px]">
+      <aside className="h-fit rounded-[2px] border border-line bg-cream p-6 sm:p-8 lg:sticky lg:top-[104px]">
         <h2 className="font-serif text-[28px] leading-none">Order summary</h2>
         <ul className="mt-6 space-y-4">
           {list.map((i) => (
             <li key={i.variantId} className="flex gap-3">
               <div className="relative">
                 <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-20 w-16" sizes="64px" />
-                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-full bg-ink text-[10px] text-paper">{i.quantity}</span>
+                <span className="absolute -right-2 -top-2 flex h-5 w-5 items-center justify-center rounded-[2px] bg-ink text-[10px] text-paper">{i.quantity}</span>
               </div>
               <div className="flex-1 text-sm">
                 <div className="font-medium">{i.name}</div>

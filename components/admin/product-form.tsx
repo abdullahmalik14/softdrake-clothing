@@ -94,11 +94,11 @@ export function ProductForm({ product, categories, sizes }: { product?: ProductF
             <h2 className="font-medium">Variants & stock</h2>
             <span className="text-sm text-muted">{rows.length} variants · {totalStock} in stock</span>
           </div>
-          <div className="mt-4 rounded-xl bg-ink/[0.03] p-4">
+          <div className="mt-4 rounded-[2px] bg-ink/[0.03] p-4">
             <p className="text-xs font-semibold uppercase tracking-[0.12em] text-muted">Quick add a colour in many sizes</p>
             <div className="mt-3 flex flex-wrap items-end gap-3">
               <Input className="w-36" value={gen.colorName} onChange={(e) => setGen({ ...gen, colorName: e.target.value })} aria-label="Colour name" />
-              <input type="color" value={gen.colorHex} onChange={(e) => setGen({ ...gen, colorHex: e.target.value })} className="h-11 w-12 rounded-lg border border-ink/15" aria-label="Colour" />
+              <input type="color" value={gen.colorHex} onChange={(e) => setGen({ ...gen, colorHex: e.target.value })} className="h-11 w-12 rounded-[2px] border border-ink/15" aria-label="Colour" />
               <Input className="w-24" type="number" min={0} value={gen.stock} onChange={(e) => setGen({ ...gen, stock: Number(e.target.value) })} aria-label="Stock each" />
               <div className="flex flex-wrap gap-1">
                 {sizes.map((s) => (
@@ -106,7 +106,7 @@ export function ProductForm({ product, categories, sizes }: { product?: ProductF
                     type="button"
                     key={s}
                     onClick={() => setGen((g) => ({ ...g, sizes: g.sizes.includes(s) ? g.sizes.filter((x) => x !== s) : [...g.sizes, s] }))}
-                    className={`h-9 min-w-9 rounded-full border px-2 text-xs ${gen.sizes.includes(s) ? "border-ink bg-ink text-paper" : "border-ink/15 bg-cream"}`}
+                    className={`h-9 min-w-9 rounded-[2px] border px-2 text-xs ${gen.sizes.includes(s) ? "border-ink bg-ink text-paper" : "border-ink/15 bg-cream"}`}
                   >
                     {s}
                   </button>
@@ -171,10 +171,10 @@ export function ProductForm({ product, categories, sizes }: { product?: ProductF
               </div>
               <div>
                 <Label htmlFor="color">Illustration colour</Label>
-                <input id="color" name="color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-full rounded-xl border border-ink/15" />
+                <input id="color" name="color" type="color" value={color} onChange={(e) => setColor(e.target.value)} className="h-11 w-full rounded-[2px] border border-ink/15" />
               </div>
             </div>
-            <div className="rounded-xl bg-stone p-3"><GarmentArt type={garment} color={color} /></div>
+            <div className="rounded-[2px] bg-stone p-3"><GarmentArt type={garment} color={color} /></div>
           </div>
         </Card>
         <Button type="submit" size="lg" className="w-full" disabled={pending} data-testid="product-save">

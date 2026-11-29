@@ -55,7 +55,7 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
             {i < FLOW.length - 1 && <span className={cn("absolute left-[15px] top-8 h-[calc(100%-2rem)] w-px", i < currentIdx ? "bg-ink" : "bg-ink/15")} />}
             <span
               className={cn(
-                "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border text-xs",
+                "relative z-10 flex h-8 w-8 shrink-0 items-center justify-center rounded-[2px] border text-xs",
                 done ? "border-ink bg-ink text-paper" : "border-ink/20 bg-paper text-muted",
                 current && "ring-4 ring-ink/10",
               )}
@@ -89,7 +89,7 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
 export function OrderDetails({ order }: { order: OrderForView }) {
   return (
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
-      <div className="rounded-3xl border border-line bg-cream p-6 sm:p-8">
+      <div className="rounded-[2px] border border-line bg-cream p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 className="font-serif text-[28px] leading-none">Order status</h2>
           <span className="text-sm text-muted">Placed {fmt(order.createdAt)}</span>
@@ -99,7 +99,7 @@ export function OrderDetails({ order }: { order: OrderForView }) {
         </div>
       </div>
       <aside className="space-y-6">
-        <div className="rounded-3xl border border-line bg-cream p-6 sm:p-8">
+        <div className="rounded-[2px] border border-line bg-cream p-6 sm:p-8">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em]">Items</h3>
           <ul className="mt-4 space-y-4">
             {order.items.map((i) => (
@@ -119,7 +119,7 @@ export function OrderDetails({ order }: { order: OrderForView }) {
             <div className="flex justify-between font-semibold"><dt>Total ({order.paymentMethod === "COD" ? "Cash on Delivery" : order.paymentMethod})</dt><dd>{formatPrice(order.total)}</dd></div>
           </dl>
         </div>
-        <div className="rounded-3xl border border-line bg-cream p-6 sm:p-8 text-sm">
+        <div className="rounded-[2px] border border-line bg-cream p-6 sm:p-8 text-sm">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em]">Delivering to</h3>
           <p className="mt-3 font-medium">{order.name}</p>
           <p className="text-muted">{order.address}, {order.city}</p>

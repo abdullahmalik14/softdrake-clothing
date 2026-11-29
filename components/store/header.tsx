@@ -101,14 +101,14 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
                   aria-label="Search products"
                   className="w-full bg-transparent font-serif text-3xl placeholder:text-ink/30 focus:outline-none sm:text-5xl"
                 />
-                <button type="submit" aria-label="Search" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ink text-paper">
+                <button type="submit" aria-label="Search" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-ink text-paper">
                   <ArrowRight className="h-4 w-4" />
                 </button>
               </form>
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <span className="eyebrow mr-2 text-muted">Popular</span>
                 {categories.map((c) => (
-                  <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="rounded-full border border-ink/15 px-4 py-2 text-sm transition hover:border-ink hover:bg-ink hover:text-paper">
+                  <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="rounded-[2px] border border-ink/15 px-4 py-2 text-sm transition hover:border-ink hover:bg-ink hover:text-paper">
                     {c.name}
                   </Link>
                 ))}
@@ -155,7 +155,7 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
           {features.map((c, i) => (
             <motion.div key={c.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, duration: 0.5, ease: EASE }}>
               <Link href={`/shop?category=${c.slug}`} onClick={onNavigate} className="group block">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-3xl bg-stone">
+                <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="22vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-paper">
@@ -217,7 +217,7 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
             </ul>
             <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="no-scrollbar -mx-6 mt-8 flex gap-3 overflow-x-auto px-6">
               {categories.filter((c) => c.image).map((c) => (
-                <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-t-full rounded-b-2xl bg-stone">
+                <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-[2px] bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="144px" className="object-cover" />
                   <span className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
                   <span className="absolute bottom-3 left-3 text-sm font-medium text-paper">{c.name}</span>
@@ -315,21 +315,21 @@ export function Header({ categories, announcements }: { categories: NavCategory[
             <Link href="/track" className={navLink} onMouseEnter={scheduleClose}>Track order</Link>
           </nav>
           <div className="flex items-center justify-end gap-1 sm:gap-2 lg:justify-self-end">
-            <button className="flex h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06]" aria-label="Search" onClick={() => setSearch(true)}>
+            <button className="flex h-10 w-10 items-center justify-center rounded-[2px] transition-colors hover:bg-ink/[0.06]" aria-label="Search" onClick={() => setSearch(true)}>
               <Search className="h-[19px] w-[19px]" strokeWidth={1.6} />
             </button>
-            <Link href="/track" className="hidden h-10 w-10 items-center justify-center rounded-full transition-colors hover:bg-ink/[0.06] sm:flex" aria-label="Your orders">
+            <Link href="/track" className="hidden h-10 w-10 items-center justify-center rounded-[2px] transition-colors hover:bg-ink/[0.06] sm:flex" aria-label="Your orders">
               <User className="h-[19px] w-[19px]" strokeWidth={1.6} />
             </Link>
             <button
               aria-label={`Open cart, ${count} items`}
               onClick={() => setOpen(true)}
-              className="ml-1 flex h-10 items-center gap-2 rounded-full border border-ink px-3.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper sm:px-4"
+              className="ml-1 flex h-10 items-center gap-2 rounded-[2px] border border-ink px-3.5 text-[14px] font-medium text-ink transition-colors hover:bg-ink hover:text-paper sm:px-4"
               data-testid="cart-button"
             >
               <span className="hidden sm:inline">Cart</span>
               <ShoppingBag className="h-4 w-4 sm:hidden" strokeWidth={1.7} />
-              <span className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-full bg-ink px-1.5 text-paper">
+              <span className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-[2px] bg-ink px-1.5 text-paper">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={count}
@@ -344,7 +344,7 @@ export function Header({ categories, announcements }: { categories: NavCategory[
                 </AnimatePresence>
               </span>
             </button>
-            <button className="flex h-10 w-10 items-center justify-center rounded-full lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)} data-testid="mobile-menu-button">
+            <button className="flex h-10 w-10 items-center justify-center rounded-[2px] lg:hidden" aria-label="Open menu" onClick={() => setMobile(true)} data-testid="mobile-menu-button">
               <Menu className="h-[22px] w-[22px]" strokeWidth={1.5} />
             </button>
           </div>

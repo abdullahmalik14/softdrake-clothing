@@ -33,7 +33,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={vars}>
       <body className="flex min-h-full flex-col">
         {children}
-        <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 999, background: "#1E3B2F", color: "#F4ECD8", border: "none" } }} />
+        <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 2, background: "#1E3B2F", color: "#F4ECD8", border: "none" } }} />
       </body>
     </html>
   );

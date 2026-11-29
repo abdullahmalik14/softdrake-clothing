@@ -1,7 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import type { ProductWithRelations } from "@/lib/catalog";
 import type { GarmentKind } from "@/components/ui/product-rail-gallery";
 import { WinterRail, type WinterRailItem } from "@/components/store/winter-rail";
 import { ProductCard } from "@/components/store/product-card";
@@ -14,10 +13,27 @@ import { getSettings } from "@/lib/settings";
 import { toCard } from "@/lib/cards";
 import { cn } from "@/lib/utils";
 
+/** Studio cut-outs (public/hero) and the catalogue piece each one is wearing. */
+const HERO_LOOKS = [
+  { model: "/hero/look-01.png", slug: "arctic-quilted-puffer" },
+  { model: "/hero/look-02.png", slug: "camel-wrap-overcoat" },
+  { model: "/hero/look-03.png", slug: "heavyweight-pullover-hoodie" },
+  { model: "/hero/look-04.png", slug: "cable-knit-sweater" },
+  { model: "/hero/look-05.png", slug: "classic-crew-sweatshirt" },
+  { model: "/hero/look-06.png", slug: "utility-cargo-trouser" },
+];
+
+/** Hand-picked second shots where the automatic pick would not show the category itself. */
+const CATEGORY_HOVER: Record<string, string> = {
+  jackets: "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80",
+  trousers: "https://images.unsplash.com/photo-1624378439575-d8705ad7ae80?auto=format&fit=crop&w=1600&q=80",
+};
+
 export default async function HomePage() {
-  const [featured, latest, categories, settings] = await Promise.all([
+  const [featured, latest, all, categories, settings] = await Promise.all([
     getProducts({ featured: true, sort: "featured", take: 12 }),
     getProducts({ take: 8 }),
+    getProducts(),
     getCategories(),
     getSettings(),
   ]);
@@ -61,47 +77,22 @@ export default async function HomePage() {
     href: `/product/${p.slug}`,
   }));
 
-  // Hero line-up: six featured pieces with photos (topped up with the newest ones).
-  const withPhoto = (list: ProductWithRelations[]) => list.filter((p) => p.images[0]);
-  // One piece per category (in category order) so the line-up reads as a full outfit.
-  const pool = [...withPhoto(featured)].sort((a, b) => a.createdAt.getTime() - b.createdAt.getTime());
-  const lineupSource = categories
-    .map((c) => pool.find((p) => p.category?.slug === c.slug))
-    .filter((p): p is ProductWithRelations => Boolean(p));
-  for (const p of [...pool, ...withPhoto(latest)]) {
-    if (lineupSource.length >= 6) break;
-    if (!lineupSource.some((q) => q.id === p.id)) lineupSource.push(p);
-  }
-  lineupSource.splice(6);
-  const used = new Set<string>();
-  const wordFor = (p: ProductWithRelations) => {
-    const n = p.name.toLowerCase();
-    const options = [
-      /overcoat|coat/.test(n) && "Overcoat",
-      /puffer|quilted|parka/.test(n) && "Alpine",
-      /shearling|sherpa|bomber/.test(n) && "Shearling",
-      /fleece|hoodie/.test(n) && "Fleece",
-      /knit|turtleneck|merino|cable/.test(n) && "Thermal",
-      /trouser|denim|cargo|jogger/.test(n) && "Trouser",
-      /crew|sweatshirt/.test(n) && "Crewneck",
-      /tee|t-shirt/.test(n) && "Base layer",
-      p.name.split(" ").slice(-1)[0],
-    ].filter(Boolean) as string[];
-    const word = options.find((o) => !used.has(o)) ?? options[options.length - 1];
-    used.add(word);
-    return word;
+  // Hero line-up: six studio cut-outs, each wearing a real piece from the catalogue.
+  const bySlug = new Map(all.map((p) => [p.slug, p]));
+  const fallback = [...featured, ...latest];
+  const lineup: LineupItem[] = HERO_LOOKS.map((look, i) => {
+    const p = bySlug.get(look.slug) ?? fallback[i];
+    return p ? { id: `${p.id}-${i}`, slug: p.slug, name: p.name, price: formatPrice(p.price), model: look.model, category: p.category?.name ?? null } : null;
+  }).filter((x): x is LineupItem => Boolean(x));
+
+  // "Pick your layer": each card swaps to a second shot of the same category on hover.
+  const hoverFor = (slug: string, image: string | null) => {
+    if (CATEGORY_HOVER[slug]) return CATEGORY_HOVER[slug];
+    const inCat = all.filter((p) => p.category?.slug === slug);
+    const same = inCat.find((p) => image && p.images.includes(image));
+    const pick = same?.images.find((u) => u !== image) ?? inCat.flatMap((p) => p.images).find((u) => u !== image);
+    return pick ?? null;
   };
-  const lineup: LineupItem[] = lineupSource.map((p) => ({
-    id: p.id,
-    slug: p.slug,
-    name: p.name,
-    price: formatPrice(p.price),
-    image: p.images[0] ?? null,
-    garment: p.garment,
-    color: p.color,
-    word: wordFor(p),
-    category: p.category?.name ?? null,
-  }));
 
   const lookbook = site.brand.lookbook;
   const arrivals = latest.slice(0, 4);
@@ -110,7 +101,7 @@ export default async function HomePage() {
     <>
       <LineupHero items={lineup} />
 
-      {/* Pick your layer — forest band with cream arched cards */}
+      {/* Pick your layer — forest band with cream editorial cards */}
       {categories.length > 0 && (
         <section className="relative bg-ink py-24 text-paper sm:py-32" data-testid="home-categories">
           <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
@@ -121,25 +112,38 @@ export default async function HomePage() {
                   Pick your <em className="serif-italic">layer.</em>
                 </h2>
               </Reveal>
-              <Link href="/shop" className="inline-flex h-12 items-center gap-2 rounded-full border border-paper px-6 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink">
+              <Link href="/shop" className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-paper px-6 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink">
                 Shop everything <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {categories.map((c, i) => (
                 <Reveal key={c.id} delay={(i % 3) * 0.08}>
-                  <Link href={`/shop?category=${c.slug}`} className="group block rounded-3xl bg-paper p-2.5 text-ink transition-transform duration-500 ease-luxe hover:-translate-y-1 sm:p-3">
-                    <div className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[1.4rem] bg-stone">
+                  <Link href={`/shop?category=${c.slug}`} className="group block rounded-[2px] bg-paper p-2.5 text-ink transition-transform duration-500 ease-luxe sm:p-3">
+                    <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-stone" data-testid="category-card-media">
                       {c.image && (
-                        <Image src={c.image} alt={c.name} fill sizes="(min-width:1024px) 30vw, 46vw" className="object-cover transition-transform duration-[1.6s] ease-luxe group-hover:scale-[1.06]" />
+                        <Image src={c.image} alt={c.name} fill sizes="(min-width:1024px) 30vw, 46vw" className="object-cover transition-[transform,opacity] duration-500 ease-luxe group-hover:scale-[1.03]" />
                       )}
+                      {(() => {
+                        const hover = hoverFor(c.slug, c.image);
+                        return hover ? (
+                          <Image
+                            src={hover}
+                            alt={`${c.name} — another look`}
+                            fill
+                            sizes="(min-width:1024px) 30vw, 46vw"
+                            className="object-cover opacity-0 transition-[transform,opacity] duration-500 ease-luxe group-hover:scale-[1.03] group-hover:opacity-100"
+                            data-testid="category-hover-image"
+                          />
+                        ) : null;
+                      })()}
                     </div>
                     <div className="flex items-center justify-between gap-2 px-2 pb-1.5 pt-3.5 sm:px-3">
                       <div className="min-w-0">
                         <span className="text-[11px] font-semibold text-ink/50">0{i + 1}</span>
                         <h3 className="truncate font-serif text-xl leading-tight sm:text-3xl">{c.name}</h3>
                       </div>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper sm:h-11 sm:w-11">
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-[2px] border border-ink transition-colors duration-300 group-hover:bg-ink group-hover:text-paper sm:h-11 sm:w-11">
                         <ArrowUpRight className="h-4 w-4" />
                       </span>
                     </div>
@@ -183,13 +187,13 @@ export default async function HomePage() {
                   New <em className="serif-italic">arrivals.</em>
                 </h2>
               </Reveal>
-              <Link href="/shop?sort=new" className="inline-flex h-12 items-center gap-2 rounded-full bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:bg-cream">
+              <Link href="/shop?sort=new" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:bg-cream">
                 View all <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">
               {arrivals.map((p, i) => (
-                <div key={p.id} className="rounded-3xl bg-paper p-2.5 text-ink sm:p-3">
+                <div key={p.id} className="rounded-[2px] bg-paper p-2.5 text-ink sm:p-3">
                   <ProductCard p={toCard(p)} index={i} />
                 </div>
               ))}
@@ -200,7 +204,7 @@ export default async function HomePage() {
 
       {/* editorial */}
       <section className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-24 sm:px-10 sm:py-32 lg:grid-cols-12 lg:gap-16">
-        <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-t-full rounded-b-[2.5rem] bg-stone lg:col-span-6">
+        <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-stone lg:col-span-6">
           <Image src={site.brand.editorialImage} alt="Winter outerwear" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </ImageReveal>
         <div className="lg:col-span-6 lg:pl-6">
@@ -221,17 +225,17 @@ export default async function HomePage() {
                 ["COD", "Pay on delivery"],
                 [`${site.commerce.returnDays}-day`, "Size exchange"],
               ].map(([v, l]) => (
-                <div key={l} className="rounded-3xl border border-line bg-cream p-4">
+                <div key={l} className="rounded-[2px] border border-line bg-cream p-4">
                   <dt className="font-serif text-2xl sm:text-3xl">{v}</dt>
                   <dd className="mt-1 text-xs text-ink/60">{l}</dd>
                 </div>
               ))}
             </dl>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/shop?category=jackets" className="inline-flex h-12 items-center gap-2 rounded-full bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">
+              <Link href="/shop?category=jackets" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">
                 Shop outerwear <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/about" className="inline-flex h-12 items-center rounded-full border border-ink px-7 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
+              <Link href="/about" className="inline-flex h-12 items-center rounded-[2px] border border-ink px-7 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
                 The house
               </Link>
             </div>
@@ -251,7 +255,7 @@ export default async function HomePage() {
             </Reveal>
             <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {lookbook.slice(0, 3).map((src, i) => (
-                <ImageReveal key={src} delay={i * 0.1} className={cn("relative overflow-hidden rounded-t-full rounded-b-3xl bg-sage", i === 0 ? "col-span-2 aspect-[4/5] lg:col-span-1" : "aspect-[3/4]", i === 1 && "lg:mt-16")}>
+                <ImageReveal key={src} delay={i * 0.1} className={cn("relative overflow-hidden rounded-[2px] bg-sage", i === 0 ? "col-span-2 aspect-[4/5] lg:col-span-1" : "aspect-[3/4]", i === 1 && "lg:mt-16")}>
                   <Image src={src} alt={`Lookbook look ${i + 1}`} fill sizes="(min-width:1024px) 33vw, 50vw" className="object-cover" />
                 </ImageReveal>
               ))}
@@ -260,7 +264,7 @@ export default async function HomePage() {
               <p className="font-serif text-2xl leading-snug text-paper/90 sm:text-3xl">
                 “Quiet colours, honest fabrics and a fit that works from the first cold morning to the <em className="serif-italic">last.</em>”
               </p>
-              <Link href="/shop" className="mt-8 inline-flex h-12 items-center gap-2 rounded-full bg-paper px-7 text-sm font-semibold text-ink transition-colors hover:bg-cream">
+              <Link href="/shop" className="mt-8 inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-7 text-sm font-semibold text-ink transition-colors hover:bg-cream">
                 Shop the looks <ArrowRight className="h-4 w-4" />
               </Link>
             </Reveal>
@@ -280,7 +284,7 @@ export default async function HomePage() {
             [`${site.commerce.returnDays}-day exchange`, "Wrong size? Message us and we will swap it."],
             ["Live tracking", "Follow every order from packed to delivered."],
           ].map(([t, d], i) => (
-            <Reveal key={t} delay={i * 0.08} className="rounded-3xl border border-line bg-cream p-7">
+            <Reveal key={t} delay={i * 0.08} className="rounded-[2px] border border-line bg-cream p-7">
               <span className="text-xs font-semibold text-ink/50">0{i + 1}</span>
               <h3 className="mt-3 font-serif text-2xl">{t}</h3>
               <p className="mt-2 text-sm text-ink/65">{d}</p>

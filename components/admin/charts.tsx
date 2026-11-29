@@ -15,7 +15,7 @@ export function RevenueChart({ data, currency }: { data: { day: string; revenue:
         <CartesianGrid strokeDasharray="3 3" stroke="rgba(0,0,0,0.06)" vertical={false} />
         <XAxis dataKey="day" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval="preserveStartEnd" />
         <YAxis tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={60} />
-        <Tooltip formatter={(v) => [`${currency} ${Number(v).toLocaleString()}`, "Revenue"]} contentStyle={{ borderRadius: 12, border: "1px solid rgba(0,0,0,0.08)" }} />
+        <Tooltip formatter={(v) => [`${currency} ${Number(v).toLocaleString()}`, "Revenue"]} contentStyle={{ borderRadius: 2, border: "1px solid rgba(0,0,0,0.08)" }} />
         <Area type="monotone" dataKey="revenue" stroke="var(--ink)" strokeWidth={2} fill="url(#rev)" />
       </AreaChart>
     </ResponsiveContainer>
@@ -28,7 +28,7 @@ export function StatusChart({ data }: { data: { status: string; count: number }[
       <BarChart data={data} layout="vertical" margin={{ left: 20, right: 12 }}>
         <XAxis type="number" hide allowDecimals={false} />
         <YAxis type="category" dataKey="status" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} width={110} />
-        <Tooltip contentStyle={{ borderRadius: 12, border: "1px solid rgba(0,0,0,0.08)" }} />
+        <Tooltip contentStyle={{ borderRadius: 2, border: "1px solid rgba(0,0,0,0.08)" }} />
         <Bar dataKey="count" fill="var(--ink)" radius={[0, 6, 6, 0]} barSize={14} />
       </BarChart>
     </ResponsiveContainer>

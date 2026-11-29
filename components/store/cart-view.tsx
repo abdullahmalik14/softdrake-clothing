@@ -36,7 +36,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
         <AnimatePresence initial={false}>
           {list.map((i) => (
             <motion.li key={i.variantId} layout exit={{ opacity: 0, height: 0 }} className="flex gap-5 py-6" data-testid="cart-line">
-              <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-40 w-30 shrink-0 rounded-2xl" sizes="120px" />
+              <ProductThumb image={i.image} garment={i.garment} color={i.colorHex} name={i.name} className="h-40 w-30 shrink-0 rounded-[2px]" sizes="120px" />
               <div className="flex flex-1 flex-col">
                 <div className="flex justify-between gap-3">
                   <div>
@@ -52,7 +52,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
                   </button>
                 </div>
                 <div className="mt-auto flex items-center justify-between">
-                  <div className="flex items-center rounded-full border border-ink/25">
+                  <div className="flex items-center rounded-[2px] border border-ink/25">
                     <button className="p-2.5" aria-label="Decrease" onClick={() => setQty(i.variantId, i.quantity - 1)}>
                       <Minus className="h-3.5 w-3.5" />
                     </button>
@@ -68,7 +68,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
           ))}
         </AnimatePresence>
       </ul>
-      <aside className="h-fit rounded-3xl bg-ink p-6 text-paper sm:p-8 lg:sticky lg:top-[104px]">
+      <aside className="h-fit rounded-[2px] bg-ink p-6 text-paper sm:p-8 lg:sticky lg:top-[104px]">
         <h2 className="font-serif text-[28px] leading-none">Summary</h2>
         <dl className="mt-6 space-y-3 text-sm">
           <div className="flex justify-between"><dt className="text-paper/70">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>

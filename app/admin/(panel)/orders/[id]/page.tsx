@@ -33,7 +33,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             <ul className="mt-4 divide-y divide-ink/5">
               {order.items.map((i) => (
                 <li key={i.id} className="flex items-center gap-4 py-3 text-sm">
-                  <ProductThumb image={i.image || null} garment={i.garment} color={i.color} name={i.name} className="h-16 w-14 rounded-lg" />
+                  <ProductThumb image={i.image || null} garment={i.garment} color={i.color} name={i.name} className="h-16 w-14 rounded-[2px]" />
                   <div className="flex-1">
                     {i.productId ? <Link href={`/admin/products/${i.productId}`} className="font-medium hover:underline">{i.name}</Link> : <span className="font-medium">{i.name}</span>}
                     <div className="text-muted">{i.colorName} · {i.size}</div>
@@ -59,9 +59,9 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
                 <p className="flex items-start gap-2"><MapPin className="mt-0.5 h-4 w-4 shrink-0 text-muted" /> {order.address}, {order.city} {order.postalCode}</p>
               </div>
               <div className="space-y-2">
-                {order.customerNote && <p className="rounded-xl bg-amber-50 p-3 text-amber-900"><b>Customer note:</b> {order.customerNote}</p>}
+                {order.customerNote && <p className="rounded-[2px] bg-amber-50 p-3 text-amber-900"><b>Customer note:</b> {order.customerNote}</p>}
                 {order.customer && (
-                  <Link href={`/admin/customers/${order.customer.id}`} className="block rounded-xl border border-ink/10 p-3 hover:border-ink">
+                  <Link href={`/admin/customers/${order.customer.id}`} className="block rounded-[2px] border border-ink/10 p-3 hover:border-ink">
                     CRM profile · {order.customer.orderCount} order{order.customer.orderCount === 1 ? "" : "s"}
                     {order.customer.tags.length > 0 && <span className="text-muted"> · {order.customer.tags.join(", ")}</span>}
                   </Link>

@@ -15,7 +15,7 @@ export default async function CustomersPage({ searchParams }: PageProps<"/admin/
     <>
       <PageHeader title="Customers" description="Your CRM — everyone who has ordered, with total spend and notes." />
       <form className="mb-4">
-        <input name="q" defaultValue={q} placeholder="Search name, phone, email, city or exact tag…" className="h-11 w-full max-w-md rounded-full border border-ink/15 bg-cream px-5 text-sm focus:border-ink focus:outline-none" />
+        <input name="q" defaultValue={q} placeholder="Search name, phone, email, city or exact tag…" className="h-11 w-full max-w-md rounded-[2px] border border-ink/15 bg-cream px-5 text-sm focus:border-ink focus:outline-none" />
       </form>
       <Card className="overflow-x-auto p-0">
         <table className="w-full min-w-[700px] text-sm">

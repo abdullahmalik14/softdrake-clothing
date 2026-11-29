@@ -64,7 +64,7 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
       className="group/card relative"
       onMouseLeave={() => setQuickOpen(false)}
     >
-      <div className="relative overflow-hidden rounded-[1.4rem] bg-stone">
+      <div className="relative overflow-hidden rounded-[2px] bg-stone">
         <Link href={`/product/${p.slug}`} className="block" data-testid="product-card" aria-label={p.name}>
           <div className="relative aspect-[3/4]">
             <ProductThumb
@@ -74,7 +74,7 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
               name={p.name}
               sizes={sizes}
               className="absolute inset-0"
-              imgClassName="transition-transform duration-[1.4s] ease-luxe group-hover/card:scale-[1.05]"
+              imgClassName="transition-transform duration-500 ease-luxe group-hover/card:scale-[1.03]"
             />
             {p.hoverImage && (
               <ProductThumb
@@ -83,25 +83,25 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
                 color={p.color}
                 name={`${p.name} — alternate view`}
                 sizes={sizes}
-                className="absolute inset-0 opacity-0 transition-opacity duration-700 ease-luxe group-hover/card:opacity-100"
-                imgClassName="scale-[1.04] transition-transform duration-[1.4s] ease-luxe group-hover/card:scale-100"
+                className="absolute inset-0 opacity-0 transition-opacity duration-500 ease-luxe group-hover/card:opacity-100"
+                imgClassName="transition-transform duration-500 ease-luxe group-hover/card:scale-[1.03]"
               />
             )}
           </div>
         </Link>
         <div className="pointer-events-none absolute left-3 top-3 flex gap-1.5">
           {onSale && (
-            <span className="rounded-full bg-ink px-2.5 py-1 text-[10px] font-semibold text-paper">
+            <span className="rounded-[2px] bg-ink px-2.5 py-1 text-[10px] font-semibold text-paper">
               −{Math.round((1 - p.price / p.compareAtPrice!) * 100)}%
             </span>
           )}
-          {p.soldOut && <span className="rounded-full bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink">Sold out</span>}
+          {p.soldOut && <span className="rounded-[2px] bg-paper px-2.5 py-1 text-[10px] font-semibold text-ink">Sold out</span>}
         </div>
 
         {!p.soldOut && quick.length > 0 && (
           <>
             {/* Desktop: sizes slide up on hover */}
-            <div className="absolute inset-x-2 bottom-2 hidden translate-y-[calc(100%+12px)] rounded-2xl bg-paper/95 p-2 backdrop-blur transition-transform duration-500 ease-luxe group-hover/card:translate-y-0 md:block">
+            <div className="absolute inset-x-2 bottom-2 hidden translate-y-[calc(100%+12px)] rounded-[2px] bg-paper/95 p-2 backdrop-blur transition-transform duration-500 ease-luxe group-hover/card:translate-y-0 md:block">
               <p className="pb-2 pt-1 text-center text-[10px] font-medium uppercase tracking-[0.2em] text-muted">Quick add</p>
               <div className="flex flex-wrap justify-center gap-1">
                 {quick.map((v) => (
@@ -109,7 +109,7 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
                     key={v.id}
                     disabled={v.stock <= 0}
                     onClick={() => quickAdd(v)}
-                    className="h-8 min-w-9 rounded-full px-2 text-xs font-medium transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:text-ink/30 disabled:line-through disabled:hover:bg-transparent"
+                    className="h-8 min-w-9 rounded-[2px] px-2 text-xs font-medium transition hover:bg-ink hover:text-paper disabled:cursor-not-allowed disabled:text-ink/30 disabled:line-through disabled:hover:bg-transparent"
                     data-testid="quick-add-size"
                   >
                     {v.size}
@@ -121,12 +121,12 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
             <button
               onClick={() => setQuickOpen((o) => !o)}
               aria-label={`Quick add ${p.name}`}
-              className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-paper/95 shadow-sm md:hidden"
+              className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-[2px] bg-paper/95 shadow-sm md:hidden"
             >
               <Plus className={cn("h-4 w-4 transition-transform", quickOpen && "rotate-45")} />
             </button>
             {quickOpen && (
-              <div className="absolute inset-x-2 bottom-13 flex flex-wrap justify-center gap-1 rounded-2xl bg-paper/95 p-1.5 backdrop-blur md:hidden">
+              <div className="absolute inset-x-2 bottom-13 flex flex-wrap justify-center gap-1 rounded-[2px] bg-paper/95 p-1.5 backdrop-blur md:hidden">
                 {quick.map((v) => (
                   <button key={v.id} disabled={v.stock <= 0} onClick={() => quickAdd(v)} className="h-9 min-w-10 px-2 text-xs font-medium disabled:text-ink/30 disabled:line-through">
                     {v.size}
