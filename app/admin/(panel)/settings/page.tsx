@@ -1,5 +1,5 @@
 import { getSettings } from "@/lib/settings";
-import { db } from "@/lib/db";
+import { listSubscribers } from "@/lib/admin-queries";
 import { site } from "@/lib/config";
 import { Card } from "@/components/ui/card";
 import { PageHeader } from "@/components/admin/page-header";
@@ -8,11 +8,8 @@ import { SettingsForm } from "@/components/admin/forms";
 export const metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
-  const [settings, subscribers, subscriberCount] = await Promise.all([
-    getSettings(),
-    db.subscriber.findMany({ orderBy: { createdAt: "desc" }, take: 25 }).catch(() => []),
-    db.subscriber.count().catch(() => 0),
-  ]);
+  const [settings, newsletter] = await Promise.all([getSettings(), listSubscribers()]);
+  const { subscribers, count: subscriberCount } = newsletter;
   const smtp = Boolean(process.env.SMTP_HOST);
   return (
     <>

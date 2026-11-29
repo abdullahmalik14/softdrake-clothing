@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Phone, Mail, MapPin } from "lucide-react";
-import { db } from "@/lib/db";
+import { getAdminOrder } from "@/lib/admin-queries";
 import { formatPrice, site } from "@/lib/config";
 import { STATUS_LABEL } from "@/lib/order-status";
 import { Card } from "@/components/ui/card";
@@ -14,10 +14,7 @@ export const metadata = { title: "Order" };
 
 export default async function AdminOrderPage({ params }: PageProps<"/admin/orders/[id]">) {
   const { id } = await params;
-  const order = await db.order.findUnique({
-    where: { id },
-    include: { items: true, events: { orderBy: { createdAt: "asc" } }, customer: { include: { _count: { select: { orders: true } } } } },
-  });
+  const order = await getAdminOrder(id);
   if (!order) notFound();
   const wa = order.phone.replace(/\D/g, "").replace(/^0/, "92");
 
@@ -65,7 +62,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
                 {order.customerNote && <p className="rounded-xl bg-amber-50 p-3 text-amber-900"><b>Customer note:</b> {order.customerNote}</p>}
                 {order.customer && (
                   <Link href={`/admin/customers/${order.customer.id}`} className="block rounded-xl border border-ink/10 p-3 hover:border-ink">
-                    CRM profile · {order.customer._count.orders} order{order.customer._count.orders === 1 ? "" : "s"}
+                    CRM profile · {order.customer.orderCount} order{order.customer.orderCount === 1 ? "" : "s"}
                     {order.customer.tags.length > 0 && <span className="text-muted"> · {order.customer.tags.join(", ")}</span>}
                   </Link>
                 )}

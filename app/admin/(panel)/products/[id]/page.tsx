@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ExternalLink } from "lucide-react";
-import { db } from "@/lib/db";
+import { getAdminProduct, listCategoryOptions } from "@/lib/admin-queries";
 import { site } from "@/lib/config";
 import { deleteProduct } from "@/app/actions/admin";
 import { PageHeader } from "@/components/admin/page-header";
@@ -14,10 +14,7 @@ export const metadata = { title: "Edit product" };
 export default async function EditProductPage({ params, searchParams }: PageProps<"/admin/products/[id]">) {
   const { id } = await params;
   const saved = (await searchParams).saved === "1";
-  const [product, categories] = await Promise.all([
-    db.product.findUnique({ where: { id }, include: { variants: { orderBy: [{ colorName: "asc" }] } } }),
-    db.category.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, name: true } }),
-  ]);
+  const [product, categories] = await Promise.all([getAdminProduct(id), listCategoryOptions()]);
   if (!product) notFound();
   const order = site.commerce.sizes;
   const variants = [...product.variants].sort((a, b) => a.colorName.localeCompare(b.colorName) || order.indexOf(a.size) - order.indexOf(b.size));

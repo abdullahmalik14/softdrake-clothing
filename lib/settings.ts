@@ -1,5 +1,5 @@
 import "server-only";
-import { db } from "@/lib/db";
+import { fail, supabase } from "@/lib/db";
 import { site } from "@/lib/config";
 
 export type StoreSettings = {
@@ -21,8 +21,9 @@ export const DEFAULT_SETTINGS: StoreSettings = {
 
 export async function getSettings(): Promise<StoreSettings> {
   try {
-    const row = await db.setting.findUnique({ where: { key: "store" } });
-    const value = (row?.value ?? {}) as Partial<StoreSettings>;
+    const { data, error } = await supabase().from("settings").select("value").eq("key", "store").maybeSingle();
+    fail(error);
+    const value = (data?.value ?? {}) as Partial<StoreSettings>;
     return { ...DEFAULT_SETTINGS, ...value };
   } catch {
     return DEFAULT_SETTINGS;
@@ -30,11 +31,8 @@ export async function getSettings(): Promise<StoreSettings> {
 }
 
 export async function saveSettings(next: StoreSettings) {
-  await db.setting.upsert({
-    where: { key: "store" },
-    create: { key: "store", value: next },
-    update: { value: next },
-  });
+  const { error } = await supabase().from("settings").upsert({ key: "store", value: next }, { onConflict: "key" });
+  fail(error);
 }
 
 export function shippingFor(subtotal: number, s: StoreSettings) {

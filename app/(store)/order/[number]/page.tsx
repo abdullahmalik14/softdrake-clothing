@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { db } from "@/lib/db";
+import { getOrderByNumber } from "@/lib/orders";
 import { OrderDetails } from "@/components/store/order-details";
 import { Reveal } from "@/components/store/reveal";
 import { buttonVariants } from "@/components/ui/button";
@@ -13,10 +13,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
   const sp = await searchParams;
   const key = typeof sp.k === "string" ? sp.k : "";
   const isNew = sp.new === "1";
-  const order = await db.order.findUnique({
-    where: { number },
-    include: { items: true, events: { orderBy: { createdAt: "asc" } } },
-  });
+  const order = await getOrderByNumber(number);
   // The access key in the link keeps other people's orders private.
   if (!order || !key || order.accessKey !== key) notFound();
 

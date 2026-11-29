@@ -1,52 +1,37 @@
 import "server-only";
-import { Prisma } from "@prisma/client";
-import { db } from "@/lib/db";
-import { site } from "@/lib/config";
-import { randomCode } from "@/lib/utils";
+import { fail, supabase } from "@/lib/db";
+import { mapOrder, type OrderRow, type StoreOrder } from "@/lib/rows";
 import type { OrderStatusValue } from "@/lib/order-status";
 
 export class CheckoutError extends Error {}
 
-export async function generateOrderNumber(tx: Prisma.TransactionClient) {
-  for (let i = 0; i < 6; i++) {
-    const number = `${site.brand.orderPrefix}-${randomCode(6, "0123456789")}`;
-    const exists = await tx.order.findUnique({ where: { number }, select: { id: true } });
-    if (!exists) return number;
-  }
-  return `${site.brand.orderPrefix}-${Date.now().toString().slice(-8)}`;
-}
-
-/** Put stock back when an order is cancelled/returned (only once). */
-export async function restockOrder(tx: Prisma.TransactionClient, orderId: string) {
-  const order = await tx.order.findUnique({ where: { id: orderId }, include: { items: true } });
-  if (!order || order.restocked) return;
-  for (const item of order.items) {
-    if (item.variantId) await tx.variant.updateMany({ where: { id: item.variantId }, data: { stock: { increment: item.quantity } } });
-  }
-  await tx.order.update({ where: { id: orderId }, data: { restocked: true } });
-}
-
-/** Take stock again if a cancelled/returned order is re-opened. */
-export async function unrestockOrder(tx: Prisma.TransactionClient, orderId: string) {
-  const order = await tx.order.findUnique({ where: { id: orderId }, include: { items: true } });
-  if (!order || !order.restocked) return;
-  for (const item of order.items) {
-    if (!item.variantId) continue;
-    const res = await tx.variant.updateMany({ where: { id: item.variantId, stock: { gte: item.quantity } }, data: { stock: { decrement: item.quantity } } });
-    if (res.count === 0) throw new CheckoutError(`Not enough stock to re-open (${item.name} ${item.size})`);
-  }
-  await tx.order.update({ where: { id: orderId }, data: { restocked: false } });
-}
-
 export const CLOSED_STATUSES: OrderStatusValue[] = ["CANCELLED", "RETURNED"];
+
+const ORDER_SELECT = `
+  id, number, access_key, customer_id, name, email, phone, address, city, postal_code,
+  customer_note, subtotal, shipping_fee, total, payment_method, payment_status, status,
+  courier, tracking_number, tracking_url, admin_notes, restocked, created_at, updated_at,
+  order_items ( id, product_id, variant_id, name, size, color_name, garment, color, image, price, quantity ),
+  order_events ( id, status, note, created_at )
+`;
+
+export function checkoutMessage(message: string) {
+  const marker = "CHECKOUT:";
+  const at = message.indexOf(marker);
+  if (at === -1) return null;
+  return message.slice(at + marker.length).split("\n")[0].trim();
+}
+
+export async function getOrderByNumber(number: string): Promise<StoreOrder | null> {
+  const { data, error } = await supabase().from("orders").select(ORDER_SELECT).eq("number", number).maybeSingle();
+  fail(error);
+  return data ? mapOrder(data as OrderRow) : null;
+}
 
 export async function findOrderForTracking(number: string, contact: string) {
   const c = contact.trim().toLowerCase();
   const digits = c.replace(/\D/g, "");
-  const order = await db.order.findUnique({
-    where: { number: number.trim().toUpperCase() },
-    include: { items: true, events: { orderBy: { createdAt: "asc" } } },
-  });
+  const order = await getOrderByNumber(number.trim().toUpperCase());
   if (!order) return null;
   const emailOk = order.email && order.email.toLowerCase() === c;
   const phoneDigits = order.phone.replace(/\D/g, "");

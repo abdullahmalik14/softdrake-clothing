@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { Plus } from "lucide-react";
-import { db } from "@/lib/db";
+import { listAdminProducts } from "@/lib/admin-queries";
 import { formatPrice } from "@/lib/config";
 import { toggleProduct } from "@/app/actions/admin";
 import { Card, Badge } from "@/components/ui/card";
@@ -13,11 +13,7 @@ export const metadata = { title: "Products" };
 export default async function ProductsPage({ searchParams }: PageProps<"/admin/products">) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const products = await db.product.findMany({
-    where: q ? { name: { contains: q, mode: "insensitive" } } : undefined,
-    orderBy: { createdAt: "desc" },
-    include: { category: true, variants: { select: { stock: true } }, _count: { select: { orderItems: true } } },
-  });
+  const products = await listAdminProducts(q);
   return (
     <>
       <PageHeader title="Products" description={`${products.length} products`}>
@@ -45,7 +41,7 @@ export default async function ProductsPage({ searchParams }: PageProps<"/admin/p
                   <td className="px-3">{p.category?.name ?? "—"}</td>
                   <td className="px-3">{formatPrice(p.price)}</td>
                   <td className="px-3"><span className={stock === 0 ? "font-semibold text-rose-600" : stock < 10 ? "font-semibold text-amber-700" : ""}>{stock}</span> <span className="text-xs text-muted">/ {p.variants.length} var.</span></td>
-                  <td className="px-3">{p._count.orderItems}</td>
+                  <td className="px-3">{p.soldCount}</td>
                   <td className="px-3">
                     <form action={toggleProduct}><input type="hidden" name="id" value={p.id} /><input type="hidden" name="field" value="active" />
                       <button><Badge className={p.active ? "bg-emerald-100 text-emerald-900" : "bg-stone-200 text-stone-700"}>{p.active ? "Live" : "Hidden"}</Badge></button>

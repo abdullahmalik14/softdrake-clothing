@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { countPendingOrders } from "@/lib/admin-queries";
 import { site } from "@/lib/config";
 import { AdminSidebar } from "@/components/admin/sidebar";
 
@@ -9,7 +9,7 @@ export const dynamic = "force-dynamic";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const admin = await requireAdmin();
-  const pendingCount = await db.order.count({ where: { status: "PENDING" } }).catch(() => 0);
+  const pendingCount = await countPendingOrders();
   return (
     <div className="admin min-h-screen bg-[#fafaf9]">
       <AdminSidebar brand={site.brand.logoText} email={admin.email} pendingCount={pendingCount} />

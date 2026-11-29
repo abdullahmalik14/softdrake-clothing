@@ -1,6 +1,5 @@
 import Link from "next/link";
-import type { Prisma } from "@prisma/client";
-import { db } from "@/lib/db";
+import { listOrders } from "@/lib/admin-queries";
 import { formatPrice, site } from "@/lib/config";
 import { ORDER_STATUSES, STATUS_LABEL, isStatus } from "@/lib/order-status";
 import { Card } from "@/components/ui/card";
@@ -14,22 +13,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
   const sp = await searchParams;
   const status = typeof sp.status === "string" && isStatus(sp.status) ? sp.status : undefined;
   const q = typeof sp.q === "string" ? sp.q.trim().slice(0, 80) : "";
-  const where: Prisma.OrderWhereInput = {};
-  if (status) where.status = status;
-  if (q)
-    where.OR = [
-      { number: { contains: q, mode: "insensitive" } },
-      { name: { contains: q, mode: "insensitive" } },
-      { phone: { contains: q } },
-      { email: { contains: q, mode: "insensitive" } },
-      { city: { contains: q, mode: "insensitive" } },
-      { trackingNumber: { contains: q, mode: "insensitive" } },
-    ];
-  const [orders, counts] = await Promise.all([
-    db.order.findMany({ where, orderBy: { createdAt: "desc" }, take: 200, include: { _count: { select: { items: true } } } }),
-    db.order.groupBy({ by: ["status"], _count: true }),
-  ]);
-  const total = counts.reduce((n, c) => n + c._count, 0);
+  const { orders, counts, total } = await listOrders(status, q);
   const tab = (s?: string) => {
     const p = new URLSearchParams();
     if (s) p.set("status", s);
@@ -45,7 +29,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
         <Link href={tab()} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", !status ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>All · {total}</Link>
         {ORDER_STATUSES.map((s) => (
           <Link key={s} href={tab(s)} className={cn("shrink-0 rounded-md border px-3 py-1.5 text-xs font-medium", status === s ? "border-ink bg-ink text-paper" : "border-ink/15 bg-white")}>
-            {STATUS_LABEL[s]} · {counts.find((c) => c.status === s)?._count ?? 0}
+            {STATUS_LABEL[s]} · {counts.find((c) => c.status === s)?.count ?? 0}
           </Link>
         ))}
       </div>
@@ -72,7 +56,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 <td className="px-6 py-3"><Link href={`/admin/orders/${o.id}`} className="font-mono font-semibold underline-offset-4 hover:underline">{o.number}</Link></td>
                 <td className="px-3 py-3">{o.name}<div className="text-xs text-muted">{o.phone} · {o.city}</div></td>
                 <td className="px-3 py-3 text-muted">{o.createdAt.toLocaleDateString("en-GB", { timeZone: site.commerce.timeZone, day: "2-digit", month: "short" })}</td>
-                <td className="px-3 py-3">{o._count.items}</td>
+                <td className="px-3 py-3">{o.itemCount}</td>
                 <td className="px-3 py-3"><StatusBadge status={o.status} /></td>
                 <td className="px-3 py-3 text-xs">{o.courier || "—"}{o.trackingNumber && <div className="font-mono text-muted">{o.trackingNumber}</div>}</td>
                 <td className="px-6 py-3 text-right font-semibold">{formatPrice(o.total)}</td>

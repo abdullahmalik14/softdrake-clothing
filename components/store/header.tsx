@@ -225,6 +225,10 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
               ))}
             </motion.div>
             <div className="mt-8 space-y-1 text-[15px]">
+              <Link href="/about" onClick={onClose} className="flex min-h-12 items-center">The house</Link>
+              <Link href="/size-guide" onClick={onClose} className="flex min-h-12 items-center">Size guide</Link>
+              <Link href="/shipping" onClick={onClose} className="flex min-h-12 items-center">Shipping</Link>
+              <Link href="/contact" onClick={onClose} className="flex min-h-12 items-center">Contact</Link>
               <Link href="/track" onClick={onClose} className="flex min-h-12 items-center">Track your order</Link>
               <a href={`mailto:${site.contact.email}`} className="flex min-h-12 items-center">{site.contact.email}</a>
               <a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className="flex min-h-12 items-center">{site.contact.phone}</a>
@@ -319,6 +323,7 @@ export function Header({ categories, announcements }: { categories: NavCategory[
               <Link href="/shop?sort=new" className={navLink} onMouseEnter={scheduleClose}>New in</Link>
               <Link href="/shop?category=jackets" className={navLink} onMouseEnter={scheduleClose}>Outerwear</Link>
               <Link href="/shop?category=knitwear" className={navLink} onMouseEnter={scheduleClose}>Knitwear</Link>
+              <Link href="/about" className={navLink} onMouseEnter={scheduleClose}>The house</Link>
             </nav>
           </div>
           <Logo />

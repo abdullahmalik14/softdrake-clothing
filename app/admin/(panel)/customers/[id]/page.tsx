@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
-import { db } from "@/lib/db";
+import { getCustomer } from "@/lib/admin-queries";
 import { formatPrice, site } from "@/lib/config";
 import { Card } from "@/components/ui/card";
 import { CustomerForm } from "@/components/admin/forms";
@@ -11,7 +11,7 @@ export const metadata = { title: "Customer" };
 
 export default async function CustomerPage({ params }: PageProps<"/admin/customers/[id]">) {
   const { id } = await params;
-  const c = await db.customer.findUnique({ where: { id }, include: { orders: { orderBy: { createdAt: "desc" }, include: { items: true } } } });
+  const c = await getCustomer(id);
   if (!c) notFound();
   const valid = c.orders.filter((o) => o.status !== "CANCELLED" && o.status !== "RETURNED");
   const spend = valid.reduce((n, o) => n + o.total, 0);

@@ -32,8 +32,11 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
               <h3 className="eyebrow text-paper/40">Help</h3>
               <ul className="mt-5 space-y-3 text-sm">
                 <li><Link href="/track" className={linkCls}>Track your order</Link></li>
-                <li><span className="text-paper/70">Cash on delivery</span></li>
-                <li><span className="text-paper/70">{site.commerce.returnDays}-day size exchange</span></li>
+                <li><Link href="/shipping" className={linkCls}>Shipping</Link></li>
+                <li><Link href="/returns" className={linkCls}>{site.commerce.returnDays}-day size exchange</Link></li>
+                <li><Link href="/size-guide" className={linkCls}>Size guide</Link></li>
+                <li><Link href="/about" className={linkCls}>The house</Link></li>
+                <li><Link href="/contact" className={linkCls}>Contact</Link></li>
                 <li><a href={`mailto:${site.contact.email}`} className={linkCls}>{site.contact.email}</a></li>
                 <li><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={linkCls}>{site.contact.phone}</a></li>
               </ul>

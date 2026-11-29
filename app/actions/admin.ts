@@ -5,12 +5,24 @@ import { redirect } from "next/navigation";
 import { after } from "next/server";
 import { z } from "zod";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/db";
+import { supabase } from "@/lib/db";
 import { slugify } from "@/lib/utils";
 import { isStatus, type OrderStatusValue } from "@/lib/order-status";
-import { CLOSED_STATUSES, CheckoutError, restockOrder, unrestockOrder } from "@/lib/orders";
+import { CheckoutError, checkoutMessage } from "@/lib/orders";
 import { sendStatusEmail } from "@/lib/mail";
 import { saveSettings } from "@/lib/settings";
+import {
+  findCategoryIdBySlug,
+  findProductIdBySlug,
+  getAdminOrder,
+  getOrderStatus,
+  saveCategoryRecord,
+  saveProductRecord,
+  deleteCategoryRecord,
+  deleteProductRecord,
+  toggleProductField,
+  updateCustomerRecord,
+} from "@/lib/admin-queries";
 import { GARMENT_TYPES } from "@/components/store/garment-art";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
@@ -91,25 +103,12 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
     active: formData.get("active") === "on",
   };
 
-  const clash = await db.product.findFirst({ where: { slug: data.slug, ...(id ? { NOT: { id } } : {}) }, select: { id: true } });
+  const clash = await findProductIdBySlug(data.slug, id);
   if (clash) return { error: `Another product already uses the URL "${data.slug}". Change the slug.` };
 
   let productId = id;
   try {
-    await db.$transaction(async (tx) => {
-      if (productId) {
-        await tx.product.update({ where: { id: productId }, data });
-      } else {
-        productId = (await tx.product.create({ data })).id;
-      }
-      const keepIds = variants.map((v) => v.id).filter(Boolean) as string[];
-      await tx.variant.deleteMany({ where: { productId: productId!, id: { notIn: keepIds } } });
-      for (const v of variants) {
-        const vd = { size: v.size, colorName: v.colorName, colorHex: v.colorHex, stock: v.stock, sku: v.sku || null };
-        if (v.id) await tx.variant.update({ where: { id: v.id }, data: vd });
-        else await tx.variant.create({ data: { ...vd, productId: productId! } });
-      }
-    });
+    productId = await saveProductRecord(id, data, variants);
   } catch (err) {
     console.error(err);
     return { error: "Could not save. Check that SKUs are unique." };
@@ -121,7 +120,7 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
 export async function deleteProduct(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
-  await db.product.delete({ where: { id } });
+  await deleteProductRecord(id);
   revalidateStore();
   redirect("/admin/products");
 }
@@ -130,9 +129,7 @@ export async function toggleProduct(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
   const field = formData.get("field") === "featured" ? "featured" : "active";
-  const p = await db.product.findUnique({ where: { id }, select: { active: true, featured: true } });
-  if (!p) return;
-  await db.product.update({ where: { id }, data: { [field]: !p[field] } });
+  await toggleProductField(id, field);
   revalidateStore();
 }
 
@@ -146,17 +143,16 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
   const slug = slugify(String(formData.get("slug") ?? "") || name);
   const description = String(formData.get("description") ?? "").trim().slice(0, 500);
   const sortOrder = Number(formData.get("sortOrder") ?? 0) || 0;
-  const clash = await db.category.findFirst({ where: { slug, ...(id ? { NOT: { id } } : {}) } });
+  const clash = await findCategoryIdBySlug(slug, id);
   if (clash) return { error: `Slug "${slug}" is already used` };
-  if (id) await db.category.update({ where: { id }, data: { name, slug, description, sortOrder } });
-  else await db.category.create({ data: { name, slug, description, sortOrder } });
+  await saveCategoryRecord(id, { name, slug, description, sortOrder });
   revalidateStore();
   return { ok: true, message: id ? "Category updated" : "Category added" };
 }
 
 export async function deleteCategory(formData: FormData) {
   await requireAdmin();
-  await db.category.delete({ where: { id: String(formData.get("id")) } });
+  await deleteCategoryRecord(String(formData.get("id")));
   revalidateStore();
 }
 
@@ -177,31 +173,32 @@ export async function updateOrder(_prev: ActionState, formData: FormData): Promi
   const notify = formData.get("notify") === "on";
   const paymentStatus = String(formData.get("paymentStatus") ?? "UNPAID");
 
-  const current = await db.order.findUnique({ where: { id } });
+  const current = await getOrderStatus(id);
   if (!current) return { error: "Order not found" };
   if (status === "SHIPPED" && !courier && current.status !== "SHIPPED") return { error: "Add the courier name before marking as dispatched." };
 
   const changed = current.status !== status;
+  let nextPayment = ["UNPAID", "PAID", "REFUNDED"].includes(paymentStatus) ? paymentStatus : current.paymentStatus;
+  if (status === "DELIVERED" && current.paymentMethod === "COD" && changed) nextPayment = "PAID";
   try {
-    await db.$transaction(async (tx) => {
-      const wasClosed = CLOSED_STATUSES.includes(current.status);
-      const nowClosed = CLOSED_STATUSES.includes(status);
-      if (!wasClosed && nowClosed) await restockOrder(tx, id);
-      if (wasClosed && !nowClosed) await unrestockOrder(tx, id);
-      await tx.order.update({
-        where: { id },
-        data: {
-          status,
-          courier,
-          trackingNumber,
-          trackingUrl,
-          adminNotes,
-          paymentStatus: ["UNPAID", "PAID", "REFUNDED"].includes(paymentStatus) ? paymentStatus : current.paymentStatus,
-          ...(status === "DELIVERED" && current.paymentMethod === "COD" && changed ? { paymentStatus: "PAID" } : {}),
-        },
-      });
-      if (changed || eventNote) await tx.orderEvent.create({ data: { orderId: id, status, note: eventNote } });
+    const { error } = await supabase().rpc("update_order", {
+      payload: {
+        id,
+        status,
+        courier,
+        trackingNumber,
+        trackingUrl,
+        adminNotes,
+        paymentStatus: nextPayment,
+        eventNote,
+        recordEvent: changed || Boolean(eventNote),
+      },
     });
+    if (error) {
+      const message = checkoutMessage(error.message);
+      if (message) throw new CheckoutError(message);
+      throw error;
+    }
   } catch (err) {
     if (err instanceof CheckoutError) return { error: err.message };
     console.error(err);
@@ -209,7 +206,7 @@ export async function updateOrder(_prev: ActionState, formData: FormData): Promi
   }
 
   if (changed && notify) {
-    const o = await db.order.findUnique({ where: { id }, include: { items: true } });
+    const o = await getAdminOrder(id);
     if (o) after(() => sendStatusEmail(o).catch((e) => console.error(e)));
   }
   revalidatePath("/admin", "layout");
@@ -227,7 +224,7 @@ export async function updateCustomer(_prev: ActionState, formData: FormData): Pr
     .map((t) => t.trim())
     .filter(Boolean)
     .slice(0, 20);
-  await db.customer.update({ where: { id }, data: { notes, tags } });
+  await updateCustomerRecord(id, notes, tags);
   revalidatePath(`/admin/customers/${id}`);
   return { ok: true, message: "Customer saved" };
 }

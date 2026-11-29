@@ -1,4 +1,4 @@
-import { db } from "@/lib/db";
+import { listCategoryOptions } from "@/lib/admin-queries";
 import { site } from "@/lib/config";
 import { PageHeader } from "@/components/admin/page-header";
 import { ProductForm } from "@/components/admin/product-form";
@@ -6,7 +6,7 @@ import { ProductForm } from "@/components/admin/product-form";
 export const metadata = { title: "New product" };
 
 export default async function NewProductPage() {
-  const categories = await db.category.findMany({ orderBy: { sortOrder: "asc" }, select: { id: true, name: true } });
+  const categories = await listCategoryOptions();
   return (
     <>
       <PageHeader title="New product" />

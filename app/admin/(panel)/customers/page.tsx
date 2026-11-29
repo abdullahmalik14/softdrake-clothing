@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { db } from "@/lib/db";
+import { listCustomers } from "@/lib/admin-queries";
 import { formatPrice, site } from "@/lib/config";
 import { Card, Badge } from "@/components/ui/card";
 import { PageHeader } from "@/components/admin/page-header";
@@ -9,24 +9,7 @@ export const metadata = { title: "Customers" };
 export default async function CustomersPage({ searchParams }: PageProps<"/admin/customers">) {
   const sp = await searchParams;
   const q = typeof sp.q === "string" ? sp.q.slice(0, 80) : "";
-  const customers = await db.customer.findMany({
-    where: q
-      ? { OR: [{ name: { contains: q, mode: "insensitive" } }, { phone: { contains: q } }, { email: { contains: q, mode: "insensitive" } }, { city: { contains: q, mode: "insensitive" } }, { tags: { has: q } }] }
-      : undefined,
-    include: { orders: { select: { total: true, status: true, createdAt: true } } },
-    take: 300,
-  });
-  const rows = customers
-    .map((c) => {
-      const valid = c.orders.filter((o) => o.status !== "CANCELLED" && o.status !== "RETURNED");
-      return {
-        ...c,
-        orderCount: c.orders.length,
-        spend: valid.reduce((n, o) => n + o.total, 0),
-        last: c.orders.reduce<Date | null>((d, o) => (!d || o.createdAt > d ? o.createdAt : d), null),
-      };
-    })
-    .sort((a, b) => b.spend - a.spend);
+  const rows = await listCustomers(q);
 
   return (
     <>

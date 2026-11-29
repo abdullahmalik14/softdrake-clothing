@@ -1,6 +1,6 @@
 # SoftDrake Clothing — premium winter store
 
-A full online store built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Motion** animations and **Prisma + PostgreSQL**.
+A full online store built with **Next.js 16 (App Router)**, **TypeScript**, **Tailwind CSS 4**, **Motion** animations and **Supabase (PostgreSQL)**.
 
 - Storefront: home with the animated **hanger rail** gallery, shop (category / size filters, sort, search), product pages (colours, sizes, gallery), bag (saved in the browser), checkout with **Cash on Delivery**, order confirmation, order tracking.
 - Admin + CRM at **`/admin`**: dashboard (sales, revenue chart, orders by status, low stock), products (variants, stock, images), categories, orders (status, courier, tracking number, notes), customers (order history, total spend, tags, notes), settings.
@@ -17,34 +17,32 @@ Shipping fee, free-shipping amount, the top announcement bar and the order-notif
 
 ## Run it on your computer
 
-Requirements: Node.js 20+ and a PostgreSQL database (local, Neon or Supabase).
+Requirements: Node.js 20+ and a Supabase project.
 
 ```bash
 npm install
 cp .env.example .env        # then fill in the values
-npx prisma migrate deploy   # creates the tables
+```
+
+In the Supabase dashboard open **SQL Editor**, paste `supabase/schema.sql`, and run it. That creates the tables. Then:
+
+```bash
 npm run db:seed             # adds sample winter products (optional)
 npm run dev                 # http://localhost:3000  — admin at /admin
 ```
 
 ## Deploy on Vercel (free)
 
-1. **Create a database**
-   - **Neon** (neon.tech) → New project → copy the *pooled* connection string, or
-   - **Supabase** (supabase.com) → New project → Project settings → Database → copy the URI connection string (use the "Transaction pooler" one, port 6543, and add `?pgbouncer=true` at the end).
-2. **Create the tables** from your computer once:
-   ```bash
-   DATABASE_URL="your-connection-string" npx prisma migrate deploy
-   DATABASE_URL="your-connection-string" npm run db:seed   # optional sample products
-   ```
-   (With Supabase, run `migrate deploy` with the *direct* connection string, port 5432.)
+1. **Create a Supabase project** at supabase.com. In **SQL Editor**, paste `supabase/schema.sql` and run it.
+2. **Copy the keys**: Project Settings → Data API → Project URL, and Project Settings → API keys → `service_role`. Put them in `.env` (and, for the sample catalogue, run `npm run db:seed`).
 3. **Import the repo in Vercel**: vercel.com → Add New → Project → pick `softdrake-clothing` → Framework: Next.js (auto).
-4. **Add Environment Variables** in Vercel (Project → Settings → Environment Variables) — see the table below.
+4. **Add Environment Variables** in Vercel (Project → Settings → Environment Variables) — see the table below. Use the service role key only as a server variable. Do not prefix it with `NEXT_PUBLIC_`.
 5. **Deploy.** Open `https://your-site.vercel.app/admin` and sign in with `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
 
 | Variable | Required | What it is |
 | --- | --- | --- |
-| `DATABASE_URL` | yes | PostgreSQL connection string |
+| `NEXT_PUBLIC_SUPABASE_URL` | yes | Supabase project URL |
+| `SUPABASE_SERVICE_ROLE_KEY` | yes | Service role key. The server uses it for every database call. |
 | `ADMIN_EMAIL` | yes | Admin login email |
 | `ADMIN_PASSWORD` | yes | Admin login password (make it long) |
 | `AUTH_SECRET` | yes | Random 32+ character secret (`openssl rand -base64 32`) |
@@ -73,9 +71,7 @@ Checkout already goes through `lib/payments/index.ts`. Today only `COD` is enabl
 | `npm run dev` | Start locally |
 | `npm run build` | Production build |
 | `npm run lint` / `npm run typecheck` | Code checks |
-| `npm run db:migrate` | Create a new migration after editing `prisma/schema.prisma` |
-| `npm run db:deploy` | Apply migrations to a database |
-| `npm run db:seed` | Add / refresh sample products |
+| `npm run db:seed` | Add / refresh sample products (after `supabase/schema.sql` has been run) |
 | `node scripts/v2-shots.mjs` | Screenshots + checks every page at 375/768/1280/1440 for sideways scroll and layout shift (same env vars as below, plus `OUT`) |
 | `node scripts/e2e-smoke.mjs` | Browser test of the full flow (needs `npx playwright install chromium`; set `BASE_URL`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`) |
 
@@ -89,7 +85,8 @@ app/actions/                server actions (checkout, tracking, admin)
 components/ui/              shadcn-style UI + product-rail-gallery (hanger rail)
 components/store/           storefront components
 components/admin/           admin components
-lib/                        db, auth, mail, payments, orders, settings
-prisma/                     schema, migrations, seed
+lib/                        supabase client, auth, mail, payments, orders, settings
+supabase/schema.sql         tables and checkout functions — run once in the Supabase SQL editor
+scripts/seed.ts             sample winter catalogue
 proxy.ts                    protects /admin
 ```

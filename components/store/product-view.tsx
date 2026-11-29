@@ -87,7 +87,16 @@ export function ProductView({ p }: { p: ProductViewData }) {
         </p>
       ),
     },
-    { id: "returns", title: "Size exchange", body: <p>Wrong size? Message us within {site.commerce.returnDays} days of delivery and we will arrange an exchange.</p> },
+    {
+      id: "returns",
+      title: "Size exchange",
+      body: (
+        <p>
+          Wrong size? Message us within {site.commerce.returnDays} days of delivery and we will arrange an exchange. See the{" "}
+          <Link href="/size-guide" className="border-b border-ink">size guide</Link> before you order.
+        </p>
+      ),
+    },
   ];
 
   return (

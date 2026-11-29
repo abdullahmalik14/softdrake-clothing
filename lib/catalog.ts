@@ -1,10 +1,25 @@
 import "server-only";
-import type { Prisma } from "@prisma/client";
-import { db } from "@/lib/db";
+import { fail, supabase } from "@/lib/db";
+import { mapCategory, mapProduct, type Category, type CategoryRow, type ProductRow, type ProductWithRelations } from "@/lib/rows";
 
-export async function getCategories() {
+const PRODUCT_SELECT = `
+  id, name, slug, description, details, price, compare_at_price, images, garment, color,
+  featured, active, category_id, created_at, updated_at,
+  categories ( name, slug ),
+  variants ( id, size, color_name, color_hex, stock, sku )
+`;
+
+export type { ProductWithRelations };
+
+export async function getCategories(): Promise<Category[]> {
   try {
-    return await db.category.findMany({ orderBy: [{ sortOrder: "asc" }, { name: "asc" }], select: { id: true, name: true, slug: true, description: true, image: true } });
+    const { data, error } = await supabase()
+      .from("categories")
+      .select("id, name, slug, description, image, sort_order")
+      .order("sort_order", { ascending: true })
+      .order("name", { ascending: true });
+    fail(error);
+    return ((data ?? []) as CategoryRow[]).map(mapCategory);
   } catch (err) {
     console.error("[catalog] categories failed", err);
     return [];
@@ -13,45 +28,41 @@ export async function getCategories() {
 
 export type ShopQuery = { category?: string; q?: string; sort?: string; size?: string; featured?: boolean; take?: number };
 
-const productInclude = {
-  category: { select: { name: true, slug: true } },
-  variants: { select: { id: true, size: true, colorName: true, colorHex: true, stock: true } },
-} satisfies Prisma.ProductInclude;
-
-export type ProductWithRelations = Prisma.ProductGetPayload<{ include: typeof productInclude }>;
-
-export async function getProducts(query: ShopQuery = {}) {
-  const where: Prisma.ProductWhereInput = { active: true };
-  if (query.category) where.category = { slug: query.category };
-  if (query.featured) where.featured = true;
-  if (query.q) {
-    where.OR = [
-      { name: { contains: query.q, mode: "insensitive" } },
-      { description: { contains: query.q, mode: "insensitive" } },
-      { category: { name: { contains: query.q, mode: "insensitive" } } },
-    ];
-  }
-  if (query.size) where.variants = { some: { size: query.size, stock: { gt: 0 } } };
-  const orderBy: Prisma.ProductOrderByWithRelationInput[] =
-    query.sort === "price-asc"
-      ? [{ price: "asc" }]
-      : query.sort === "price-desc"
-        ? [{ price: "desc" }]
-        : query.sort === "name"
-          ? [{ name: "asc" }]
-          : query.sort === "featured"
-            ? [{ featured: "desc" }, { createdAt: "desc" }]
-            : [{ createdAt: "desc" }];
+export async function getProducts(query: ShopQuery = {}): Promise<ProductWithRelations[]> {
   try {
-    return await db.product.findMany({ where, orderBy, include: productInclude, take: query.take });
+    const { data, error } = await supabase().from("products").select(PRODUCT_SELECT).eq("active", true);
+    fail(error);
+    let rows = ((data ?? []) as ProductRow[]).map(mapProduct);
+    if (query.category) rows = rows.filter((p) => p.category?.slug === query.category);
+    if (query.featured) rows = rows.filter((p) => p.featured);
+    if (query.size) rows = rows.filter((p) => p.variants.some((v) => v.size === query.size && v.stock > 0));
+    if (query.q) {
+      const q = query.q.toLowerCase();
+      rows = rows.filter(
+        (p) =>
+          p.name.toLowerCase().includes(q) ||
+          p.description.toLowerCase().includes(q) ||
+          (p.category?.name.toLowerCase().includes(q) ?? false),
+      );
+    }
+    rows.sort((a, b) => {
+      if (query.sort === "price-asc") return a.price - b.price;
+      if (query.sort === "price-desc") return b.price - a.price;
+      if (query.sort === "name") return a.name.localeCompare(b.name);
+      if (query.sort === "featured") return Number(b.featured) - Number(a.featured) || b.createdAt.getTime() - a.createdAt.getTime();
+      return b.createdAt.getTime() - a.createdAt.getTime();
+    });
+    return query.take ? rows.slice(0, query.take) : rows;
   } catch (err) {
     console.error("[catalog] products failed", err);
     return [];
   }
 }
 
-export async function getProductBySlug(slug: string) {
-  return db.product.findFirst({ where: { slug, active: true }, include: productInclude });
+export async function getProductBySlug(slug: string): Promise<ProductWithRelations | null> {
+  const { data, error } = await supabase().from("products").select(PRODUCT_SELECT).eq("slug", slug).eq("active", true).maybeSingle();
+  fail(error);
+  return data ? mapProduct(data as ProductRow) : null;
 }
 
 export function totalStock(p: { variants: { stock: number }[] }) {
