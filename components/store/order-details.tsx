@@ -13,6 +13,7 @@ export type OrderForView = {
   email: string | null;
   address: string;
   city: string;
+  postalCode?: string;
   subtotal: number;
   shippingFee: number;
   total: number;
@@ -122,7 +123,10 @@ export function OrderDetails({ order }: { order: OrderForView }) {
         <div className="rounded-[2px] border border-line bg-cream p-6 sm:p-8 text-sm">
           <h3 className="text-xs font-semibold uppercase tracking-[0.18em]">Delivering to</h3>
           <p className="mt-3 font-medium">{order.name}</p>
-          <p className="text-muted">{order.address}, {order.city}</p>
+          <p className="text-muted">
+            {order.address}, {order.city}
+            {order.postalCode ? `, ${order.postalCode}` : ""}
+          </p>
           <p className="text-muted">{order.phone}</p>
         </div>
       </aside>
