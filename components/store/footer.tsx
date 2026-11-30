@@ -8,7 +8,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
   const socials = Object.entries(site.social).filter(([, url]) => url);
   const linkCls = "text-paper/70 transition-colors hover:text-paper";
   return (
-    <footer className="relative mt-16 flex flex-1 flex-col bg-ink text-paper">
+    <footer className="relative mt-28 bg-ink text-paper">
       <div className="container-wide pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
@@ -67,7 +67,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
           {site.brand.shortName.toLowerCase()}
         </p>
       </div>
-      <div className="container-wide mt-auto flex flex-col gap-2 border-t border-paper/10 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between">
+      <div className="container-wide flex flex-col gap-2 border-t border-paper/10 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between">
         <span>© {new Date().getFullYear()} {site.brand.name}. All rights reserved.</span>
         <span>{site.brand.tagline}</span>
       </div>
