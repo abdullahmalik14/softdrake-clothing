@@ -18,7 +18,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const related = (await getProducts({ category: p.category?.slug, take: 5 })).filter((r) => r.id !== p.id).slice(0, 4);
 
   return (
-    <div className="mx-auto max-w-[1400px] px-5 pt-0 sm:px-10 lg:pt-8">
+    <div className="container-wide pt-0 lg:pt-8">
       <ProductView
         p={{
           id: p.id,

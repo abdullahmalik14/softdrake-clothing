@@ -77,7 +77,7 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
             exit={{ y: "-100%" }}
             transition={{ duration: 0.55, ease: EASE }}
           >
-            <div className="mx-auto max-w-[1400px] px-5 pb-10 pt-6 sm:px-10">
+            <div className="container-wide pb-10 pt-6">
               <div className="flex items-center justify-between">
                 <span className="eyebrow text-muted">Search</span>
                 <button onClick={onClose} aria-label="Close search" className="-mr-2 flex h-11 w-11 items-center justify-center">
@@ -89,7 +89,7 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
                   e.preventDefault();
                   const q = inputRef.current?.value.trim() ?? "";
                   onClose();
-                  router.push(q ? `/shop?q=${encodeURIComponent(q)}` : "/shop");
+                  router.push(q ? `/collections?q=${encodeURIComponent(q)}` : "/collections");
                 }}
                 className="mt-4 flex items-center gap-4 border-b border-ink/15 pb-4"
               >
@@ -108,7 +108,7 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
               <div className="mt-6 flex flex-wrap items-center gap-2">
                 <span className="eyebrow mr-2 text-muted">Popular</span>
                 {categories.map((c) => (
-                  <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="rounded-[2px] border border-ink/15 px-4 py-2 text-sm transition hover:border-ink hover:bg-ink hover:text-paper">
+                  <Link key={c.slug} href={`/collections?category=${c.slug}`} onClick={onClose} className="rounded-[2px] border border-ink/15 px-4 py-2 text-sm transition hover:border-ink hover:bg-ink hover:text-paper">
                     {c.name}
                   </Link>
                 ))}
@@ -132,18 +132,18 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
       className="absolute inset-x-0 top-full border-b border-ink/12 bg-paper text-ink shadow-[0_30px_60px_-30px_rgba(30,59,47,0.35)]"
       data-testid="mega-menu"
     >
-      <div className="mx-auto grid max-w-[1400px] grid-cols-12 gap-10 px-10 py-10">
+      <div className="container-wide grid grid-cols-12 gap-10 py-10">
         <div className="col-span-3">
           <p className="eyebrow text-muted">Categories</p>
           <ul className="mt-5 space-y-1.5">
             <li>
-              <Link href="/shop" onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight">
-                Shop all <ArrowRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
+              <Link href="/collections" onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight">
+                All collections <ArrowRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </Link>
             </li>
             {categories.map((c, i) => (
               <motion.li key={c.slug} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i, duration: 0.4, ease: EASE }}>
-                <Link href={`/shop?category=${c.slug}`} onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight text-ink/80 transition hover:text-ink">
+                <Link href={`/collections?category=${c.slug}`} onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight text-ink/80 transition hover:text-ink">
                   {c.name}
                   <ArrowRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                 </Link>
@@ -154,7 +154,7 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
         <div className="col-span-9 grid grid-cols-3 gap-5">
           {features.map((c, i) => (
             <motion.div key={c.slug} initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.06 + i * 0.06, duration: 0.5, ease: EASE }}>
-              <Link href={`/shop?category=${c.slug}`} onClick={onNavigate} className="group block">
+              <Link href={`/collections?category=${c.slug}`} onClick={onNavigate} className="group block">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="22vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
@@ -182,7 +182,12 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
       document.body.style.overflow = prev;
     };
   }, [open]);
-  const links = [{ name: "Shop all", href: "/shop" }, ...categories.map((c) => ({ name: c.name, href: `/shop?category=${c.slug}` }))];
+  const links = [
+    { name: "Collections", href: "/collections" },
+    { name: "New in", href: "/new-in" },
+    { name: "Lookbook", href: "/lookbook" },
+    { name: "The house", href: "/the-house" },
+  ];
   const socials = Object.entries(site.social).filter(([, u]) => u);
   return (
     <AnimatePresence>
@@ -215,9 +220,10 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
                 </motion.li>
               ))}
             </ul>
-            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="no-scrollbar -mx-6 mt-8 flex gap-3 overflow-x-auto px-6">
+            <p className="eyebrow mt-9 text-muted">Shop by category</p>
+            <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.5 }} className="no-scrollbar -mx-6 mt-4 flex gap-3 overflow-x-auto px-6">
               {categories.filter((c) => c.image).map((c) => (
-                <Link key={c.slug} href={`/shop?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-[2px] bg-stone">
+                <Link key={c.slug} href={`/collections?category=${c.slug}`} onClick={onClose} className="relative aspect-[3/4] w-36 shrink-0 overflow-hidden rounded-[2px] bg-stone">
                   <Image src={c.image} alt={c.name} fill sizes="144px" className="object-cover" />
                   <span className="absolute inset-0 bg-gradient-to-t from-ink/70 to-transparent" />
                   <span className="absolute bottom-3 left-3 text-sm font-medium text-paper">{c.name}</span>
@@ -225,7 +231,6 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
               ))}
             </motion.div>
             <div className="mt-8 space-y-1 text-[15px]">
-              <Link href="/about" onClick={onClose} className="flex min-h-12 items-center">The house</Link>
               <Link href="/size-guide" onClick={onClose} className="flex min-h-12 items-center">Size guide</Link>
               <Link href="/shipping" onClick={onClose} className="flex min-h-12 items-center">Shipping</Link>
               <Link href="/contact" onClick={onClose} className="flex min-h-12 items-center">Contact</Link>
@@ -296,10 +301,10 @@ export function Header({ categories, announcements }: { categories: NavCategory[
         onMouseLeave={scheduleClose}
         data-testid="site-header"
       >
-        <div className="mx-auto flex h-16 max-w-[1400px] items-center gap-4 px-4 sm:px-6 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr] lg:px-10">
+        <div className="container-wide flex h-16 items-center gap-4 lg:grid lg:h-[72px] lg:grid-cols-[1fr_auto_1fr]">
           <Logo className="mr-auto lg:mr-0 lg:justify-self-start" />
-          <nav className="hidden items-center gap-9 lg:flex" aria-label="Main">
-            <Link href="/shop" className={navLink} onMouseEnter={scheduleClose}>Shop</Link>
+          <nav className="hidden items-center gap-10 lg:flex xl:gap-14 2xl:gap-16" aria-label="Main">
+            <Link href="/lookbook" className={navLink} onMouseEnter={scheduleClose}>Lookbook</Link>
             <button
               className={cn(navLink, mega && "text-ink after:scale-x-100")}
               onMouseEnter={openMega}
@@ -310,8 +315,8 @@ export function Header({ categories, announcements }: { categories: NavCategory[
             >
               Collections
             </button>
-            <Link href="/shop?sort=new" className={navLink} onMouseEnter={scheduleClose}>New in</Link>
-            <Link href="/about" className={navLink} onMouseEnter={scheduleClose}>The house</Link>
+            <Link href="/new-in" className={navLink} onMouseEnter={scheduleClose}>New in</Link>
+            <Link href="/the-house" className={navLink} onMouseEnter={scheduleClose}>The house</Link>
             <Link href="/track" className={navLink} onMouseEnter={scheduleClose}>Track order</Link>
           </nav>
           <div className="flex items-center justify-end gap-1 sm:gap-2 lg:justify-self-end">

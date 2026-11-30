@@ -18,7 +18,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
   if (!order || !key || order.accessKey !== key) notFound();
 
   return (
-    <div className="mx-auto max-w-[1400px] px-5 pt-10 sm:px-10 sm:pt-16">
+    <div className="container-wide pt-10 sm:pt-16">
       <Reveal>
         <p className="eyebrow text-muted">Order {order.number}</p>
         <h1 className="mt-3 font-serif text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]" data-testid="order-heading">
@@ -35,7 +35,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
         <OrderDetails order={order} />
       </div>
       <div className="mt-10 flex flex-wrap gap-3">
-        <Link href="/shop" className={buttonVariants()}>Continue shopping</Link>
+        <Link href="/collections" className={buttonVariants()}>Continue shopping</Link>
         <Link href={`/track?order=${order.number}`} className={buttonVariants({ variant: "outline" })}>Track order</Link>
       </div>
     </div>

@@ -40,11 +40,42 @@ log("detail link opened:", new URL(page.url()).pathname);
 await page.goto(BASE + "/", { waitUntil: "networkidle" });
 log("home ok");
 
-// Shop
-await page.goto(BASE + "/shop", { waitUntil: "networkidle" });
+// Collections (old /shop URLs redirect here, query string kept)
+await page.goto(BASE + "/shop?category=knitwear", { waitUntil: "networkidle" });
+const redirected = new URL(page.url());
+if (redirected.pathname !== "/collections" || redirected.searchParams.get("category") !== "knitwear") throw new Error("/shop did not redirect to /collections: " + page.url());
+log("/shop redirect ->", redirected.pathname + redirected.search);
+await page.goto(BASE + "/collections", { waitUntil: "networkidle" });
 await page.waitForTimeout(800);
-await shot("04-shop");
-await page.goto(BASE + "/shop?category=hoodies", { waitUntil: "networkidle" });
+await shot("04-collections");
+const allCount = await page.locator('[data-testid="product-card"]').count();
+log("collections cards:", allCount);
+
+// New in: only the newest pieces
+await page.goto(BASE + "/new-in", { waitUntil: "networkidle" });
+const newCount = await page.locator('[data-testid="new-in-grid"] [data-testid="product-card"]').count();
+if (!newCount || newCount > 8 || newCount >= allCount) throw new Error("new-in should list only the newest pieces, got " + newCount);
+log("new-in cards:", newCount);
+
+// Lookbook: every look links to real products
+await page.goto(BASE + "/lookbook", { waitUntil: "networkidle" });
+const looks = await page.locator('[data-testid="look"]').count();
+const lookPieces = await page.locator('[data-testid="look-piece"]').count();
+if (!looks || !lookPieces) throw new Error("lookbook empty");
+log("lookbook looks:", looks, "pieces:", lookPieces);
+
+// The house (old /about redirects)
+await page.goto(BASE + "/about", { waitUntil: "networkidle" });
+if (new URL(page.url()).pathname !== "/the-house") throw new Error("/about did not redirect");
+await page.locator('[data-testid="house-cta"]').waitFor();
+log("the-house ok");
+
+// Nav: no "Shop" link, pages are distinct
+await page.goto(BASE + "/collections", { waitUntil: "networkidle" });
+const navLinks = await page.locator('nav[aria-label="Main"] a, nav[aria-label="Main"] button').allInnerTexts();
+if (navLinks.some((t) => t.trim() === "Shop")) throw new Error("nav still has Shop");
+log("nav:", navLinks.join(" | "));
+await page.goto(BASE + "/collections?category=hoodies", { waitUntil: "networkidle" });
 const hoodies = await page.locator('[data-testid="product-card"]').count();
 log("hoodies filter cards:", hoodies);
 
@@ -63,7 +94,7 @@ const productUrl = page.url();
 log("added", productUrl, "size", sizeLabel);
 
 // Second product to cart
-await page.goto(BASE + "/shop?category=jackets", { waitUntil: "networkidle" });
+await page.goto(BASE + "/collections?category=jackets", { waitUntil: "networkidle" });
 await page.locator('[data-testid="product-card"]').first().click();
 await page.waitForURL(/\/product\//);
 await page.locator('button[data-testid^="size-"]:not([disabled])').first().click();

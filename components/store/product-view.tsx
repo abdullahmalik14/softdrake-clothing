@@ -163,7 +163,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
       <div className="lg:col-span-5">
         <div className="lg:sticky lg:top-[104px]">
           <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted" aria-label="Breadcrumb">
-            <Link href="/shop" className="hover:text-ink">Shop</Link>
+            <Link href="/collections" className="hover:text-ink">Collections</Link>
             {p.category && (
               <>
                 <span>/</span>

@@ -12,16 +12,7 @@ import { getCategories, getProducts } from "@/lib/catalog";
 import { getSettings } from "@/lib/settings";
 import { toCard } from "@/lib/cards";
 import { cn } from "@/lib/utils";
-
-/** Studio cut-outs (public/hero) and the catalogue piece each one is wearing. */
-const HERO_LOOKS = [
-  { model: "/hero/look-01.png", slug: "arctic-quilted-puffer" },
-  { model: "/hero/look-02.png", slug: "camel-wrap-overcoat" },
-  { model: "/hero/look-03.png", slug: "heavyweight-pullover-hoodie" },
-  { model: "/hero/look-04.png", slug: "cable-knit-sweater" },
-  { model: "/hero/look-05.png", slug: "classic-crew-sweatshirt" },
-  { model: "/hero/look-06.png", slug: "utility-cargo-trouser" },
-];
+import { LOOKS } from "@/lib/looks";
 
 /** Hand-picked second shots where the automatic pick would not show the category itself. */
 const CATEGORY_HOVER: Record<string, string> = {
@@ -80,8 +71,8 @@ export default async function HomePage() {
   // Hero line-up: six studio cut-outs, each wearing a real piece from the catalogue.
   const bySlug = new Map(all.map((p) => [p.slug, p]));
   const fallback = [...featured, ...latest];
-  const lineup: LineupItem[] = HERO_LOOKS.map((look, i) => {
-    const p = bySlug.get(look.slug) ?? fallback[i];
+  const lineup: LineupItem[] = LOOKS.map((look, i) => {
+    const p = bySlug.get(look.slugs[0]) ?? fallback[i];
     return p ? { id: `${p.id}-${i}`, slug: p.slug, name: p.name, price: formatPrice(p.price), model: look.model, category: p.category?.name ?? null } : null;
   }).filter((x): x is LineupItem => Boolean(x));
 
@@ -104,7 +95,7 @@ export default async function HomePage() {
       {/* Pick your layer — forest band with cream editorial cards */}
       {categories.length > 0 && (
         <section className="relative bg-ink py-24 text-paper sm:py-32" data-testid="home-categories">
-          <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+          <div className="container-wide">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal>
                 <p className="eyebrow text-paper/60">Shop by category</p>
@@ -112,14 +103,14 @@ export default async function HomePage() {
                   Pick your <em className="serif-italic">layer.</em>
                 </h2>
               </Reveal>
-              <Link href="/shop" className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-paper px-6 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink">
-                Shop everything <ArrowRight className="h-4 w-4" />
+              <Link href="/collections" className="inline-flex h-12 items-center gap-2 rounded-[2px] border border-paper px-6 text-sm font-semibold text-paper transition-colors hover:bg-paper hover:text-ink">
+                All collections <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
             <div className="mt-14 grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-3">
               {categories.map((c, i) => (
                 <Reveal key={c.id} delay={(i % 3) * 0.08}>
-                  <Link href={`/shop?category=${c.slug}`} className="group block rounded-[2px] bg-paper p-2.5 text-ink transition-transform duration-500 ease-luxe sm:p-3">
+                  <Link href={`/collections?category=${c.slug}`} className="group block rounded-[2px] bg-paper p-2.5 text-ink transition-transform duration-500 ease-luxe sm:p-3">
                     <div className="relative aspect-[3/4] overflow-hidden rounded-[2px] bg-stone" data-testid="category-card-media">
                       {c.image && (
                         <Image src={c.image} alt={c.name} fill sizes="(min-width:1024px) 30vw, 46vw" className="object-cover transition-[transform,opacity] duration-500 ease-luxe group-hover:scale-[1.03]" />
@@ -157,7 +148,7 @@ export default async function HomePage() {
 
       {/* The hanger rail, on cream */}
       <section className="relative bg-paper pt-24 sm:pt-32" data-testid="hanger-rail">
-        <div className="mx-auto max-w-[1400px] px-5 text-center sm:px-10">
+        <div className="container-wide text-center">
           <Reveal>
             <p className="eyebrow text-muted">The rail</p>
             <h2 className="mx-auto mt-4 max-w-3xl font-serif text-[clamp(2.4rem,5vw,4.6rem)] leading-[0.95]">
@@ -179,7 +170,7 @@ export default async function HomePage() {
       {/* New arrivals — forest band with cream cards */}
       {arrivals.length > 0 && (
         <section className="bg-ink py-24 text-paper sm:py-32">
-          <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+          <div className="container-wide">
             <div className="flex flex-wrap items-end justify-between gap-6">
               <Reveal>
                 <p className="eyebrow text-paper/60">Just landed</p>
@@ -187,7 +178,7 @@ export default async function HomePage() {
                   New <em className="serif-italic">arrivals.</em>
                 </h2>
               </Reveal>
-              <Link href="/shop?sort=new" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:bg-cream">
+              <Link href="/new-in" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-6 text-sm font-semibold text-ink transition-colors hover:bg-cream">
                 View all <ArrowRight className="h-4 w-4" />
               </Link>
             </div>
@@ -203,7 +194,7 @@ export default async function HomePage() {
       )}
 
       {/* editorial */}
-      <section className="mx-auto grid max-w-[1400px] items-center gap-10 px-5 py-24 sm:px-10 sm:py-32 lg:grid-cols-12 lg:gap-16">
+      <section className="container-wide grid items-center gap-10 py-24 sm:py-32 lg:grid-cols-12 lg:gap-16">
         <ImageReveal className="relative aspect-[4/5] overflow-hidden rounded-[2px] bg-stone lg:col-span-6">
           <Image src={site.brand.editorialImage} alt="Winter outerwear" fill sizes="(min-width:1024px) 50vw, 100vw" className="object-cover" />
         </ImageReveal>
@@ -232,10 +223,10 @@ export default async function HomePage() {
               ))}
             </dl>
             <div className="mt-10 flex flex-wrap gap-3">
-              <Link href="/shop?category=jackets" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">
+              <Link href="/collections?category=jackets" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">
                 Shop outerwear <ArrowRight className="h-4 w-4" />
               </Link>
-              <Link href="/about" className="inline-flex h-12 items-center rounded-[2px] border border-ink px-7 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
+              <Link href="/the-house" className="inline-flex h-12 items-center rounded-[2px] border border-ink px-7 text-sm font-semibold text-ink transition-colors hover:bg-ink hover:text-paper">
                 The house
               </Link>
             </div>
@@ -246,7 +237,7 @@ export default async function HomePage() {
       {/* lookbook — forest band */}
       {lookbook.length >= 3 && (
         <section className="bg-ink py-24 text-paper sm:py-32">
-          <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+          <div className="container-wide">
             <Reveal className="text-center">
               <p className="eyebrow text-paper/60">Lookbook</p>
               <h2 className="mt-4 font-serif text-[clamp(2.6rem,5.4vw,5rem)] leading-[0.95]">
@@ -264,7 +255,7 @@ export default async function HomePage() {
               <p className="font-serif text-2xl leading-snug text-paper/90 sm:text-3xl">
                 “Quiet colours, honest fabrics and a fit that works from the first cold morning to the <em className="serif-italic">last.</em>”
               </p>
-              <Link href="/shop" className="mt-8 inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-7 text-sm font-semibold text-ink transition-colors hover:bg-cream">
+              <Link href="/collections" className="mt-8 inline-flex h-12 items-center gap-2 rounded-[2px] bg-paper px-7 text-sm font-semibold text-ink transition-colors hover:bg-cream">
                 Shop the looks <ArrowRight className="h-4 w-4" />
               </Link>
             </Reveal>
@@ -273,7 +264,7 @@ export default async function HomePage() {
       )}
 
       {/* values */}
-      <section className="mx-auto max-w-[1400px] px-5 py-24 sm:px-10 sm:py-28">
+      <section className="container-wide py-24 sm:py-28">
         <div className="grid gap-3 sm:grid-cols-2 sm:gap-5 lg:grid-cols-4">
           {[
             ["Cash on delivery", "No card needed. Pay the rider when your parcel arrives."],

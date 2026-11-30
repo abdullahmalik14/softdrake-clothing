@@ -20,7 +20,7 @@ export default async function CategoriesPage() {
         {categories.map((c) => (
           <Card key={c.id} className="p-5">
             <div className="mb-3 flex items-center justify-between text-sm">
-              <span className="text-muted">{c.productCount} products · /shop?category={c.slug}</span>
+              <span className="text-muted">{c.productCount} products · /collections?category={c.slug}</span>
               <form action={deleteCategory}>
                 <input type="hidden" name="id" value={c.id} />
                 <ConfirmButton message={`Delete "${c.name}"? Its products stay but lose this category.`}>Delete</ConfirmButton>

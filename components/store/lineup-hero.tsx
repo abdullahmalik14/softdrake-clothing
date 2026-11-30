@@ -157,7 +157,7 @@ export function LineupHero({ items }: { items: LineupItem[] }) {
           style={{ opacity: introOpacity, y: introY }}
           className={cn(
             "pointer-events-none absolute z-30",
-            mobile ? "inset-x-5 top-5 text-center" : "left-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] top-1/2 max-w-[min(26vw,380px)] -translate-y-[60%]",
+            mobile ? "inset-x-5 top-5 text-center" : "left-10 xl:left-[max(4rem,calc((100vw-1760px)/2+4rem))] top-1/2 max-w-[min(26vw,380px)] -translate-y-[60%]",
           )}
           data-testid="lineup-intro"
         >
@@ -179,7 +179,7 @@ export function LineupHero({ items }: { items: LineupItem[] }) {
         </motion.div>
 
         {/* top-right label */}
-        <div className={cn("absolute z-30 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60", mobile ? "hidden" : "right-[max(2.5rem,calc((100vw-1400px)/2+2.5rem))] top-8")}>
+        <div className={cn("absolute z-30 text-[11px] font-semibold uppercase tracking-[0.2em] text-ink/60", mobile ? "hidden" : "right-10 xl:right-[max(4rem,calc((100vw-1760px)/2+4rem))] top-8")}>
           <AnimatePresence mode="wait" initial={false}>
             <motion.span key={String(end)} initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} transition={{ duration: 0.3 }} className="block">
               {end ? "All pieces available below ↓" : "Winter line-up · Scroll to explore"}
@@ -189,7 +189,7 @@ export function LineupHero({ items }: { items: LineupItem[] }) {
 
         {/* bottom bar */}
         <div className="absolute inset-x-0 bottom-0 z-30">
-          <div className="mx-auto flex max-w-[1400px] flex-col gap-3 px-5 pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:px-10 sm:pb-10">
+          <div className="container-wide flex flex-col gap-3 pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:pb-10">
             <div className="flex min-w-0 items-end gap-4 sm:block">
               <p className="shrink-0 font-serif text-[15px] tabular-nums text-ink/70" data-testid="lineup-counter">
                 <span className="text-[26px] text-ink sm:text-[32px]">{pad(idx + 1)}</span> / {pad(n)}

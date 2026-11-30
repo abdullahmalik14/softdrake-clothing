@@ -9,7 +9,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
   const linkCls = "text-paper/70 transition-colors hover:text-paper";
   return (
     <footer className="relative mt-28 bg-ink text-paper">
-      <div className="mx-auto max-w-[1400px] px-5 pt-20 sm:px-10">
+      <div className="container-wide pt-20">
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-paper/50">Newsletter</p>
@@ -22,9 +22,11 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
             <div>
               <h3 className="eyebrow text-paper/40">Shop</h3>
               <ul className="mt-5 space-y-3 text-sm">
-                <li><Link href="/shop" className={linkCls}>All products</Link></li>
+                <li><Link href="/collections" className={linkCls}>All collections</Link></li>
+                <li><Link href="/new-in" className={linkCls}>New in</Link></li>
+                <li><Link href="/lookbook" className={linkCls}>Lookbook</Link></li>
                 {categories.map((c) => (
-                  <li key={c.slug}><Link href={`/shop?category=${c.slug}`} className={linkCls}>{c.name}</Link></li>
+                  <li key={c.slug}><Link href={`/collections?category=${c.slug}`} className={linkCls}>{c.name}</Link></li>
                 ))}
               </ul>
             </div>
@@ -35,7 +37,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
                 <li><Link href="/shipping" className={linkCls}>Shipping</Link></li>
                 <li><Link href="/returns" className={linkCls}>{site.commerce.returnDays}-day size exchange</Link></li>
                 <li><Link href="/size-guide" className={linkCls}>Size guide</Link></li>
-                <li><Link href="/about" className={linkCls}>The house</Link></li>
+                <li><Link href="/the-house" className={linkCls}>The house</Link></li>
                 <li><Link href="/contact" className={linkCls}>Contact</Link></li>
                 <li><a href={`mailto:${site.contact.email}`} className={linkCls}>{site.contact.email}</a></li>
                 <li><a href={`tel:${site.contact.phone.replace(/\s/g, "")}`} className={linkCls}>{site.contact.phone}</a></li>
@@ -60,12 +62,12 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-20 max-w-[1400px] overflow-hidden px-5 sm:px-10">
+      <div className="container-wide mt-20 overflow-hidden">
         <p className="select-none whitespace-nowrap text-center font-serif italic leading-[0.9] tracking-[-0.04em] text-paper/[0.1] text-[clamp(4rem,19vw,19rem)]" aria-hidden>
           {site.brand.shortName.toLowerCase()}
         </p>
       </div>
-      <div className="mx-auto flex max-w-[1400px] flex-col gap-2 border-t border-paper/10 px-5 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between sm:px-10">
+      <div className="container-wide flex flex-col gap-2 border-t border-paper/10 py-6 text-xs text-paper/40 sm:flex-row sm:justify-between">
         <span>© {new Date().getFullYear()} {site.brand.name}. All rights reserved.</span>
         <span>{site.brand.tagline}</span>
       </div>

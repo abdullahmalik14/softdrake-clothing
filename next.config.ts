@@ -24,6 +24,13 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  async redirects() {
+    // Old URLs keep working (query strings such as ?category= are carried over).
+    return [
+      { source: "/shop", destination: "/collections", permanent: true },
+      { source: "/about", destination: "/the-house", permanent: true },
+    ];
+  },
   async headers() {
     return [
       {

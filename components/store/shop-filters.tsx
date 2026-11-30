@@ -36,7 +36,7 @@ export function ShopFilters({ categories, sizes, count }: { categories: { name: 
 
   return (
     <div className={cn("sticky top-16 z-30 mt-12 border-y border-ink/10 bg-paper/90 backdrop-blur-xl transition-opacity lg:top-[72px]", pending && "opacity-70")} data-testid="shop-filters">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-4 px-5 sm:px-10">
+      <div className="container-wide flex items-center gap-4">
         <div className="no-scrollbar -ml-1 flex min-w-0 flex-1 items-center gap-6 overflow-x-auto py-1">
           {[{ name: "All", slug: "" }, ...categories].map((c) => (
             <button

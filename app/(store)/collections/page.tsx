@@ -8,9 +8,9 @@ import { site } from "@/lib/config";
 import { getCategories, getProducts } from "@/lib/catalog";
 import { toCard } from "@/lib/cards";
 
-export const metadata: Metadata = { title: "Shop" };
+export const metadata: Metadata = { title: "Collections", description: "The full winter catalogue: jackets, hoodies, sweatshirts, knitwear, t-shirts and trousers." };
 
-export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
+export default async function CollectionsPage({ searchParams }: PageProps<"/collections">) {
   const sp = await searchParams;
   const pick = (k: string) => (typeof sp[k] === "string" ? (sp[k] as string) : undefined);
   const q = pick("q")?.slice(0, 80);
@@ -23,11 +23,11 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
 
   return (
     <div className="pb-10">
-      <div className="mx-auto max-w-[1400px] px-5 pt-10 sm:px-10 sm:pt-16">
+      <div className="container-wide pt-10 sm:pt-16">
         <nav className="flex items-center gap-2 text-[11px] uppercase tracking-[0.16em] text-muted" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-ink">Home</Link>
           <span>/</span>
-          <Link href="/shop" className="hover:text-ink">Shop</Link>
+          <Link href="/collections" className="hover:text-ink">Collections</Link>
           {current && (
             <>
               <span>/</span>
@@ -45,12 +45,12 @@ export default async function ShopPage({ searchParams }: PageProps<"/shop">) {
       <Suspense>
         <ShopFilters categories={categories.map((c) => ({ name: c.name, slug: c.slug }))} sizes={site.commerce.sizes} count={products.length} />
       </Suspense>
-      <div className="mx-auto max-w-[1400px] px-5 sm:px-10">
+      <div className="container-wide">
         {products.length === 0 ? (
           <div className="py-28 text-center">
             <p className="font-serif text-4xl">Nothing matches yet.</p>
             <p className="mt-3 text-muted">Try another category, size or search.</p>
-            <Link href="/shop" className="mt-8 inline-block border-b border-ink pb-1 text-[12px] font-medium uppercase tracking-[0.16em]">Clear filters</Link>
+            <Link href="/collections" className="mt-8 inline-block border-b border-ink pb-1 text-[12px] font-medium uppercase tracking-[0.16em]">Clear filters</Link>
           </div>
         ) : (
           <div className="mt-8 grid grid-cols-2 gap-x-2 gap-y-10 sm:gap-x-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-14" data-testid="shop-grid">

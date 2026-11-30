@@ -44,7 +44,7 @@ export function CheckoutForm({
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
         <p className="font-serif text-4xl">Your bag is empty</p>
-        <Link href="/shop" className={buttonVariants({ className: "mt-8" })}>Shop now</Link>
+        <Link href="/collections" className={buttonVariants({ className: "mt-8" })}>Shop now</Link>
       </div>
     );
   }

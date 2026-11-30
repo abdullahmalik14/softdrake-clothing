@@ -81,7 +81,7 @@ export function WinterRail({ items, caption }: { items: WinterRailItem[]; captio
                 View {current.name.split(" · ")[0]} · {current.tag} <ArrowUpRight className="h-4 w-4" />
               </Link>
             ) : null}
-            <Link href="/shop" className={buttonVariants({ variant: current ? "outline" : "default", size: "lg" })}>
+            <Link href="/collections" className={buttonVariants({ variant: current ? "outline" : "default", size: "lg" })}>
               Shop the collection <ArrowRight className="h-4 w-4" />
             </Link>
           </div>
