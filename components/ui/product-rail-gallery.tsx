@@ -778,9 +778,13 @@ export function ClothingRailHero({
     if (!playing || reduced || openIndex !== null || count === 0 || !size.width) return;
     const first = window.setTimeout(function advance() {
       const current = live.current.active;
-      choose(current === null ? 0 : (current + 1) % live.current.count);
+      const n = live.current.count;
+      // Start on the centre piece (where the eye lands), then walk every
+      // item on the rail — including both ends — so the middle tees turn too.
+      const mid = Math.floor((n - 1) / 2);
+      choose(current === null ? mid : (current + 1) % n);
       timer = window.setTimeout(advance, interval);
-    }, active === null ? 1100 : interval);
+    }, active === null ? 900 : interval);
     let timer = first;
     return () => window.clearTimeout(timer);
   }, [playing, reduced, openIndex, count, interval, size.width, choose, active]);
@@ -975,6 +979,7 @@ export function ClothingRailHero({
               ref={(node) => { slots.current[i] = node; }}
               type="button"
               data-garment={i}
+              data-testid={`rail-garment-${i}`}
               data-front={turned || undefined}
               tabIndex={i === (active ?? focusIndex) ? 0 : -1}
               aria-label={item.name}
