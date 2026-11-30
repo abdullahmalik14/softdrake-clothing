@@ -15,7 +15,10 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
   const { slug } = await params;
   const p = await getProductBySlug(slug);
   if (!p) notFound();
-  const related = (await getProducts({ category: p.category?.slug, take: 5 })).filter((r) => r.id !== p.id).slice(0, 4);
+  const others = (await getProducts({ take: 24 })).filter((r) => r.id !== p.id);
+  const same = others.filter((r) => r.category?.slug === p.category?.slug);
+  const rest = others.filter((r) => r.category?.slug !== p.category?.slug);
+  const related = [...same, ...rest].slice(0, 4);
 
   return (
     <div className="container-wide pt-0 lg:pt-8">

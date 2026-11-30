@@ -15,7 +15,7 @@ export default async function StoreLayout({ children }: LayoutProps<"/">) {
   return (
     <>
       <Header categories={cats} announcements={announcements} />
-      <main className="flex-1">{children}</main>
+      <main>{children}</main>
       <Footer categories={cats} />
       <CartDrawer freeShippingThreshold={settings.freeShippingThreshold} />
     </>

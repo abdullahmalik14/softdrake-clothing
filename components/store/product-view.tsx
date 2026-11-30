@@ -132,30 +132,48 @@ export function ProductView({ p }: { p: ProductViewData }) {
             </div>
           )}
         </div>
-        {/* desktop: editorial stack */}
-        <div className="hidden gap-2 lg:grid lg:grid-cols-2">
-          {slides.map((s, i) => (
-            <motion.div
-              key={`${s.key}-${hex}`}
-              initial={{ opacity: 0, y: 24 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: i * 0.08, ease: [0.22, 1, 0.36, 1] }}
-              className={cn("group overflow-hidden rounded-[2px]", i === 0 && "col-span-2 rounded-[2px]")}
-              style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}
-            >
-              <ProductThumb
-                image={s.image}
-                garment={p.garment}
-                color={hex}
-                name={p.name}
-                className={i === 0 ? "aspect-[4/5]" : "aspect-[3/4]"}
-                sizes={i === 0 ? "58vw" : "29vw"}
-                priority={i === 0}
-                imgClassName="transition-transform duration-[1.6s] ease-luxe group-hover:scale-[1.04]"
-                artClassName="p-[16%]"
-              />
-            </motion.div>
-          ))}
+        {/* desktop: one hero plus a compact thumb row — never a lone half-width tile */}
+        <div className="hidden lg:block">
+          <div className="group overflow-hidden rounded-[2px]">
+            <ProductThumb
+              image={slides[active]?.image ?? null}
+              garment={p.garment}
+              color={hex}
+              name={p.name}
+              className="aspect-[4/5]"
+              sizes="58vw"
+              priority
+              imgClassName="transition-transform duration-[1.6s] ease-luxe group-hover:scale-[1.04]"
+              artClassName="p-[16%]"
+            />
+          </div>
+          {slides.length > 1 && (
+            <div className="mt-2 grid max-w-md grid-cols-4 gap-2">
+              {slides.map((s, i) => (
+                <button
+                  key={s.key}
+                  type="button"
+                  aria-label={`View image ${i + 1}`}
+                  aria-current={active === i}
+                  onClick={() => setActive(i)}
+                  className={cn(
+                    "overflow-hidden rounded-[2px] ring-1 ring-inset transition-opacity",
+                    active === i ? "ring-ink" : "ring-ink/15 opacity-70 hover:opacity-100",
+                  )}
+                >
+                  <ProductThumb
+                    image={s.image}
+                    garment={p.garment}
+                    color={hex}
+                    name={p.name}
+                    className="aspect-[4/5]"
+                    sizes="10vw"
+                    artClassName="p-[16%]"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
         </div>
       </div>
 
