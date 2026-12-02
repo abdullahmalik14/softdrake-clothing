@@ -23,9 +23,15 @@ import {
   toggleProductField,
   updateCustomerRecord,
 } from "@/lib/admin-queries";
+import { isDemoId } from "@/lib/admin-demo";
 import { GARMENT_TYPES } from "@/components/store/garment-art";
 
 export type ActionState = { ok?: boolean; error?: string; message?: string };
+
+const DEMO_WRITE = "Demo records are not written to the database.";
+function ifDemo(id: string | null | undefined): ActionState | null {
+  return id && isDemoId(id) ? { error: DEMO_WRITE } : null;
+}
 
 const lines = (v: FormDataEntryValue | null) =>
   String(v ?? "")
@@ -62,6 +68,8 @@ const productSchema = z.object({
 export async function saveProduct(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const id = String(formData.get("id") ?? "") || null;
+  const blocked = ifDemo(id);
+  if (blocked) return blocked;
   const parsed = productSchema.safeParse({
     name: formData.get("name"),
     slug: formData.get("slug") || undefined,
@@ -120,6 +128,7 @@ export async function saveProduct(_prev: ActionState, formData: FormData): Promi
 export async function deleteProduct(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
+  if (isDemoId(id)) return;
   await deleteProductRecord(id);
   revalidateStore();
   redirect("/admin/products");
@@ -128,6 +137,7 @@ export async function deleteProduct(formData: FormData) {
 export async function toggleProduct(formData: FormData) {
   await requireAdmin();
   const id = String(formData.get("id"));
+  if (isDemoId(id)) return;
   const field = formData.get("field") === "featured" ? "featured" : "active";
   await toggleProductField(id, field);
   revalidateStore();
@@ -143,6 +153,8 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
   const slug = slugify(String(formData.get("slug") ?? "") || name);
   const description = String(formData.get("description") ?? "").trim().slice(0, 500);
   const sortOrder = Number(formData.get("sortOrder") ?? 0) || 0;
+  const blocked = ifDemo(id);
+  if (blocked) return blocked;
   const clash = await findCategoryIdBySlug(slug, id);
   if (clash) return { error: `Slug "${slug}" is already used` };
   await saveCategoryRecord(id, { name, slug, description, sortOrder });
@@ -152,7 +164,9 @@ export async function saveCategory(_prev: ActionState, formData: FormData): Prom
 
 export async function deleteCategory(formData: FormData) {
   await requireAdmin();
-  await deleteCategoryRecord(String(formData.get("id")));
+  const id = String(formData.get("id"));
+  if (isDemoId(id)) return;
+  await deleteCategoryRecord(id);
   revalidateStore();
 }
 
@@ -161,6 +175,7 @@ export async function deleteCategory(formData: FormData) {
 export async function updateOrder(_prev: ActionState, formData: FormData): Promise<ActionState> {
   await requireAdmin();
   const id = String(formData.get("id"));
+  if (isDemoId(id)) return { error: DEMO_WRITE };
   const statusRaw = String(formData.get("status") ?? "");
   if (!isStatus(statusRaw)) return { error: "Unknown status" };
   const status: OrderStatusValue = statusRaw;
@@ -224,6 +239,7 @@ export async function updateCustomer(_prev: ActionState, formData: FormData): Pr
     .map((t) => t.trim())
     .filter(Boolean)
     .slice(0, 20);
+  if (isDemoId(id)) return { error: "Demo client records are not written to the database." };
   await updateCustomerRecord(id, notes, tags);
   revalidatePath(`/admin/customers/${id}`);
   return { ok: true, message: "Customer saved" };

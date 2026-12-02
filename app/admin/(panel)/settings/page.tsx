@@ -1,34 +1,35 @@
 import { getSettings } from "@/lib/settings";
-import { listSubscribers } from "@/lib/admin-queries";
+import { subscribersForAdmin, isAdminDemo } from "@/lib/admin-source";
 import { site } from "@/lib/config";
-import { Card } from "@/components/ui/card";
+import { AdminCard, DemoMark } from "@/components/admin/ui";
 import { PageHeader } from "@/components/admin/page-header";
 import { SettingsForm } from "@/components/admin/forms";
 
 export const metadata = { title: "Settings" };
 
 export default async function SettingsPage() {
-  const [settings, newsletter] = await Promise.all([getSettings(), listSubscribers()]);
+  const [settings, newsletter] = await Promise.all([getSettings(), subscribersForAdmin()]);
   const { subscribers, count: subscriberCount } = newsletter;
   const smtp = Boolean(process.env.SMTP_HOST);
   return (
     <>
-      <PageHeader title="Settings" description="Store rules you can change any time." />
+      <PageHeader title="House rules" description="Shipping, notices and the small switches that keep the desk running." eyebrow="Settings" />
+      <DemoMark show={isAdminDemo()} />
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
-        <Card><SettingsForm settings={settings} /></Card>
+        <AdminCard><SettingsForm settings={settings} /></AdminCard>
         <div className="space-y-6">
-          <Card className="text-sm">
-            <h2 className="font-medium">Brand (site.config.json)</h2>
+          <AdminCard className="text-sm">
+            <h2 className="font-serif text-2xl">Brand (site.config.json)</h2>
             <p className="mt-2 text-muted">Brand name, logo text, contact details, social links, currency and colours live in <code className="rounded bg-ink/5 px-1">site.config.json</code> at the project root. Edit that one file and redeploy to rename the store.</p>
             <dl className="mt-4 space-y-1">
               <div className="flex justify-between"><dt className="text-muted">Brand</dt><dd>{site.brand.name}</dd></div>
               <div className="flex justify-between"><dt className="text-muted">Currency</dt><dd>{site.commerce.currency} ({site.commerce.currencySymbol})</dd></div>
               <div className="flex justify-between"><dt className="text-muted">Contact</dt><dd>{site.contact.email}</dd></div>
             </dl>
-          </Card>
-          <Card className="text-sm" data-testid="subscribers">
+          </AdminCard>
+          <AdminCard className="text-sm" data-testid="subscribers">
             <div className="flex items-center justify-between">
-              <h2 className="font-medium">Newsletter subscribers</h2>
+              <h2 className="font-serif text-2xl">Newsletter subscribers</h2>
               <span className="rounded-md bg-ink/5 px-2 py-0.5 text-xs font-medium tabular-nums">{subscriberCount}</span>
             </div>
             {subscribers.length === 0 ? (
@@ -43,15 +44,15 @@ export default async function SettingsPage() {
                 ))}
               </ul>
             )}
-          </Card>
-          <Card className="text-sm">
-            <h2 className="font-medium">Email</h2>
-            <p className="mt-2">{smtp ? <span className="text-emerald-700">SMTP is configured — order emails are sent.</span> : <span className="text-amber-700">SMTP is not configured — orders still work, but no emails are sent. Add SMTP_* env vars.</span>}</p>
-          </Card>
-          <Card className="text-sm">
-            <h2 className="font-medium">Payments</h2>
+          </AdminCard>
+          <AdminCard className="text-sm">
+            <h2 className="font-serif text-2xl">Email</h2>
+            <p className="mt-2">{smtp ? <span className="text-[color:var(--admin-sage)]">SMTP is configured — order emails are sent.</span> : <span className="text-[color:var(--admin-rust)]">SMTP is not configured — orders still work, but no emails are sent. Add SMTP_* env vars.</span>}</p>
+          </AdminCard>
+          <AdminCard className="text-sm">
+            <h2 className="font-serif text-2xl">Payments</h2>
             <p className="mt-2 text-muted">Cash on Delivery is active. A card/wallet gateway can be added later in <code className="rounded bg-ink/5 px-1">lib/payments</code>.</p>
-          </Card>
+          </AdminCard>
         </div>
       </div>
     </>

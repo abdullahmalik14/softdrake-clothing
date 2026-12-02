@@ -12,7 +12,7 @@ const buttonBase = cva(
         outline: "border border-ink bg-transparent text-ink hover:bg-ink hover:text-paper",
         ghost: "hover:bg-ink/5",
         link: "underline-offset-4 hover:underline px-0",
-        danger: "bg-rose-600 text-white hover:bg-rose-700",
+        danger: "bg-rose-600 text-white hover:bg-rose-700 in-[.admin]:bg-[#8C3B24] in-[.admin]:hover:bg-[#6F2E1C]",
       },
       size: {
         default: "h-12 px-7 in-[.admin]:h-10 in-[.admin]:px-5",

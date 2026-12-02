@@ -1,0 +1,3319 @@
+{
+  "meta": {
+    "label": "SoftDrake atelier demo",
+    "asOf": "2026-12-02",
+    "currency": "PKR",
+    "note": "Frontend demo figures for the house CRM. Not written to Supabase."
+  },
+  "kpis": {
+    "revenue30": 282120,
+    "orders30": 23,
+    "todayRevenue": 28470,
+    "todayOrders": 2,
+    "aov": 10854,
+    "deliveredTotal": 202750,
+    "customers": 16,
+    "products": 20,
+    "lowStockCount": 6
+  },
+  "revenue": [
+    {
+      "day": "22 Oct",
+      "date": "2026-10-22",
+      "revenue": 7990,
+      "orders": 1
+    },
+    {
+      "day": "23 Oct",
+      "date": "2026-10-23",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "24 Oct",
+      "date": "2026-10-24",
+      "revenue": 13900,
+      "orders": 1
+    },
+    {
+      "day": "25 Oct",
+      "date": "2026-10-25",
+      "revenue": 8730,
+      "orders": 1
+    },
+    {
+      "day": "26 Oct",
+      "date": "2026-10-26",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "27 Oct",
+      "date": "2026-10-27",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "28 Oct",
+      "date": "2026-10-28",
+      "revenue": 9990,
+      "orders": 1
+    },
+    {
+      "day": "29 Oct",
+      "date": "2026-10-29",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "30 Oct",
+      "date": "2026-10-30",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "31 Oct",
+      "date": "2026-10-31",
+      "revenue": 16980,
+      "orders": 1
+    },
+    {
+      "day": "01 Nov",
+      "date": "2026-11-01",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "02 Nov",
+      "date": "2026-11-02",
+      "revenue": 7740,
+      "orders": 1
+    },
+    {
+      "day": "03 Nov",
+      "date": "2026-11-03",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "04 Nov",
+      "date": "2026-11-04",
+      "revenue": 12990,
+      "orders": 1
+    },
+    {
+      "day": "05 Nov",
+      "date": "2026-11-05",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "06 Nov",
+      "date": "2026-11-06",
+      "revenue": 10220,
+      "orders": 1
+    },
+    {
+      "day": "07 Nov",
+      "date": "2026-11-07",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "08 Nov",
+      "date": "2026-11-08",
+      "revenue": 9730,
+      "orders": 1
+    },
+    {
+      "day": "09 Nov",
+      "date": "2026-11-09",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "10 Nov",
+      "date": "2026-11-10",
+      "revenue": 14490,
+      "orders": 1
+    },
+    {
+      "day": "11 Nov",
+      "date": "2026-11-11",
+      "revenue": 6740,
+      "orders": 1
+    },
+    {
+      "day": "12 Nov",
+      "date": "2026-11-12",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "13 Nov",
+      "date": "2026-11-13",
+      "revenue": 16470,
+      "orders": 1
+    },
+    {
+      "day": "14 Nov",
+      "date": "2026-11-14",
+      "revenue": 13100,
+      "orders": 1
+    },
+    {
+      "day": "15 Nov",
+      "date": "2026-11-15",
+      "revenue": 14970,
+      "orders": 1
+    },
+    {
+      "day": "16 Nov",
+      "date": "2026-11-16",
+      "revenue": 6240,
+      "orders": 1
+    },
+    {
+      "day": "17 Nov",
+      "date": "2026-11-17",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "18 Nov",
+      "date": "2026-11-18",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "19 Nov",
+      "date": "2026-11-19",
+      "revenue": 7740,
+      "orders": 1
+    },
+    {
+      "day": "20 Nov",
+      "date": "2026-11-20",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "21 Nov",
+      "date": "2026-11-21",
+      "revenue": 15480,
+      "orders": 1
+    },
+    {
+      "day": "22 Nov",
+      "date": "2026-11-22",
+      "revenue": 22470,
+      "orders": 1
+    },
+    {
+      "day": "23 Nov",
+      "date": "2026-11-23",
+      "revenue": 0,
+      "orders": 0
+    },
+    {
+      "day": "24 Nov",
+      "date": "2026-11-24",
+      "revenue": 9990,
+      "orders": 1
+    },
+    {
+      "day": "25 Nov",
+      "date": "2026-11-25",
+      "revenue": 7990,
+      "orders": 1
+    },
+    {
+      "day": "26 Nov",
+      "date": "2026-11-26",
+      "revenue": 9980,
+      "orders": 1
+    },
+    {
+      "day": "27 Nov",
+      "date": "2026-11-27",
+      "revenue": 8230,
+      "orders": 1
+    },
+    {
+      "day": "28 Nov",
+      "date": "2026-11-28",
+      "revenue": 8730,
+      "orders": 1
+    },
+    {
+      "day": "29 Nov",
+      "date": "2026-11-29",
+      "revenue": 16980,
+      "orders": 1
+    },
+    {
+      "day": "30 Nov",
+      "date": "2026-11-30",
+      "revenue": 12990,
+      "orders": 1
+    },
+    {
+      "day": "01 Dec",
+      "date": "2026-12-01",
+      "revenue": 28120,
+      "orders": 2
+    },
+    {
+      "day": "02 Dec",
+      "date": "2026-12-02",
+      "revenue": 28470,
+      "orders": 2
+    }
+  ],
+  "statusCounts": [
+    {
+      "status": "Order placed",
+      "key": "PENDING",
+      "count": 2
+    },
+    {
+      "status": "Confirmed",
+      "key": "CONFIRMED",
+      "count": 2
+    },
+    {
+      "status": "Packed",
+      "key": "PACKED",
+      "count": 1
+    },
+    {
+      "status": "Dispatched",
+      "key": "SHIPPED",
+      "count": 1
+    },
+    {
+      "status": "Out for delivery",
+      "key": "OUT_FOR_DELIVERY",
+      "count": 1
+    },
+    {
+      "status": "Delivered",
+      "key": "DELIVERED",
+      "count": 20
+    },
+    {
+      "status": "Cancelled",
+      "key": "CANCELLED",
+      "count": 1
+    },
+    {
+      "status": "Returned",
+      "key": "RETURNED",
+      "count": 1
+    }
+  ],
+  "categorySales": [
+    {
+      "category": "Jackets",
+      "revenue": 154380,
+      "orders": 12,
+      "units": 12
+    },
+    {
+      "category": "Trousers",
+      "revenue": 51430,
+      "orders": 7,
+      "units": 7
+    },
+    {
+      "category": "Hoodies",
+      "revenue": 42930,
+      "orders": 7,
+      "units": 7
+    },
+    {
+      "category": "Knitwear",
+      "revenue": 29360,
+      "orders": 4,
+      "units": 4
+    },
+    {
+      "category": "T-Shirts",
+      "revenue": 7470,
+      "orders": 3,
+      "units": 3
+    },
+    {
+      "category": "Sweatshirts",
+      "revenue": 4990,
+      "orders": 1,
+      "units": 1
+    }
+  ],
+  "topProducts": [
+    {
+      "revenue": 72450,
+      "units": 5,
+      "name": "Camel Wrap Overcoat",
+      "slug": "camel-wrap-overcoat",
+      "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "revenue": 51960,
+      "units": 4,
+      "name": "Arctic Quilted Puffer",
+      "slug": "arctic-quilted-puffer",
+      "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "revenue": 31960,
+      "units": 4,
+      "name": "Wide Wool Trouser",
+      "slug": "wide-wool-trouser",
+      "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "revenue": 29970,
+      "units": 3,
+      "name": "Rust Bomber Jacket",
+      "slug": "midnight-bomber-jacket",
+      "image": "/home/rail-07-front.webp"
+    },
+    {
+      "revenue": 29950,
+      "units": 5,
+      "name": "Heavyweight Pullover Hoodie",
+      "slug": "heavyweight-pullover-hoodie",
+      "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "revenue": 22470,
+      "units": 3,
+      "name": "Cable Knit Sweater",
+      "slug": "cable-knit-sweater",
+      "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    }
+  ],
+  "lowStock": [
+    {
+      "id": "demo-var-01",
+      "productName": "Merino Crew Knit",
+      "slug": "merino-crew-knit",
+      "colorName": "Navy",
+      "size": "M",
+      "stock": 2
+    },
+    {
+      "id": "demo-var-02",
+      "productName": "Camel Wrap Overcoat",
+      "slug": "camel-wrap-overcoat",
+      "colorName": "Camel",
+      "size": "S",
+      "stock": 1
+    },
+    {
+      "id": "demo-var-03",
+      "productName": "Arctic Quilted Puffer",
+      "slug": "arctic-quilted-puffer",
+      "colorName": "Ivory",
+      "size": "XL",
+      "stock": 3
+    },
+    {
+      "id": "demo-var-04",
+      "productName": "Boxy Everyday Tee",
+      "slug": "long-sleeve-waffle-tee",
+      "colorName": "Sand",
+      "size": "L",
+      "stock": 0
+    },
+    {
+      "id": "demo-var-05",
+      "productName": "Ribbed Turtleneck Knit",
+      "slug": "ribbed-mock-neck-knit",
+      "colorName": "Forest",
+      "size": "S",
+      "stock": 2
+    },
+    {
+      "id": "demo-var-06",
+      "productName": "Rust Bomber Jacket",
+      "slug": "midnight-bomber-jacket",
+      "colorName": "Rust",
+      "size": "M",
+      "stock": 3
+    }
+  ],
+  "activity": [
+    {
+      "at": "2026-12-02T09:15:00+05:00",
+      "title": "New order",
+      "text": "SDC-24101 · Sara Ahmed · Camel Wrap Overcoat",
+      "tone": "order"
+    },
+    {
+      "at": "2026-12-02T08:40:00+05:00",
+      "title": "New order",
+      "text": "SDC-24102 · Hassan Raza · Hoodie + Wide Wool Trouser",
+      "tone": "order"
+    },
+    {
+      "at": "2026-12-01T18:05:00+05:00",
+      "title": "Order confirmed",
+      "text": "SDC-24103 confirmed after a call to Clifton.",
+      "tone": "ok"
+    },
+    {
+      "at": "2026-12-01T14:20:00+05:00",
+      "title": "Low stock",
+      "text": "Camel Wrap Overcoat · Camel · S is down to 1.",
+      "tone": "warn"
+    },
+    {
+      "at": "2026-11-30T11:00:00+05:00",
+      "title": "Packed",
+      "text": "SDC-24105 packed and waiting for TCS pickup.",
+      "tone": "ok"
+    },
+    {
+      "at": "2026-11-29T16:45:00+05:00",
+      "title": "Dispatched",
+      "text": "SDC-24106 handed to TCS for Islamabad.",
+      "tone": "ok"
+    },
+    {
+      "at": "2026-11-28T19:10:00+05:00",
+      "title": "Out for delivery",
+      "text": "SDC-24107 is with the Leopards rider in E-11.",
+      "tone": "ok"
+    },
+    {
+      "at": "2026-11-27T13:02:00+05:00",
+      "title": "Delivered",
+      "text": "Usman Ali in Multan received the cargo trouser.",
+      "tone": "ok"
+    },
+    {
+      "at": "2026-11-26T10:30:00+05:00",
+      "title": "Newsletter",
+      "text": "mikael@studio.pk signed up for rail notices.",
+      "tone": "note"
+    },
+    {
+      "at": "2026-11-23T12:00:00+05:00",
+      "title": "Cancelled",
+      "text": "SDC-24112 cancelled on the confirmation call.",
+      "tone": "warn"
+    },
+    {
+      "at": "2026-11-18T15:18:00+05:00",
+      "title": "Returned",
+      "text": "Maryam Iqbal returned the merino crew for a size exchange.",
+      "tone": "warn"
+    }
+  ],
+  "customers": [
+    {
+      "id": "demo-cus-01",
+      "name": "Ayesha Siddiqui",
+      "phone": "0300 512 4481",
+      "email": "ayesha.s@gmail.com",
+      "city": "Karachi",
+      "address": "House 12, Street 7, Clifton Block 5",
+      "postal": "75600",
+      "tags": [
+        "VIP",
+        "repeat"
+      ],
+      "notes": "Prefers M in knits, S in trousers. Call after 6pm. Regular for winter drops.",
+      "since": "2025-11-03"
+    },
+    {
+      "id": "demo-cus-02",
+      "name": "Bilal Khan",
+      "phone": "0321 889 1204",
+      "email": "bilal.khan@outlook.com",
+      "city": "Lahore",
+      "address": "44-K, DHA Phase 5",
+      "postal": "54792",
+      "tags": [
+        "wholesale-enquiry"
+      ],
+      "notes": "Asked about a 12-piece staff order for a studio in Gulberg.",
+      "since": "2026-01-18"
+    },
+    {
+      "id": "demo-cus-03",
+      "name": "Fatima Noor",
+      "phone": "0333 445 7782",
+      "email": "fatima.noor@icloud.com",
+      "city": "Islamabad",
+      "address": "House 9, Street 22, F-7/2",
+      "postal": "44000",
+      "tags": [
+        "VIP"
+      ],
+      "notes": "Collects the overcoat every season. Size L.",
+      "since": "2025-09-12"
+    },
+    {
+      "id": "demo-cus-04",
+      "name": "Hassan Raza",
+      "phone": "0345 221 0933",
+      "email": "h.raza@gmail.com",
+      "city": "Karachi",
+      "address": "C-18, PECHS Block 2",
+      "postal": "75400",
+      "tags": [
+        "new"
+      ],
+      "notes": "",
+      "since": "2026-10-28"
+    },
+    {
+      "id": "demo-cus-05",
+      "name": "Zainab Malik",
+      "phone": "0302 667 4410",
+      "email": "zainab.malik@yahoo.com",
+      "city": "Lahore",
+      "address": "88, Main Boulevard, Gulberg III",
+      "postal": "54660",
+      "tags": [
+        "repeat"
+      ],
+      "notes": "Gifts pieces to her brother — confirm size on the call.",
+      "since": "2026-02-02"
+    },
+    {
+      "id": "demo-cus-06",
+      "name": "Omar Sheikh",
+      "phone": "0315 908 2261",
+      "email": "omar.sheikh@gmail.com",
+      "city": "Islamabad",
+      "address": "Apartment 4B, F-10 Markaz",
+      "postal": "44000",
+      "tags": [],
+      "notes": "Works late; WhatsApp preferred.",
+      "since": "2026-08-19"
+    },
+    {
+      "id": "demo-cus-07",
+      "name": "Sara Ahmed",
+      "phone": "0335 112 7789",
+      "email": "sara.ahmed14@gmail.com",
+      "city": "Karachi",
+      "address": "23rd Street, Phase 6, DHA",
+      "postal": "75500",
+      "tags": [
+        "VIP",
+        "early-drop"
+      ],
+      "notes": "Wants first look at the next rail. Size S coat, M knit.",
+      "since": "2025-10-01"
+    },
+    {
+      "id": "demo-cus-08",
+      "name": "Usman Ali",
+      "phone": "0301 554 8821",
+      "email": null,
+      "city": "Multan",
+      "address": "House 5, Hussain Agahi Road",
+      "postal": "60000",
+      "tags": [
+        "new"
+      ],
+      "notes": "No email — SMS and call only.",
+      "since": "2026-11-04"
+    },
+    {
+      "id": "demo-cus-09",
+      "name": "Hira Qureshi",
+      "phone": "0322 441 0056",
+      "email": "hira.q@gmail.com",
+      "city": "Karachi",
+      "address": "B-72, Block N, North Nazimabad",
+      "postal": "74700",
+      "tags": [
+        "repeat"
+      ],
+      "notes": "Prefers navy and charcoal. Avoid rust.",
+      "since": "2026-03-21"
+    },
+    {
+      "id": "demo-cus-10",
+      "name": "Ali Haider",
+      "phone": "0310 778 2309",
+      "email": "ali.haider@hotmail.com",
+      "city": "Faisalabad",
+      "address": "P-204, Susan Road",
+      "postal": "38000",
+      "tags": [],
+      "notes": "",
+      "since": "2026-09-15"
+    },
+    {
+      "id": "demo-cus-11",
+      "name": "Maryam Iqbal",
+      "phone": "0331 990 4412",
+      "email": "maryam.iqbal@gmail.com",
+      "city": "Lahore",
+      "address": "12, Model Town Link Road",
+      "postal": "54700",
+      "tags": [
+        "repeat"
+      ],
+      "notes": "Exchange last season's trouser — settled.",
+      "since": "2026-04-09"
+    },
+    {
+      "id": "demo-cus-12",
+      "name": "Ahmed Bukhari",
+      "phone": "0308 221 7765",
+      "email": "a.bukhari@gmail.com",
+      "city": "Karachi",
+      "address": "C-4, KDA Scheme 1",
+      "postal": "75350",
+      "tags": [
+        "new"
+      ],
+      "notes": "",
+      "since": "2026-11-16"
+    },
+    {
+      "id": "demo-cus-13",
+      "name": "Noor Fatima",
+      "phone": "0346 334 1180",
+      "email": "noor.fatima@outlook.com",
+      "city": "Rawalpindi",
+      "address": "House 31, Satellite Town",
+      "postal": "46000",
+      "tags": [],
+      "notes": "Called twice about shipping to Rawalpindi — TCS is fine.",
+      "since": "2026-07-22"
+    },
+    {
+      "id": "demo-cus-14",
+      "name": "Danish Farooq",
+      "phone": "0324 665 0091",
+      "email": "danish.f@gmail.com",
+      "city": "Karachi",
+      "address": "Shop 2 upstairs, Bahadurabad",
+      "postal": "74800",
+      "tags": [
+        "wholesale-enquiry"
+      ],
+      "notes": "Runs a small menswear counter. Interested in 6 puffers.",
+      "since": "2026-10-11"
+    },
+    {
+      "id": "demo-cus-15",
+      "name": "Rabia Shah",
+      "phone": "0336 218 4402",
+      "email": "rabia.shah@gmail.com",
+      "city": "Peshawar",
+      "address": "University Town, Street 8",
+      "postal": "25120",
+      "tags": [
+        "new"
+      ],
+      "notes": "",
+      "since": "2026-11-21"
+    },
+    {
+      "id": "demo-cus-16",
+      "name": "Hamza Tariq",
+      "phone": "0305 447 8123",
+      "email": "hamza.tariq@gmail.com",
+      "city": "Islamabad",
+      "address": "House 18, Street 9, E-11",
+      "postal": "44000",
+      "tags": [
+        "repeat"
+      ],
+      "notes": "Always takes L in the hoodie.",
+      "since": "2026-01-29"
+    }
+  ],
+  "orders": [
+    {
+      "id": "demo-ord-01",
+      "number": "SDC-240101",
+      "accessKey": "demo-key-01",
+      "customerId": "demo-cus-07",
+      "name": "Sara Ahmed",
+      "email": "sara.ahmed14@gmail.com",
+      "phone": "0335 112 7789",
+      "address": "23rd Street, Phase 6, DHA",
+      "city": "Karachi",
+      "postalCode": "75500",
+      "customerNote": "Please call before dispatch — I'll be in Defence.",
+      "subtotal": 14490,
+      "shippingFee": 0,
+      "total": 14490,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "PENDING",
+      "courier": "",
+      "trackingNumber": "",
+      "trackingUrl": "",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-12-02T11:07:00+05:00",
+      "updatedAt": "2026-12-02T11:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-01-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Camel Wrap Overcoat",
+          "slug": "camel-wrap-overcoat",
+          "size": "M",
+          "colorName": "Camel",
+          "garment": "jacket",
+          "color": "#a47a4c",
+          "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80",
+          "price": 14490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-01-1",
+          "status": "PENDING",
+          "note": "Please call before dispatch — I'll be in Defence.",
+          "createdAt": "2026-12-02T11:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP",
+        "early-drop"
+      ]
+    },
+    {
+      "id": "demo-ord-02",
+      "number": "SDC-240102",
+      "accessKey": "demo-key-02",
+      "customerId": "demo-cus-04",
+      "name": "Hassan Raza",
+      "email": "h.raza@gmail.com",
+      "phone": "0345 221 0933",
+      "address": "C-18, PECHS Block 2",
+      "city": "Karachi",
+      "postalCode": "75400",
+      "customerNote": "",
+      "subtotal": 13980,
+      "shippingFee": 0,
+      "total": 13980,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "PENDING",
+      "courier": "",
+      "trackingNumber": "",
+      "trackingUrl": "",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-12-02T12:14:00+05:00",
+      "updatedAt": "2026-12-02T11:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-02-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Heavyweight Pullover Hoodie",
+          "slug": "heavyweight-pullover-hoodie",
+          "size": "L",
+          "colorName": "Sand",
+          "garment": "hoodie",
+          "color": "#d8c8ad",
+          "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 5990,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-02-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Wide Wool Trouser",
+          "slug": "wide-wool-trouser",
+          "size": "M",
+          "colorName": "Charcoal",
+          "garment": "trousers",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-02-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-12-02T11:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-03",
+      "number": "SDC-240103",
+      "accessKey": "demo-key-03",
+      "customerId": "demo-cus-01",
+      "name": "Ayesha Siddiqui",
+      "email": "ayesha.s@gmail.com",
+      "phone": "0300 512 4481",
+      "address": "House 12, Street 7, Clifton Block 5",
+      "city": "Karachi",
+      "postalCode": "75600",
+      "customerNote": "",
+      "subtotal": 21380,
+      "shippingFee": 0,
+      "total": 21380,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "CONFIRMED",
+      "courier": "",
+      "trackingNumber": "",
+      "trackingUrl": "",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-12-01T13:21:00+05:00",
+      "updatedAt": "2026-12-02T12:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-03-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Camel Wrap Overcoat",
+          "slug": "camel-wrap-overcoat",
+          "size": "S",
+          "colorName": "Camel",
+          "garment": "jacket",
+          "color": "#a47a4c",
+          "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80",
+          "price": 14490,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-03-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Merino Crew Knit",
+          "slug": "merino-crew-knit",
+          "size": "M",
+          "colorName": "Navy",
+          "garment": "knit",
+          "color": "#1c2a4a",
+          "image": "https://images.pexels.com/photos/769733/pexels-photo-769733.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 6890,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-03-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-12-01T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-03-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-12-02T12:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP",
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-04",
+      "number": "SDC-240104",
+      "accessKey": "demo-key-04",
+      "customerId": "demo-cus-15",
+      "name": "Rabia Shah",
+      "email": "rabia.shah@gmail.com",
+      "phone": "0336 218 4402",
+      "address": "University Town, Street 8",
+      "city": "Peshawar",
+      "postalCode": "25120",
+      "customerNote": "",
+      "subtotal": 6490,
+      "shippingFee": 250,
+      "total": 6740,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "CONFIRMED",
+      "courier": "",
+      "trackingNumber": "",
+      "trackingUrl": "",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-12-01T14:28:00+05:00",
+      "updatedAt": "2026-12-02T12:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-04-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Essential Zip Hoodie",
+          "slug": "essential-zip-hoodie",
+          "size": "M",
+          "colorName": "Charcoal",
+          "garment": "hoodie",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/7671166/pexels-photo-7671166.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 6490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-04-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-12-01T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-04-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-12-02T12:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-05",
+      "number": "SDC-240105",
+      "accessKey": "demo-key-05",
+      "customerId": "demo-cus-12",
+      "name": "Ahmed Bukhari",
+      "email": "a.bukhari@gmail.com",
+      "phone": "0308 221 7765",
+      "address": "C-4, KDA Scheme 1",
+      "city": "Karachi",
+      "postalCode": "75350",
+      "customerNote": "",
+      "subtotal": 12990,
+      "shippingFee": 0,
+      "total": 12990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "PACKED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240005",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-30T15:35:00+05:00",
+      "updatedAt": "2026-12-02T13:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-05-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Arctic Quilted Puffer",
+          "slug": "arctic-quilted-puffer",
+          "size": "L",
+          "colorName": "Ivory",
+          "garment": "puffer",
+          "color": "#e7e5df",
+          "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80",
+          "price": 12990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-05-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-30T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-05-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-12-01T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-05-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-12-02T13:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-06",
+      "number": "SDC-240106",
+      "accessKey": "demo-key-06",
+      "customerId": "demo-cus-03",
+      "name": "Fatima Noor",
+      "email": "fatima.noor@icloud.com",
+      "phone": "0333 445 7782",
+      "address": "House 9, Street 22, F-7/2",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "Leave with the guard if I'm in a meeting.",
+      "subtotal": 14490,
+      "shippingFee": 0,
+      "total": 14490,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "SHIPPED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240006",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-29T16:42:00+05:00",
+      "updatedAt": "2026-12-02T14:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-06-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Camel Wrap Overcoat",
+          "slug": "camel-wrap-overcoat",
+          "size": "L",
+          "colorName": "Camel",
+          "garment": "jacket",
+          "color": "#a47a4c",
+          "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80",
+          "price": 14490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-06-1",
+          "status": "PENDING",
+          "note": "Leave with the guard if I'm in a meeting.",
+          "createdAt": "2026-11-29T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-06-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-30T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-06-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-12-01T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-06-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-12-02T14:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP"
+      ]
+    },
+    {
+      "id": "demo-ord-07",
+      "number": "SDC-240107",
+      "accessKey": "demo-key-07",
+      "customerId": "demo-cus-16",
+      "name": "Hamza Tariq",
+      "email": "hamza.tariq@gmail.com",
+      "phone": "0305 447 8123",
+      "address": "House 18, Street 9, E-11",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 5990,
+      "shippingFee": 250,
+      "total": 6240,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "OUT_FOR_DELIVERY",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810007",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-28T17:49:00+05:00",
+      "updatedAt": "2026-12-02T15:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-07-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Heavyweight Pullover Hoodie",
+          "slug": "heavyweight-pullover-hoodie",
+          "size": "L",
+          "colorName": "Sand",
+          "garment": "hoodie",
+          "color": "#d8c8ad",
+          "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 5990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-07-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-28T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-07-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-29T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-07-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-30T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-07-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-12-01T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-07-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-12-02T15:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-08",
+      "number": "SDC-240108",
+      "accessKey": "demo-key-08",
+      "customerId": "demo-cus-08",
+      "name": "Usman Ali",
+      "email": null,
+      "phone": "0301 554 8821",
+      "address": "House 5, Hussain Agahi Road",
+      "city": "Multan",
+      "postalCode": "60000",
+      "customerNote": "",
+      "subtotal": 5490,
+      "shippingFee": 250,
+      "total": 5740,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Trax",
+      "trackingNumber": "TRX120008",
+      "trackingUrl": "https://trax.pk/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-27T10:56:00+05:00",
+      "updatedAt": "2026-12-01T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-08-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Utility Cargo Trouser",
+          "slug": "utility-cargo-trouser",
+          "size": "L",
+          "colorName": "Khaki",
+          "garment": "trousers",
+          "color": "#b59a6d",
+          "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1600&q=80",
+          "price": 5490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-08-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-27T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-08-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-28T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-08-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-29T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-08-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-30T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-08-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-12-01T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-08-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-12-01T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-09",
+      "number": "SDC-240109",
+      "accessKey": "demo-key-09",
+      "customerId": "demo-cus-05",
+      "name": "Zainab Malik",
+      "email": "zainab.malik@yahoo.com",
+      "phone": "0302 667 4410",
+      "address": "88, Main Boulevard, Gulberg III",
+      "city": "Lahore",
+      "postalCode": "54660",
+      "customerNote": "Gift wrap if you can.",
+      "subtotal": 9980,
+      "shippingFee": 0,
+      "total": 9980,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240009",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "Gift message included.",
+      "restocked": false,
+      "createdAt": "2026-11-26T11:03:00+05:00",
+      "updatedAt": "2026-11-30T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-09-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Cable Knit Sweater",
+          "slug": "cable-knit-sweater",
+          "size": "S",
+          "colorName": "Ivory",
+          "garment": "knit",
+          "color": "#efe8dc",
+          "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7490,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-09-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Supima Heavy Tee",
+          "slug": "supima-heavy-tee",
+          "size": "S",
+          "colorName": "White",
+          "garment": "tshirt",
+          "color": "#f4f1ea",
+          "image": "https://images.pexels.com/photos/6311653/pexels-photo-6311653.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 2490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-09-1",
+          "status": "PENDING",
+          "note": "Gift wrap if you can.",
+          "createdAt": "2026-11-26T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-09-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-27T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-09-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-28T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-09-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-29T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-09-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-30T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-09-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-30T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-10",
+      "number": "SDC-240110",
+      "accessKey": "demo-key-10",
+      "customerId": "demo-cus-09",
+      "name": "Hira Qureshi",
+      "email": "hira.q@gmail.com",
+      "phone": "0322 441 0056",
+      "address": "B-72, Block N, North Nazimabad",
+      "city": "Karachi",
+      "postalCode": "74700",
+      "customerNote": "",
+      "subtotal": 7990,
+      "shippingFee": 0,
+      "total": 7990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810010",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-25T12:10:00+05:00",
+      "updatedAt": "2026-11-29T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-10-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Wide Wool Trouser",
+          "slug": "wide-wool-trouser",
+          "size": "S",
+          "colorName": "Charcoal",
+          "garment": "trousers",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-10-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-25T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-10-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-26T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-10-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-27T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-10-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-28T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-10-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-29T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-10-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-29T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-11",
+      "number": "SDC-240111",
+      "accessKey": "demo-key-11",
+      "customerId": "demo-cus-06",
+      "name": "Omar Sheikh",
+      "email": "omar.sheikh@gmail.com",
+      "phone": "0315 908 2261",
+      "address": "Apartment 4B, F-10 Markaz",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 9990,
+      "shippingFee": 0,
+      "total": 9990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240011",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-24T13:17:00+05:00",
+      "updatedAt": "2026-11-28T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-11-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Rust Bomber Jacket",
+          "slug": "midnight-bomber-jacket",
+          "size": "M",
+          "colorName": "Rust",
+          "garment": "jacket",
+          "color": "#8c3b24",
+          "image": "/home/rail-07-front.webp",
+          "price": 9990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-11-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-24T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-11-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-25T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-11-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-26T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-11-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-27T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-11-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-28T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-11-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-28T16:10:00+05:00"
+        }
+      ],
+      "customerTags": []
+    },
+    {
+      "id": "demo-ord-12",
+      "number": "SDC-240112",
+      "accessKey": "demo-key-12",
+      "customerId": "demo-cus-10",
+      "name": "Ali Haider",
+      "email": "ali.haider@hotmail.com",
+      "phone": "0310 778 2309",
+      "address": "P-204, Susan Road",
+      "city": "Faisalabad",
+      "postalCode": "38000",
+      "customerNote": "Customer changed mind on the call.",
+      "subtotal": 4990,
+      "shippingFee": 250,
+      "total": 5240,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "CANCELLED",
+      "status": "CANCELLED",
+      "courier": "",
+      "trackingNumber": "",
+      "trackingUrl": "",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-23T14:24:00+05:00",
+      "updatedAt": "2026-11-24T12:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-12-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Classic Crew Sweatshirt",
+          "slug": "classic-crew-sweatshirt",
+          "size": "XL",
+          "colorName": "Slate",
+          "garment": "sweatshirt",
+          "color": "#5d646c",
+          "image": "https://images.pexels.com/photos/6311603/pexels-photo-6311603.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 4990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-12-1",
+          "status": "PENDING",
+          "note": "Customer changed mind on the call.",
+          "createdAt": "2026-11-23T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-12-2",
+          "status": "CANCELLED",
+          "note": "",
+          "createdAt": "2026-11-24T12:10:00+05:00"
+        }
+      ],
+      "customerTags": []
+    },
+    {
+      "id": "demo-ord-13",
+      "number": "SDC-240113",
+      "accessKey": "demo-key-13",
+      "customerId": "demo-cus-02",
+      "name": "Bilal Khan",
+      "email": "bilal.khan@outlook.com",
+      "phone": "0321 889 1204",
+      "address": "44-K, DHA Phase 5",
+      "city": "Lahore",
+      "postalCode": "54792",
+      "customerNote": "",
+      "subtotal": 19980,
+      "shippingFee": 0,
+      "total": 19980,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810013",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-22T15:31:00+05:00",
+      "updatedAt": "2026-11-26T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-13-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Arctic Quilted Puffer",
+          "slug": "arctic-quilted-puffer",
+          "size": "M",
+          "colorName": "Ivory",
+          "garment": "puffer",
+          "color": "#e7e5df",
+          "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80",
+          "price": 12990,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-13-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Straight Raw Denim",
+          "slug": "straight-raw-denim",
+          "size": "M",
+          "colorName": "Indigo",
+          "garment": "trousers",
+          "color": "#1c2a3a",
+          "image": "https://images.unsplash.com/photo-1542272604-787c59500101?auto=format&fit=crop&w=1600&q=80",
+          "price": 6990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-13-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-22T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-13-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-23T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-13-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-24T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-13-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-25T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-13-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-26T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-13-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-26T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "wholesale-enquiry"
+      ]
+    },
+    {
+      "id": "demo-ord-14",
+      "number": "SDC-240114",
+      "accessKey": "demo-key-14",
+      "customerId": "demo-cus-14",
+      "name": "Danish Farooq",
+      "email": "danish.f@gmail.com",
+      "phone": "0324 665 0091",
+      "address": "Shop 2 upstairs, Bahadurabad",
+      "city": "Karachi",
+      "postalCode": "74800",
+      "customerNote": "",
+      "subtotal": 12990,
+      "shippingFee": 0,
+      "total": 12990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240014",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-21T16:38:00+05:00",
+      "updatedAt": "2026-11-25T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-14-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Arctic Quilted Puffer",
+          "slug": "arctic-quilted-puffer",
+          "size": "L",
+          "colorName": "Ivory",
+          "garment": "puffer",
+          "color": "#e7e5df",
+          "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80",
+          "price": 12990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-14-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-21T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-14-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-22T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-14-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-23T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-14-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-24T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-14-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-25T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-14-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-25T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "wholesale-enquiry"
+      ]
+    },
+    {
+      "id": "demo-ord-15",
+      "number": "SDC-240115",
+      "accessKey": "demo-key-15",
+      "customerId": "demo-cus-01",
+      "name": "Ayesha Siddiqui",
+      "email": "ayesha.s@gmail.com",
+      "phone": "0300 512 4481",
+      "address": "House 12, Street 7, Clifton Block 5",
+      "city": "Karachi",
+      "postalCode": "75600",
+      "customerNote": "",
+      "subtotal": 7490,
+      "shippingFee": 250,
+      "total": 7740,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240015",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-19T17:45:00+05:00",
+      "updatedAt": "2026-11-23T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-15-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Cable Knit Sweater",
+          "slug": "cable-knit-sweater",
+          "size": "M",
+          "colorName": "Ivory",
+          "garment": "knit",
+          "color": "#efe8dc",
+          "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-15-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-19T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-15-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-20T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-15-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-21T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-15-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-22T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-15-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-23T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-15-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-23T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP",
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-16",
+      "number": "SDC-240116",
+      "accessKey": "demo-key-16",
+      "customerId": "demo-cus-11",
+      "name": "Maryam Iqbal",
+      "email": "maryam.iqbal@gmail.com",
+      "phone": "0331 990 4412",
+      "address": "12, Model Town Link Road",
+      "city": "Lahore",
+      "postalCode": "54700",
+      "customerNote": "Size exchange — sending M.",
+      "subtotal": 6890,
+      "shippingFee": 250,
+      "total": 7140,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "UNPAID",
+      "status": "RETURNED",
+      "courier": "Call Courier",
+      "trackingNumber": "CC550016",
+      "trackingUrl": "https://callcourier.com.pk/tracking",
+      "adminNotes": "",
+      "restocked": true,
+      "createdAt": "2026-11-18T10:52:00+05:00",
+      "updatedAt": "2026-11-22T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-16-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Merino Crew Knit",
+          "slug": "merino-crew-knit",
+          "size": "S",
+          "colorName": "Navy",
+          "garment": "knit",
+          "color": "#1c2a4a",
+          "image": "https://images.pexels.com/photos/769733/pexels-photo-769733.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 6890,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-16-1",
+          "status": "PENDING",
+          "note": "Size exchange — sending M.",
+          "createdAt": "2026-11-18T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-16-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-19T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-16-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-20T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-16-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-21T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-16-5",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-22T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-16-6",
+          "status": "RETURNED",
+          "note": "",
+          "createdAt": "2026-11-22T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-17",
+      "number": "SDC-240117",
+      "accessKey": "demo-key-17",
+      "customerId": "demo-cus-03",
+      "name": "Fatima Noor",
+      "email": "fatima.noor@icloud.com",
+      "phone": "0333 445 7782",
+      "address": "House 9, Street 22, F-7/2",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 5990,
+      "shippingFee": 250,
+      "total": 6240,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240017",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-16T11:59:00+05:00",
+      "updatedAt": "2026-11-20T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-17-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Heavyweight Pullover Hoodie",
+          "slug": "heavyweight-pullover-hoodie",
+          "size": "L",
+          "colorName": "Sand",
+          "garment": "hoodie",
+          "color": "#d8c8ad",
+          "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 5990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-17-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-16T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-17-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-17T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-17-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-18T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-17-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-19T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-17-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-20T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-17-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-20T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP"
+      ]
+    },
+    {
+      "id": "demo-ord-18",
+      "number": "SDC-240118",
+      "accessKey": "demo-key-18",
+      "customerId": "demo-cus-16",
+      "name": "Hamza Tariq",
+      "email": "hamza.tariq@gmail.com",
+      "phone": "0305 447 8123",
+      "address": "House 18, Street 9, E-11",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 12480,
+      "shippingFee": 0,
+      "total": 12480,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810018",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-15T12:06:00+05:00",
+      "updatedAt": "2026-11-19T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-18-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Rust Bomber Jacket",
+          "slug": "midnight-bomber-jacket",
+          "size": "L",
+          "colorName": "Rust",
+          "garment": "jacket",
+          "color": "#8c3b24",
+          "image": "/home/rail-07-front.webp",
+          "price": 9990,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-18-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Supima Heavy Tee",
+          "slug": "supima-heavy-tee",
+          "size": "L",
+          "colorName": "White",
+          "garment": "tshirt",
+          "color": "#f4f1ea",
+          "image": "https://images.pexels.com/photos/6311653/pexels-photo-6311653.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 2490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-18-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-15T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-18-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-16T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-18-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-17T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-18-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-18T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-18-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-19T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-18-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-19T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-19",
+      "number": "SDC-240119",
+      "accessKey": "demo-key-19",
+      "customerId": "demo-cus-07",
+      "name": "Sara Ahmed",
+      "email": "sara.ahmed14@gmail.com",
+      "phone": "0335 112 7789",
+      "address": "23rd Street, Phase 6, DHA",
+      "city": "Karachi",
+      "postalCode": "75500",
+      "customerNote": "",
+      "subtotal": 13980,
+      "shippingFee": 0,
+      "total": 13980,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240019",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-13T13:13:00+05:00",
+      "updatedAt": "2026-11-17T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-19-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Wide Wool Trouser",
+          "slug": "wide-wool-trouser",
+          "size": "S",
+          "colorName": "Charcoal",
+          "garment": "trousers",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7990,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-19-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Heavyweight Pullover Hoodie",
+          "slug": "heavyweight-pullover-hoodie",
+          "size": "S",
+          "colorName": "Sand",
+          "garment": "hoodie",
+          "color": "#d8c8ad",
+          "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 5990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-19-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-13T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-19-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-14T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-19-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-15T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-19-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-16T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-19-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-17T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-19-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-17T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP",
+        "early-drop"
+      ]
+    },
+    {
+      "id": "demo-ord-20",
+      "number": "SDC-240120",
+      "accessKey": "demo-key-20",
+      "customerId": "demo-cus-13",
+      "name": "Noor Fatima",
+      "email": "noor.fatima@outlook.com",
+      "phone": "0346 334 1180",
+      "address": "House 31, Satellite Town",
+      "city": "Rawalpindi",
+      "postalCode": "46000",
+      "customerNote": "",
+      "subtotal": 6490,
+      "shippingFee": 250,
+      "total": 6740,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Trax",
+      "trackingNumber": "TRX120020",
+      "trackingUrl": "https://trax.pk/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-11T14:20:00+05:00",
+      "updatedAt": "2026-11-15T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-20-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Essential Zip Hoodie",
+          "slug": "essential-zip-hoodie",
+          "size": "M",
+          "colorName": "Charcoal",
+          "garment": "hoodie",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/7671166/pexels-photo-7671166.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 6490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-20-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-11T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-20-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-12T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-20-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-13T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-20-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-14T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-20-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-15T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-20-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-15T16:10:00+05:00"
+        }
+      ],
+      "customerTags": []
+    },
+    {
+      "id": "demo-ord-21",
+      "number": "SDC-240121",
+      "accessKey": "demo-key-21",
+      "customerId": "demo-cus-09",
+      "name": "Hira Qureshi",
+      "email": "hira.q@gmail.com",
+      "phone": "0322 441 0056",
+      "address": "B-72, Block N, North Nazimabad",
+      "city": "Karachi",
+      "postalCode": "74700",
+      "customerNote": "",
+      "subtotal": 14490,
+      "shippingFee": 0,
+      "total": 14490,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240021",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-10T15:27:00+05:00",
+      "updatedAt": "2026-11-14T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-21-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Camel Wrap Overcoat",
+          "slug": "camel-wrap-overcoat",
+          "size": "S",
+          "colorName": "Camel",
+          "garment": "jacket",
+          "color": "#a47a4c",
+          "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80",
+          "price": 14490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-21-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-10T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-21-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-11T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-21-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-12T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-21-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-13T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-21-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-14T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-21-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-14T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-22",
+      "number": "SDC-240122",
+      "accessKey": "demo-key-22",
+      "customerId": "demo-cus-04",
+      "name": "Hassan Raza",
+      "email": "h.raza@gmail.com",
+      "phone": "0345 221 0933",
+      "address": "C-18, PECHS Block 2",
+      "city": "Karachi",
+      "postalCode": "75400",
+      "customerNote": "",
+      "subtotal": 6990,
+      "shippingFee": 250,
+      "total": 7240,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810022",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-08T16:34:00+05:00",
+      "updatedAt": "2026-11-12T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-22-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Straight Raw Denim",
+          "slug": "straight-raw-denim",
+          "size": "M",
+          "colorName": "Indigo",
+          "garment": "trousers",
+          "color": "#1c2a3a",
+          "image": "https://images.unsplash.com/photo-1542272604-787c59500101?auto=format&fit=crop&w=1600&q=80",
+          "price": 6990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-22-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-08T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-22-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-09T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-22-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-10T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-22-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-11T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-22-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-12T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-22-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-12T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-23",
+      "number": "SDC-240123",
+      "accessKey": "demo-key-23",
+      "customerId": "demo-cus-12",
+      "name": "Ahmed Bukhari",
+      "email": "a.bukhari@gmail.com",
+      "phone": "0308 221 7765",
+      "address": "C-4, KDA Scheme 1",
+      "city": "Karachi",
+      "postalCode": "75350",
+      "customerNote": "",
+      "subtotal": 7480,
+      "shippingFee": 250,
+      "total": 7730,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240023",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-06T17:41:00+05:00",
+      "updatedAt": "2026-11-10T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-23-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Classic Crew Sweatshirt",
+          "slug": "classic-crew-sweatshirt",
+          "size": "L",
+          "colorName": "Slate",
+          "garment": "sweatshirt",
+          "color": "#5d646c",
+          "image": "https://images.pexels.com/photos/6311603/pexels-photo-6311603.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 4990,
+          "quantity": 1
+        },
+        {
+          "id": "demo-oi-23-2",
+          "productId": null,
+          "variantId": null,
+          "name": "Supima Heavy Tee",
+          "slug": "supima-heavy-tee",
+          "size": "L",
+          "colorName": "White",
+          "garment": "tshirt",
+          "color": "#f4f1ea",
+          "image": "https://images.pexels.com/photos/6311653/pexels-photo-6311653.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 2490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-23-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-06T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-23-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-07T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-23-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-08T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-23-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-09T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-23-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-10T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-23-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-10T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-24",
+      "number": "SDC-240124",
+      "accessKey": "demo-key-24",
+      "customerId": "demo-cus-05",
+      "name": "Zainab Malik",
+      "email": "zainab.malik@yahoo.com",
+      "phone": "0302 667 4410",
+      "address": "88, Main Boulevard, Gulberg III",
+      "city": "Lahore",
+      "postalCode": "54660",
+      "customerNote": "",
+      "subtotal": 12990,
+      "shippingFee": 0,
+      "total": 12990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240024",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-04T10:48:00+05:00",
+      "updatedAt": "2026-11-08T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-24-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Arctic Quilted Puffer",
+          "slug": "arctic-quilted-puffer",
+          "size": "M",
+          "colorName": "Ivory",
+          "garment": "puffer",
+          "color": "#e7e5df",
+          "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80",
+          "price": 12990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-24-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-04T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-24-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-05T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-24-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-06T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-24-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-07T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-24-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-08T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-24-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-08T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-25",
+      "number": "SDC-240125",
+      "accessKey": "demo-key-25",
+      "customerId": "demo-cus-16",
+      "name": "Hamza Tariq",
+      "email": "hamza.tariq@gmail.com",
+      "phone": "0305 447 8123",
+      "address": "House 18, Street 9, E-11",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 7490,
+      "shippingFee": 250,
+      "total": 7740,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Leopards",
+      "trackingNumber": "LPD810025",
+      "trackingUrl": "https://www.leopardscourier.com/leopards-tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-11-02T11:55:00+05:00",
+      "updatedAt": "2026-11-06T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-25-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Cable Knit Sweater",
+          "slug": "cable-knit-sweater",
+          "size": "L",
+          "colorName": "Ivory",
+          "garment": "knit",
+          "color": "#efe8dc",
+          "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-25-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-11-02T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-25-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-03T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-25-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-04T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-25-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-05T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-25-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-06T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-25-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-06T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-26",
+      "number": "SDC-240126",
+      "accessKey": "demo-key-26",
+      "customerId": "demo-cus-02",
+      "name": "Bilal Khan",
+      "email": "bilal.khan@outlook.com",
+      "phone": "0321 889 1204",
+      "address": "44-K, DHA Phase 5",
+      "city": "Lahore",
+      "postalCode": "54792",
+      "customerNote": "",
+      "subtotal": 14490,
+      "shippingFee": 0,
+      "total": 14490,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240026",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-10-31T12:02:00+05:00",
+      "updatedAt": "2026-11-04T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-26-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Camel Wrap Overcoat",
+          "slug": "camel-wrap-overcoat",
+          "size": "M",
+          "colorName": "Camel",
+          "garment": "jacket",
+          "color": "#a47a4c",
+          "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80",
+          "price": 14490,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-26-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-10-31T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-26-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-11-01T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-26-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-11-02T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-26-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-11-03T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-26-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-04T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-26-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-04T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "wholesale-enquiry"
+      ]
+    },
+    {
+      "id": "demo-ord-27",
+      "number": "SDC-240127",
+      "accessKey": "demo-key-27",
+      "customerId": "demo-cus-01",
+      "name": "Ayesha Siddiqui",
+      "email": "ayesha.s@gmail.com",
+      "phone": "0300 512 4481",
+      "address": "House 12, Street 7, Clifton Block 5",
+      "city": "Karachi",
+      "postalCode": "75600",
+      "customerNote": "",
+      "subtotal": 9990,
+      "shippingFee": 0,
+      "total": 9990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240027",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-10-28T13:09:00+05:00",
+      "updatedAt": "2026-11-01T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-27-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Rust Bomber Jacket",
+          "slug": "midnight-bomber-jacket",
+          "size": "M",
+          "colorName": "Rust",
+          "garment": "jacket",
+          "color": "#8c3b24",
+          "image": "/home/rail-07-front.webp",
+          "price": 9990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-27-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-10-28T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-27-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-10-29T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-27-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-10-30T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-27-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-10-31T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-27-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-11-01T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-27-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-11-01T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP",
+        "repeat"
+      ]
+    },
+    {
+      "id": "demo-ord-28",
+      "number": "SDC-240128",
+      "accessKey": "demo-key-28",
+      "customerId": "demo-cus-08",
+      "name": "Usman Ali",
+      "email": null,
+      "phone": "0301 554 8821",
+      "address": "House 5, Hussain Agahi Road",
+      "city": "Multan",
+      "postalCode": "60000",
+      "customerNote": "",
+      "subtotal": 5990,
+      "shippingFee": 250,
+      "total": 6240,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "Call Courier",
+      "trackingNumber": "CC550028",
+      "trackingUrl": "https://callcourier.com.pk/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-10-25T14:16:00+05:00",
+      "updatedAt": "2026-10-29T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-28-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Heavyweight Pullover Hoodie",
+          "slug": "heavyweight-pullover-hoodie",
+          "size": "L",
+          "colorName": "Sand",
+          "garment": "hoodie",
+          "color": "#d8c8ad",
+          "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 5990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-28-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-10-25T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-28-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-10-26T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-28-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-10-27T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-28-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-10-28T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-28-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-10-29T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-28-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-10-29T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "new"
+      ]
+    },
+    {
+      "id": "demo-ord-29",
+      "number": "SDC-240129",
+      "accessKey": "demo-key-29",
+      "customerId": "demo-cus-03",
+      "name": "Fatima Noor",
+      "email": "fatima.noor@icloud.com",
+      "phone": "0333 445 7782",
+      "address": "House 9, Street 22, F-7/2",
+      "city": "Islamabad",
+      "postalCode": "44000",
+      "customerNote": "",
+      "subtotal": 7990,
+      "shippingFee": 0,
+      "total": 7990,
+      "paymentMethod": "Cash on delivery",
+      "paymentStatus": "PAID",
+      "status": "DELIVERED",
+      "courier": "TCS",
+      "trackingNumber": "TCS240029",
+      "trackingUrl": "https://www.tcsexpress.com/tracking",
+      "adminNotes": "",
+      "restocked": false,
+      "createdAt": "2026-10-22T15:23:00+05:00",
+      "updatedAt": "2026-10-26T16:10:00+05:00",
+      "items": [
+        {
+          "id": "demo-oi-29-1",
+          "productId": null,
+          "variantId": null,
+          "name": "Wide Wool Trouser",
+          "slug": "wide-wool-trouser",
+          "size": "L",
+          "colorName": "Charcoal",
+          "garment": "trousers",
+          "color": "#33363a",
+          "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600",
+          "price": 7990,
+          "quantity": 1
+        }
+      ],
+      "events": [
+        {
+          "id": "demo-ev-29-1",
+          "status": "PENDING",
+          "note": "",
+          "createdAt": "2026-10-22T11:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-29-2",
+          "status": "CONFIRMED",
+          "note": "",
+          "createdAt": "2026-10-23T12:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-29-3",
+          "status": "PACKED",
+          "note": "",
+          "createdAt": "2026-10-24T13:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-29-4",
+          "status": "SHIPPED",
+          "note": "",
+          "createdAt": "2026-10-25T14:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-29-5",
+          "status": "OUT_FOR_DELIVERY",
+          "note": "",
+          "createdAt": "2026-10-26T15:10:00+05:00"
+        },
+        {
+          "id": "demo-ev-29-6",
+          "status": "DELIVERED",
+          "note": "Delivered by rider at the gate.",
+          "createdAt": "2026-10-26T16:10:00+05:00"
+        }
+      ],
+      "customerTags": [
+        "VIP"
+      ]
+    }
+  ],
+  "categories": [
+    {
+      "id": "demo-cat-01",
+      "name": "Jackets",
+      "slug": "jackets",
+      "description": "Coats, bombers, overshirts and shells.",
+      "sortOrder": 1,
+      "productCount": 4
+    },
+    {
+      "id": "demo-cat-02",
+      "name": "Hoodies",
+      "slug": "hoodies",
+      "description": "Heavyweight fleece, zipped and pullover.",
+      "sortOrder": 2,
+      "productCount": 3
+    },
+    {
+      "id": "demo-cat-03",
+      "name": "Sweatshirts",
+      "slug": "sweatshirts",
+      "description": "Crews and half-zips in brushed fleece.",
+      "sortOrder": 3,
+      "productCount": 3
+    },
+    {
+      "id": "demo-cat-04",
+      "name": "Knitwear",
+      "slug": "knitwear",
+      "description": "Merino, cables and ribbed necks.",
+      "sortOrder": 4,
+      "productCount": 3
+    },
+    {
+      "id": "demo-cat-05",
+      "name": "T-Shirts",
+      "slug": "t-shirts",
+      "description": "Heavy cotton tees, short and long sleeve.",
+      "sortOrder": 5,
+      "productCount": 3
+    },
+    {
+      "id": "demo-cat-06",
+      "name": "Trousers",
+      "slug": "trousers",
+      "description": "Wool, denim, cargo and fleece-lined joggers.",
+      "sortOrder": 6,
+      "productCount": 4
+    }
+  ],
+  "subscribers": [
+    {
+      "id": "demo-sub-01",
+      "email": "mikael@studio.pk",
+      "createdAt": "2026-11-26T10:28:00+05:00"
+    },
+    {
+      "id": "demo-sub-02",
+      "email": "sara.ahmed14@gmail.com",
+      "createdAt": "2026-11-21T21:04:00+05:00"
+    },
+    {
+      "id": "demo-sub-03",
+      "email": "press@dawn.com",
+      "createdAt": "2026-11-17T09:12:00+05:00"
+    },
+    {
+      "id": "demo-sub-04",
+      "email": "hello@gulberg.shop",
+      "createdAt": "2026-11-12T17:41:00+05:00"
+    },
+    {
+      "id": "demo-sub-05",
+      "email": "fatima.noor@icloud.com",
+      "createdAt": "2026-11-05T08:55:00+05:00"
+    },
+    {
+      "id": "demo-sub-06",
+      "email": "nida.k@gmail.com",
+      "createdAt": "2026-10-30T13:08:00+05:00"
+    }
+  ],
+  "products": [
+    {
+      "slug": "camel-wrap-overcoat",
+      "name": "Camel Wrap Overcoat",
+      "price": 14490,
+      "garment": "jacket",
+      "colorName": "Camel",
+      "color": "#a47a4c",
+      "category": "Jackets",
+      "image": "https://images.unsplash.com/photo-1539533018447-63fcce2678e3?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "slug": "arctic-quilted-puffer",
+      "name": "Arctic Quilted Puffer",
+      "price": 12990,
+      "garment": "puffer",
+      "colorName": "Ivory",
+      "color": "#e7e5df",
+      "category": "Jackets",
+      "image": "https://images.unsplash.com/photo-1706765779494-2705542ebe74?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "slug": "midnight-bomber-jacket",
+      "name": "Rust Bomber Jacket",
+      "price": 9990,
+      "garment": "jacket",
+      "colorName": "Rust",
+      "color": "#8c3b24",
+      "category": "Jackets",
+      "image": "/home/rail-07-front.webp"
+    },
+    {
+      "slug": "city-wool-overshirt",
+      "name": "City Wool Overshirt",
+      "price": 8990,
+      "garment": "jacket",
+      "colorName": "Camel",
+      "color": "#a47a4c",
+      "category": "Jackets",
+      "image": "https://images.unsplash.com/photo-1617137968427-85924c800a22?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "slug": "heavyweight-pullover-hoodie",
+      "name": "Heavyweight Pullover Hoodie",
+      "price": 5990,
+      "garment": "hoodie",
+      "colorName": "Sand",
+      "color": "#d8c8ad",
+      "category": "Hoodies",
+      "image": "https://images.pexels.com/photos/6311480/pexels-photo-6311480.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "essential-zip-hoodie",
+      "name": "Essential Zip Hoodie",
+      "price": 6490,
+      "garment": "hoodie",
+      "colorName": "Charcoal",
+      "color": "#33363a",
+      "category": "Hoodies",
+      "image": "https://images.pexels.com/photos/7671166/pexels-photo-7671166.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "cable-knit-sweater",
+      "name": "Cable Knit Sweater",
+      "price": 7490,
+      "garment": "knit",
+      "colorName": "Ivory",
+      "color": "#efe8dc",
+      "category": "Knitwear",
+      "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "merino-crew-knit",
+      "name": "Merino Crew Knit",
+      "price": 6890,
+      "garment": "knit",
+      "colorName": "Navy",
+      "color": "#1c2a4a",
+      "category": "Knitwear",
+      "image": "https://images.pexels.com/photos/769733/pexels-photo-769733.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "ribbed-mock-neck-knit",
+      "name": "Ribbed Turtleneck Knit",
+      "price": 6290,
+      "garment": "knit",
+      "colorName": "Forest",
+      "color": "#1E3B2F",
+      "category": "Knitwear",
+      "image": "https://images.pexels.com/photos/6311662/pexels-photo-6311662.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "classic-crew-sweatshirt",
+      "name": "Classic Crew Sweatshirt",
+      "price": 4990,
+      "garment": "sweatshirt",
+      "colorName": "Slate",
+      "color": "#5d646c",
+      "category": "Sweatshirts",
+      "image": "https://images.pexels.com/photos/6311603/pexels-photo-6311603.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "wide-wool-trouser",
+      "name": "Wide Wool Trouser",
+      "price": 7990,
+      "garment": "trousers",
+      "colorName": "Charcoal",
+      "color": "#33363a",
+      "category": "Trousers",
+      "image": "https://images.pexels.com/photos/1043474/pexels-photo-1043474.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "straight-raw-denim",
+      "name": "Straight Raw Denim",
+      "price": 6990,
+      "garment": "trousers",
+      "colorName": "Indigo",
+      "color": "#1c2a3a",
+      "category": "Trousers",
+      "image": "https://images.unsplash.com/photo-1542272604-787c59500101?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "slug": "utility-cargo-trouser",
+      "name": "Utility Cargo Trouser",
+      "price": 5490,
+      "garment": "trousers",
+      "colorName": "Khaki",
+      "color": "#b59a6d",
+      "category": "Trousers",
+      "image": "https://images.unsplash.com/photo-1473966968600-fa801b869a1a?auto=format&fit=crop&w=1600&q=80"
+    },
+    {
+      "slug": "fleece-lined-jogger",
+      "name": "Fleece-Lined Jogger",
+      "price": 4490,
+      "garment": "trousers",
+      "colorName": "Black",
+      "color": "#1a1a1a",
+      "category": "Trousers",
+      "image": "https://images.pexels.com/photos/6311392/pexels-photo-6311392.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "supima-heavy-tee",
+      "name": "Supima Heavy Tee",
+      "price": 2490,
+      "garment": "tshirt",
+      "colorName": "White",
+      "color": "#f4f1ea",
+      "category": "T-Shirts",
+      "image": "https://images.pexels.com/photos/6311653/pexels-photo-6311653.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    },
+    {
+      "slug": "long-sleeve-heavy-tee",
+      "name": "Long Sleeve Heavy Tee",
+      "price": 2790,
+      "garment": "tshirt",
+      "colorName": "Ink",
+      "color": "#1E3B2F",
+      "category": "T-Shirts",
+      "image": "https://images.pexels.com/photos/6311652/pexels-photo-6311652.jpeg?auto=compress&cs=tinysrgb&w=1600"
+    }
+  ]
+}

@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import { redirect } from "next/navigation";
 import { getAdmin } from "@/lib/auth";
 import { site } from "@/lib/config";
@@ -11,20 +10,24 @@ export const dynamic = "force-dynamic";
 export default async function LoginPage() {
   if (await getAdmin()) redirect("/admin");
   return (
-    <div className="admin grid min-h-screen bg-paper lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-ink lg:block">
-        <Image src={site.brand.editorialImage} alt="" fill sizes="50vw" className="object-cover opacity-80" priority />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
-        <div className="absolute bottom-10 left-10 right-10 text-paper">
-          <p className="font-serif text-5xl leading-none">{site.brand.tagline}</p>
-          <p className="mt-4 text-sm text-paper/70">Orders, products and customers — one place.</p>
+    <div className="admin grid min-h-screen bg-[color:var(--admin-bg)] lg:grid-cols-[1.1fr_0.9fr]">
+      <div className="relative hidden flex-col justify-between bg-[color:var(--admin-deep)] px-14 py-14 text-[#F4ECD8] lg:flex">
+        <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F4ECD8]/55">House back office</p>
+        <div>
+          <p className="font-serif text-[72px] leading-[0.85] italic tracking-tight">softdrake</p>
+          <p className="mt-8 max-w-md font-serif text-[32px] leading-tight text-[#F4ECD8]/90">The winter rail, kept in order.</p>
+          <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#F4ECD8]/65">
+            Orders, the rail, and the people who wear the pieces — one desk for the house in Karachi.
+          </p>
         </div>
+        <p className="text-[11px] uppercase tracking-[0.18em] text-[#F4ECD8]/40">{site.contact.address} · Cash on delivery</p>
       </div>
-      <div className="flex items-center justify-center px-5 py-16">
-        <div className="w-full max-w-sm">
-          <div className="text-sm font-semibold tracking-[0.3em]">{site.brand.logoText}</div>
-          <h1 className="mt-8 text-2xl font-semibold tracking-tight">Sign in to admin</h1>
-          <p className="mt-1 text-sm text-muted">Use the admin email and password from your environment settings.</p>
+      <div className="flex items-center justify-center px-6 py-16">
+        <div className="w-full max-w-[380px]">
+          <p className="font-serif text-[28px] italic lg:hidden">softdrake</p>
+          <p className="admin-kicker mt-2 lg:mt-0">Atelier desk</p>
+          <h1 className="mt-3 font-serif text-[36px] leading-none tracking-normal">Sign in</h1>
+          <p className="mt-3 text-sm text-[color:var(--admin-muted)]">Use the house email and password from your environment settings.</p>
           <LoginForm />
         </div>
       </div>

@@ -21,7 +21,7 @@ export default async function EditProductPage({ params, searchParams }: PageProp
   return (
     <>
       <Link href="/admin/products" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Products</Link>
-      <PageHeader title={product.name}>
+      <PageHeader title={product.name} eyebrow="The rail">
         <Link href={`/product/${product.slug}`} target="_blank" className={buttonVariants({ variant: "outline", size: "sm" })}><ExternalLink className="h-4 w-4" /> View</Link>
         <form action={deleteProduct}>
           <input type="hidden" name="id" value={product.id} />

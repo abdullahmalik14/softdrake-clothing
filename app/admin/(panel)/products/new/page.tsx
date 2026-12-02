@@ -9,7 +9,7 @@ export default async function NewProductPage() {
   const categories = await listCategoryOptions();
   return (
     <>
-      <PageHeader title="New product" />
+      <PageHeader title="New product" description="Add a piece to the rail." eyebrow="The rail" />
       <ProductForm categories={categories} sizes={site.commerce.sizes} />
     </>
   );

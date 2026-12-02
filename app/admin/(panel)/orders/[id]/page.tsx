@@ -1,10 +1,10 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Phone, Mail, MapPin } from "lucide-react";
-import { getAdminOrder } from "@/lib/admin-queries";
+import { orderForAdmin, isDemoId } from "@/lib/admin-source";
 import { formatPrice, site } from "@/lib/config";
 import { STATUS_LABEL } from "@/lib/order-status";
-import { Card } from "@/components/ui/card";
+import { AdminCard } from "@/components/admin/ui";
 import { StatusBadge } from "@/components/admin/status-badge";
 import { OrderForm } from "@/components/admin/order-form";
 import { ProductThumb } from "@/components/store/product-thumb";
@@ -14,22 +14,28 @@ export const metadata = { title: "Order" };
 
 export default async function AdminOrderPage({ params }: PageProps<"/admin/orders/[id]">) {
   const { id } = await params;
-  const order = await getAdminOrder(id);
+  const order = await orderForAdmin(id);
   if (!order) notFound();
   const wa = order.phone.replace(/\D/g, "").replace(/^0/, "92");
 
   return (
     <>
       <Link href="/admin/orders" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Orders</Link>
+      <p className="admin-kicker mb-2">Order ticket</p>
       <div className="mb-8 flex flex-wrap items-center gap-4">
-        <h1 className="font-mono text-3xl font-semibold">{order.number}</h1>
+        <h1 className="font-serif text-[40px] leading-none tracking-tight">{order.number}</h1>
         <StatusBadge status={order.status} />
-        <span className="text-sm text-muted">{order.createdAt.toLocaleString("en-GB", { timeZone: site.commerce.timeZone, dateStyle: "medium", timeStyle: "short" })}</span>
+        <span className="text-sm text-[color:var(--admin-muted)]">{order.createdAt.toLocaleString("en-GB", { timeZone: site.commerce.timeZone, dateStyle: "medium", timeStyle: "short" })}</span>
       </div>
+      {isDemoId(order.id) && (
+        <p className="mb-6 border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)] px-4 py-2.5 text-[13px] text-[color:var(--admin-sage)]">
+          This is a demo ticket for the walkthrough. Changes on this page are not written to the database.
+        </p>
+      )}
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
-          <Card>
-            <h2 className="font-medium">Items</h2>
+          <AdminCard>
+            <h2 className="font-serif text-2xl">Items</h2>
             <ul className="mt-4 divide-y divide-ink/5">
               {order.items.map((i) => (
                 <li key={i.id} className="flex items-center gap-4 py-3 text-sm">
@@ -48,9 +54,9 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
               <div className="flex justify-between"><dt className="text-muted">Shipping</dt><dd>{order.shippingFee ? formatPrice(order.shippingFee) : "Free"}</dd></div>
               <div className="flex justify-between text-base font-semibold"><dt>Total · {order.paymentMethod} · {order.paymentStatus.toLowerCase()}</dt><dd>{formatPrice(order.total)}</dd></div>
             </dl>
-          </Card>
-          <Card>
-            <h2 className="font-medium">Customer</h2>
+          </AdminCard>
+          <AdminCard>
+            <h2 className="font-serif text-2xl">Customer</h2>
             <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-base font-medium">{order.name}</p>
@@ -68,9 +74,9 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
                 )}
               </div>
             </div>
-          </Card>
-          <Card>
-            <h2 className="font-medium">Timeline</h2>
+          </AdminCard>
+          <AdminCard>
+            <h2 className="font-serif text-2xl">Timeline</h2>
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <StatusTimeline order={order} />
               <ul className="space-y-3 text-sm">
@@ -83,23 +89,27 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
                 ))}
               </ul>
             </div>
-          </Card>
+          </AdminCard>
         </div>
-        <Card className="h-fit xl:sticky xl:top-8">
-          <h2 className="mb-4 font-medium">Manage order</h2>
-          <OrderForm
-            order={{
-              id: order.id,
-              status: order.status,
-              courier: order.courier,
-              trackingNumber: order.trackingNumber,
-              trackingUrl: order.trackingUrl,
-              adminNotes: order.adminNotes,
-              paymentStatus: order.paymentStatus,
-              hasEmail: !!order.email,
-            }}
-          />
-        </Card>
+        <AdminCard className="h-fit xl:sticky xl:top-8">
+          <h2 className="mb-4 font-serif text-2xl">Manage order</h2>
+          {isDemoId(order.id) ? (
+            <p className="text-sm text-[color:var(--admin-muted)]">Status changes are available on live tickets. This demo order is here to fill the desk for a walkthrough.</p>
+          ) : (
+            <OrderForm
+              order={{
+                id: order.id,
+                status: order.status,
+                courier: order.courier,
+                trackingNumber: order.trackingNumber,
+                trackingUrl: order.trackingUrl,
+                adminNotes: order.adminNotes,
+                paymentStatus: order.paymentStatus,
+                hasEmail: !!order.email,
+              }}
+            />
+          )}
+        </AdminCard>
       </div>
     </>
   );
