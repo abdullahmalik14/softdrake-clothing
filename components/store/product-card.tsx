@@ -4,9 +4,8 @@ import * as React from "react";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Plus } from "lucide-react";
-import { toast } from "sonner";
 import { formatPrice, site } from "@/lib/config";
-import { useCart } from "@/lib/cart-store";
+import { useFlyToBag } from "@/hooks/use-fly-to-bag";
 import { ProductThumb } from "@/components/store/product-thumb";
 import { cn } from "@/lib/utils";
 
@@ -29,30 +28,33 @@ export type CardProduct = {
 };
 
 export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 50vw" }: { p: CardProduct; index?: number; sizes?: string }) {
-  const add = useCart((s) => s.add);
+  const { addWithFly, flying } = useFlyToBag();
+  const thumbRef = React.useRef<HTMLDivElement>(null);
   const [quickOpen, setQuickOpen] = React.useState(false);
   const order = site.commerce.sizes as readonly string[];
   const quick = [...(p.quick ?? [])].sort((a, b) => order.indexOf(a.size) - order.indexOf(b.size));
   const onSale = p.compareAtPrice != null && p.compareAtPrice > p.price;
 
   function quickAdd(v: QuickVariant) {
-    if (v.stock <= 0) return;
-    add({
-      variantId: v.id,
-      productId: p.id,
-      slug: p.slug,
-      name: p.name,
-      size: v.size,
-      colorName: v.colorName,
-      colorHex: v.colorHex,
-      price: p.price,
-      image: p.image,
-      garment: p.garment,
-      quantity: 1,
-      maxStock: v.stock,
-    });
+    if (v.stock <= 0 || flying) return;
+    void addWithFly(
+      {
+        variantId: v.id,
+        productId: p.id,
+        slug: p.slug,
+        name: p.name,
+        size: v.size,
+        colorName: v.colorName,
+        colorHex: v.colorHex,
+        price: p.price,
+        image: p.image,
+        garment: p.garment,
+        quantity: 1,
+        maxStock: v.stock,
+      },
+      thumbRef.current,
+    );
     setQuickOpen(false);
-    toast.success(`${p.name} · ${v.size} added to your bag`);
   }
 
   return (
@@ -64,7 +66,7 @@ export function ProductCard({ p, index = 0, sizes = "(min-width: 1024px) 25vw, 5
       className="group/card relative"
       onMouseLeave={() => setQuickOpen(false)}
     >
-      <div className="relative overflow-hidden rounded-[2px] bg-stone">
+      <div ref={thumbRef} data-fly-source className="relative overflow-hidden rounded-[2px] bg-stone">
         <Link href={`/product/${p.slug}`} className="block" data-testid="product-card" aria-label={p.name}>
           <div className="relative aspect-[3/4]">
             <ProductThumb

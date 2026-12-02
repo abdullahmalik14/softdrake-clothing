@@ -6,7 +6,7 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, X } from "lucide-react";
 import type { HomePiece } from "@/lib/home-pieces";
-import { useCart } from "@/lib/cart-store";
+import { useFlyToBag } from "@/hooks/use-fly-to-bag";
 import { cn } from "@/lib/utils";
 import { Hanger } from "./hanger";
 import { getLenis, scrollToY, setScrollLocked } from "./smooth-scroll";
@@ -99,8 +99,7 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
   const [needSize, setNeedSize] = useState(false);
   const [adding, setAdding] = useState<"idle" | "adding" | "added">("idle");
   const busy = useRef(false);
-  const addToCart = useCart((s) => s.add);
-  const setCartOpen = useCart((s) => s.setOpen);
+  const { addWithFly } = useFlyToBag();
 
   // ── measure ────────────────────────────────────────────────
   useLayoutEffect(() => {
@@ -381,57 +380,26 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
     }
     setAdding("adding");
     const img = (face === "back" ? backImgRef.current : frontImgRef.current) ?? frontImgRef.current;
-    const anchor = document.querySelector<HTMLElement>("[data-bag-anchor]");
-    const finish = () => {
-      addToCart(
-        {
-          variantId: v.variantId,
-          productId: p.productId,
-          slug: p.slug,
-          name: p.name,
-          size: v.size,
-          colorName: p.colour,
-          colorHex: p.colourHex,
-          price: p.price,
-          image: p.front,
-          garment: p.garment,
-          quantity: 1,
-          maxStock: v.stock,
-        },
-        { open: false },
-      );
+    void addWithFly(
+      {
+        variantId: v.variantId,
+        productId: p.productId,
+        slug: p.slug,
+        name: p.name,
+        size: v.size,
+        colorName: p.colour,
+        colorHex: p.colourHex,
+        price: p.price,
+        image: p.front,
+        garment: p.garment,
+        quantity: 1,
+        maxStock: v.stock,
+      },
+      img,
+    ).then(() => {
       setAdding("added");
-      if (anchor) gsap.fromTo(anchor, { scale: 1.45 }, { scale: 1, duration: 0.6, ease: "back.out(3)" });
-      window.setTimeout(() => setCartOpen(true), 420);
       window.setTimeout(() => setAdding("idle"), 2600);
-    };
-    if (!img || !anchor || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      window.setTimeout(finish, 350);
-      return;
-    }
-    const a = img.getBoundingClientRect();
-    const b = anchor.getBoundingClientRect();
-    const clone = document.createElement("img");
-    clone.src = img.src;
-    clone.alt = "";
-    Object.assign(clone.style, {
-      position: "fixed",
-      left: `${a.left}px`,
-      top: `${a.top}px`,
-      width: `${a.width}px`,
-      height: `${a.height}px`,
-      zIndex: "9999",
-      pointerEvents: "none",
-      transformOrigin: "50% 50%",
     });
-    document.body.appendChild(clone);
-    const dx = b.left + b.width / 2 - (a.left + a.width / 2);
-    const dy = b.top + b.height / 2 - (a.top + a.height / 2);
-    const tl = gsap.timeline({ onComplete: () => (clone.remove(), finish()) });
-    tl.to(clone, { x: dx, duration: 0.95, ease: "power2.inOut" }, 0.05)
-      .to(clone, { y: dy, duration: 0.95, ease: "back.in(1.4)" }, 0.05)
-      .to(clone, { scale: 24 / Math.max(a.height, 1), duration: 0.95, ease: "power2.in" }, 0.05)
-      .to(clone, { opacity: 0.5, duration: 0.25 }, 0.8);
   };
 
   const g = geo;
@@ -574,7 +542,7 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
 
       {/* detail: the piece taken off the rail */}
       {detail && g.w > 0 && (
-        <div ref={detailRef} className="absolute inset-0 z-[500]" data-testid="rail-detail">
+        <div ref={detailRef} className="absolute inset-0 z-20" data-testid="rail-detail">
           <div ref={dLineRef} className="absolute left-0 h-[2.5px] bg-[#1d1f1e]" style={{ top: g.mobile ? g.h * 0.15 : g.h * 0.185, width: g.mobile ? g.w : g.w * 0.55 }} />
 
           <button

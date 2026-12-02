@@ -295,7 +295,7 @@ export function Header({ categories, announcements }: { categories: NavCategory[
       <AnnouncementBar messages={announcements} />
       <header
         className={cn(
-          "sticky top-0 z-50 border-b bg-paper/90 text-ink backdrop-blur-md transition-[border-color,box-shadow] duration-500",
+          "sticky top-0 z-50 border-b bg-paper text-ink transition-[border-color,box-shadow] duration-500",
           scrolled || mega ? "border-ink/12 shadow-[0_10px_30px_-24px_rgba(30,59,47,0.45)]" : "border-ink/12",
         )}
         onMouseLeave={scheduleClose}
@@ -334,7 +334,7 @@ export function Header({ categories, announcements }: { categories: NavCategory[
             >
               <span className="hidden sm:inline">Cart</span>
               <ShoppingBag className="h-4 w-4 sm:hidden" strokeWidth={1.7} />
-              <span className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-[2px] bg-ink px-1.5 text-paper">
+              <span data-bag-anchor className="relative inline-flex h-5 min-w-5 items-center justify-center overflow-hidden rounded-[2px] bg-ink px-1.5 text-paper">
                 <AnimatePresence mode="popLayout" initial={false}>
                   <motion.span
                     key={count}
