@@ -162,8 +162,8 @@ export function LineupHero({ items }: { items: LineupItem[] }) {
           data-testid="lineup-intro"
         >
           <p className="eyebrow text-muted">Winter {new Date().getFullYear()}</p>
-          <h1 className={cn("mt-3 font-serif leading-[0.95] text-ink", mobile ? "text-[34px]" : "text-[clamp(2.8rem,4.6vw,5rem)]")}>
-            {n === 6 ? "Six" : String(n)} layers for <em className="serif-italic">cold</em> days.
+          <h1 className={cn("mt-3 font-sans leading-[0.95] text-ink", mobile ? "text-[34px]" : "text-[clamp(2.8rem,4.6vw,5rem)]")}>
+            {n === 6 ? "Six" : String(n)} layers for <em className="italic">cold</em> days.
           </h1>
           {!mobile && (
             <>
@@ -191,7 +191,7 @@ export function LineupHero({ items }: { items: LineupItem[] }) {
         <div className="absolute inset-x-0 bottom-0 z-30">
           <div className="container-wide flex flex-col gap-3 pb-8 sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:pb-10">
             <div className="flex min-w-0 items-end gap-4 sm:block">
-              <p className="shrink-0 font-serif text-[15px] tabular-nums text-ink/70" data-testid="lineup-counter">
+              <p className="shrink-0 font-sans text-[15px] tabular-nums text-ink/70" data-testid="lineup-counter">
                 <span className="text-[26px] text-ink sm:text-[32px]">{pad(idx + 1)}</span> / {pad(n)}
               </p>
               <AnimatePresence mode="wait" initial={false}>

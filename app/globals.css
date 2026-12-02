@@ -71,10 +71,11 @@
   --color-sage: var(--sage);
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-sans-face);
-  --font-serif: var(--font-serif-face);
-  --font-display: var(--ff-display), var(--font-serif-face), serif;
-  --font-grotesk: var(--ff-grotesk), var(--font-sans-face), sans-serif;
-  --font-mono-home: var(--ff-mono), ui-monospace, monospace;
+  --font-serif: var(--font-sans-face);
+  --font-display: var(--font-sans-face);
+  --font-grotesk: var(--font-sans-face);
+  --font-mono: var(--font-sans-face);
+  --font-mono-home: var(--font-sans-face);
 }
 
 html {
@@ -92,18 +93,6 @@ body {
   font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   font-feature-settings: "ss01", "cv11";
   -webkit-font-smoothing: antialiased;
-}
-
-.font-serif {
-  letter-spacing: -0.02em;
-  font-variation-settings: "opsz" 144, "SOFT" 50;
-}
-
-.font-serif em,
-em.font-serif,
-.serif-italic {
-  font-style: italic;
-  font-variation-settings: "opsz" 144, "SOFT" 100;
 }
 
 /* eyebrow / micro labels */
@@ -173,12 +162,11 @@ em.font-serif,
 
 /* ── Home page (rail) ─────────────────────────────────────────── */
 .home-root {
-  font-family: var(--ff-grotesk), var(--font-sans-face), sans-serif;
+  font-family: var(--font-sans-face), ui-sans-serif, system-ui, sans-serif;
   background: var(--paper);
   color: var(--ink);
 }
 .home-root .mono-label {
-  font-family: var(--ff-mono), ui-monospace, monospace;
   font-size: 10px;
   letter-spacing: 0.22em;
   text-transform: uppercase;

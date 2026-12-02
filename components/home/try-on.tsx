@@ -82,7 +82,7 @@ export function TryOn({ pieces }: { pieces: HomePiece[] }) {
       {/* intro */}
       <div className="absolute left-6 top-[12%] z-10 sm:left-10 md:top-[18%]">
         <p className="mono-label text-[9px] text-ink/55">Wear it</p>
-        <h2 className="mt-3 font-display text-[30px] leading-[0.95] md:mt-5 md:text-[clamp(44px,4vw,64px)]">
+        <h2 className="mt-3 font-sans text-[30px] leading-[0.95] md:mt-5 md:text-[clamp(44px,4vw,64px)]">
           Same man,<br className="max-md:hidden" /> <em className="text-ink/60">eight layers.</em>
         </h2>
         <p className="mt-5 hidden max-w-[320px] text-[13px] leading-[1.6] text-ink/75 md:block">
@@ -128,7 +128,7 @@ export function TryOn({ pieces }: { pieces: HomePiece[] }) {
       <ol className="absolute right-10 top-1/2 hidden -translate-y-1/2 text-[12px] lg:block" aria-hidden>
         {pieces.map((m, i) => (
           <li key={m.slug} className={cn("flex h-7 items-center gap-3 transition-all duration-500", i === idx ? "opacity-100" : i === idx + 1 ? "opacity-35" : "opacity-0")} style={{ transform: `translateY(${(3.5 - idx) * 28}px)` }}>
-            <span className="font-mono-home text-[10px] text-ink/55">{pad(i + 1)}</span>
+            <span className="font-sans text-[10px] text-ink/55">{pad(i + 1)}</span>
             {m.short}
           </li>
         ))}
@@ -140,14 +140,14 @@ export function TryOn({ pieces }: { pieces: HomePiece[] }) {
           <p className="mono-label text-[9px] text-ink/55">
             {pad(idx + 1)} / {pad(n)}
           </p>
-          <h3 className="mt-2 font-display text-[26px] leading-none md:mt-3 md:text-[38px]">
+          <h3 className="mt-2 font-sans text-[26px] leading-none md:mt-3 md:text-[38px]">
             {p.short}
             <em className="block text-[0.72em] text-ink/60 max-md:inline max-md:pl-2">in {p.colour}</em>
           </h3>
-          <span className="mt-2 block font-mono-home text-[12px] md:hidden">{p.priceLabel}</span>
+          <span className="mt-2 block font-sans text-[12px] md:hidden">{p.priceLabel}</span>
         </div>
         <div className="flex items-center gap-4 md:mt-5">
-          <span className="hidden font-mono-home text-[12px] md:inline">{p.priceLabel}</span>
+          <span className="hidden font-sans text-[12px] md:inline">{p.priceLabel}</span>
           <Link href={p.href} className="inline-flex h-9 items-center rounded-[9px] bg-ink px-4 text-[12px] text-paper transition-colors hover:bg-ink-deep" data-testid="tryon-view">
             View piece
           </Link>

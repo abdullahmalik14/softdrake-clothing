@@ -23,7 +23,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
       <Link href="/admin/orders" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Orders</Link>
       <p className="admin-kicker mb-2">Order ticket</p>
       <div className="mb-8 flex flex-wrap items-center gap-4">
-        <h1 className="font-serif text-[40px] leading-none tracking-tight">{order.number}</h1>
+        <h1 className="font-sans text-[40px] leading-none tracking-tight">{order.number}</h1>
         <StatusBadge status={order.status} />
         <span className="text-sm text-[color:var(--admin-muted)]">{order.createdAt.toLocaleString("en-GB", { timeZone: site.commerce.timeZone, dateStyle: "medium", timeStyle: "short" })}</span>
       </div>
@@ -35,7 +35,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
       <div className="grid gap-6 xl:grid-cols-[1.4fr_1fr]">
         <div className="space-y-6">
           <AdminCard>
-            <h2 className="font-serif text-2xl">Items</h2>
+            <h2 className="font-sans text-2xl">Items</h2>
             <ul className="mt-4 divide-y divide-ink/5">
               {order.items.map((i) => (
                 <li key={i.id} className="flex items-center gap-4 py-3 text-sm">
@@ -56,7 +56,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             </dl>
           </AdminCard>
           <AdminCard>
-            <h2 className="font-serif text-2xl">Customer</h2>
+            <h2 className="font-sans text-2xl">Customer</h2>
             <div className="mt-4 grid gap-4 text-sm sm:grid-cols-2">
               <div className="space-y-2">
                 <p className="text-base font-medium">{order.name}</p>
@@ -76,7 +76,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
             </div>
           </AdminCard>
           <AdminCard>
-            <h2 className="font-serif text-2xl">Timeline</h2>
+            <h2 className="font-sans text-2xl">Timeline</h2>
             <div className="mt-5 grid gap-6 md:grid-cols-2">
               <StatusTimeline order={order} />
               <ul className="space-y-3 text-sm">
@@ -92,7 +92,7 @@ export default async function AdminOrderPage({ params }: PageProps<"/admin/order
           </AdminCard>
         </div>
         <AdminCard className="h-fit xl:sticky xl:top-8">
-          <h2 className="mb-4 font-serif text-2xl">Manage order</h2>
+          <h2 className="mb-4 font-sans text-2xl">Manage order</h2>
           {isDemoId(order.id) ? (
             <p className="text-sm text-[color:var(--admin-muted)]">Status changes are available on live tickets. This demo order is here to fill the desk for a walkthrough.</p>
           ) : (

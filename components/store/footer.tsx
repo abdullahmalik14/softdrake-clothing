@@ -13,7 +13,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
         <div className="grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <p className="eyebrow text-paper/50">Newsletter</p>
-            <h2 className="mt-5 max-w-md font-serif text-4xl leading-[1.05] sm:text-5xl">First to know when the cold drops land.</h2>
+            <h2 className="mt-5 max-w-md font-sans text-4xl leading-[1.05] sm:text-5xl">First to know when the cold drops land.</h2>
             <div className="mt-8 max-w-md">
               <NewsletterForm />
             </div>
@@ -63,7 +63,7 @@ export function Footer({ categories }: { categories: { name: string; slug: strin
         </div>
       </div>
       <div className="container-wide mt-20 overflow-hidden" data-testid="footer-wordmark">
-        <p className="select-none whitespace-nowrap text-center font-serif italic leading-[0.9] tracking-[-0.04em] text-paper/[0.1] text-[clamp(4rem,19vw,19rem)]" aria-hidden>
+        <p className="select-none whitespace-nowrap text-center font-sans italic leading-[0.9] tracking-[-0.04em] text-paper/[0.1] text-[clamp(4rem,19vw,19rem)]" aria-hidden>
           {site.brand.shortName.toLowerCase()}
         </p>
       </div>

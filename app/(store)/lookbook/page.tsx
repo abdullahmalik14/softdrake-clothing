@@ -30,7 +30,7 @@ export default async function LookbookPage() {
         <div className="mt-6 grid gap-6 border-b border-ink/12 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-muted">Winter {new Date().getFullYear()} · Studio</p>
-            <SplitReveal text="The Lookbook." className="mt-3 font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]" />
+            <SplitReveal text="The Lookbook." className="mt-3 font-sans text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]" />
           </div>
           <p className="max-w-md text-[15px] leading-relaxed text-muted lg:col-span-4 lg:justify-self-end">
             {looks.length} complete outfits, styled from the collection. Every piece in every look is in stock to order, cash on delivery.
@@ -61,13 +61,13 @@ export default async function LookbookPage() {
                     <div className="absolute inset-x-0 bottom-[6%] top-[6%]">
                       <Image src={l.model} alt={`${l.title} — full look`} fill sizes="(min-width:1024px) 45vw, 90vw" className="object-contain object-bottom transition-transform duration-700 ease-luxe group-hover:scale-[1.02]" />
                     </div>
-                    <span className="absolute left-5 top-5 font-serif text-[15px] tabular-nums text-ink/60">Look {pad(i + 1)}</span>
+                    <span className="absolute left-5 top-5 font-sans text-[15px] tabular-nums text-ink/60">Look {pad(i + 1)}</span>
                   </Link>
                 </Reveal>
                 <div className={cn("lg:col-span-5", flip ? "lg:order-1 lg:col-start-2" : "lg:col-start-8")}>
                   <Reveal>
                     <p className={cn("eyebrow", i % 3 === 2 ? "text-paper/60" : "text-muted")}>Look {pad(i + 1)} / {pad(looks.length)}</p>
-                    <h2 className="mt-4 font-serif text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95]">{l.title}</h2>
+                    <h2 className="mt-4 font-sans text-[clamp(2.6rem,5vw,4.6rem)] leading-[0.95]">{l.title}</h2>
                     <p className={cn("mt-5 max-w-md text-[15px] leading-relaxed", i % 3 === 2 ? "text-paper/75" : "text-ink/70")}>{l.note}</p>
                   </Reveal>
                   <ul className={cn("mt-8 divide-y border-y", i % 3 === 2 ? "divide-paper/15 border-paper/15" : "divide-ink/12 border-ink/12")}>
@@ -108,8 +108,8 @@ export default async function LookbookPage() {
 
       <div className="container-wide">
         <Reveal className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-ink/12 pt-10 sm:flex-row sm:items-center">
-          <p className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
-            Build your <em className="serif-italic">own</em> look.
+          <p className="font-sans text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
+            Build your <em className="italic">own</em> look.
           </p>
           <div className="flex flex-wrap gap-3">
             <Link href="/collections" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">

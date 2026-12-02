@@ -29,7 +29,7 @@ export default async function NewInPage() {
         <div className="mt-6 grid gap-6 border-b border-ink/12 pb-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
             <p className="eyebrow text-muted">Just landed</p>
-            <SplitReveal text="New in." className="mt-3 font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]" />
+            <SplitReveal text="New in." className="mt-3 font-sans text-[clamp(3rem,8vw,7.5rem)] leading-[0.92]" />
           </div>
           <div className="lg:col-span-4 lg:justify-self-end">
             <p className="max-w-md text-[15px] leading-relaxed text-muted">
@@ -41,7 +41,7 @@ export default async function NewInPage() {
       </div>
       <div className="container-wide">
         {products.length === 0 ? (
-          <p className="py-28 text-center font-serif text-4xl">Nothing new yet. Check back soon.</p>
+          <p className="py-28 text-center font-sans text-4xl">Nothing new yet. Check back soon.</p>
         ) : (
           <div className="mt-10 grid grid-cols-2 gap-x-2 gap-y-10 sm:gap-x-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-y-14" data-testid="new-in-grid">
             {products.map((p, i) => (
@@ -53,8 +53,8 @@ export default async function NewInPage() {
           </div>
         )}
         <Reveal className="mt-24 flex flex-col items-start justify-between gap-6 border-t border-ink/12 pt-10 sm:flex-row sm:items-center">
-          <p className="font-serif text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
-            Looking for the full <em className="serif-italic">winter</em> line?
+          <p className="font-sans text-[clamp(1.8rem,3vw,2.6rem)] leading-tight">
+            Looking for the full <em className="italic">winter</em> line?
           </p>
           <Link href="/collections" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep">
             Browse collections <ArrowRight className="h-4 w-4" />

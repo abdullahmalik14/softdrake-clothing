@@ -60,7 +60,7 @@ export function WholeRail({ pieces }: { pieces: HomePiece[] }) {
       </div>
 
       <div data-news className="mx-auto mt-20 max-w-[640px] px-6 text-center md:mt-24">
-        <h2 className="font-display text-[42px] leading-[0.95] md:text-[clamp(48px,4.6vw,72px)]">
+        <h2 className="font-sans text-[42px] leading-[0.95] md:text-[clamp(48px,4.6vw,72px)]">
           Know when the <em className="text-ink/60">rail turns over.</em>
         </h2>
         <p className="mx-auto mt-4 max-w-[380px] text-[13px] leading-[1.6] text-ink/70">

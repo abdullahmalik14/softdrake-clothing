@@ -43,7 +43,7 @@ function AnnouncementBar({ messages }: { messages: string[] }) {
 
 function Logo({ className }: { className?: string }) {
   return (
-    <Link href="/" className={cn("block font-serif text-[26px] italic leading-none tracking-[-0.03em] sm:text-[30px]", className)} aria-label={`${site.brand.name} home`}>
+    <Link href="/" className={cn("block font-sans text-[26px] font-medium leading-none tracking-[-0.03em] sm:text-[30px]", className)} aria-label={`${site.brand.name} home`}>
       {site.brand.shortName.toLowerCase()}
       <span className="not-italic text-[0.55em] align-super">®</span>
     </Link>
@@ -99,7 +99,7 @@ function SearchOverlay({ open, onClose, categories }: { open: boolean; onClose: 
                   name="q"
                   placeholder="Search jackets, hoodies, knitwear…"
                   aria-label="Search products"
-                  className="w-full bg-transparent font-serif text-3xl placeholder:text-ink/30 focus:outline-none sm:text-5xl"
+                  className="w-full bg-transparent font-sans text-3xl placeholder:text-ink/30 focus:outline-none sm:text-5xl"
                 />
                 <button type="submit" aria-label="Search" className="flex h-11 w-11 shrink-0 items-center justify-center rounded-[2px] bg-ink text-paper">
                   <ArrowRight className="h-4 w-4" />
@@ -137,13 +137,13 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
           <p className="eyebrow text-muted">Categories</p>
           <ul className="mt-5 space-y-1.5">
             <li>
-              <Link href="/collections" onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight">
+              <Link href="/collections" onClick={onNavigate} className="group flex items-center justify-between py-1 font-sans text-[28px] leading-tight">
                 All collections <ArrowRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
               </Link>
             </li>
             {categories.map((c, i) => (
               <motion.li key={c.slug} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.04 * i, duration: 0.4, ease: EASE }}>
-                <Link href={`/collections?category=${c.slug}`} onClick={onNavigate} className="group flex items-center justify-between py-1 font-serif text-[28px] leading-tight text-ink/80 transition hover:text-ink">
+                <Link href={`/collections?category=${c.slug}`} onClick={onNavigate} className="group flex items-center justify-between py-1 font-sans text-[28px] leading-tight text-ink/80 transition hover:text-ink">
                   {c.name}
                   <ArrowRight className="h-4 w-4 -translate-x-2 opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100" />
                 </Link>
@@ -159,7 +159,7 @@ function MegaMenu({ categories, onNavigate }: { categories: NavCategory[]; onNav
                   <Image src={c.image} alt={c.name} fill sizes="22vw" className="object-cover transition-transform duration-[1.2s] ease-luxe group-hover:scale-[1.06]" />
                   <div className="absolute inset-0 bg-gradient-to-t from-ink/70 via-transparent to-transparent" />
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between text-paper">
-                    <span className="font-serif text-2xl">{c.name}</span>
+                    <span className="font-sans text-2xl">{c.name}</span>
                     <ArrowUpRight className="h-5 w-5 transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </div>
                 </div>
@@ -213,7 +213,7 @@ function MobileMenu({ open, onClose, categories }: { open: boolean; onClose: () 
             <ul>
               {links.map((l, i) => (
                 <motion.li key={l.href} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.15 + i * 0.05, duration: 0.5, ease: EASE }}>
-                  <Link href={l.href} onClick={onClose} className="flex min-h-14 items-center justify-between border-b border-ink/10 font-serif text-[34px] leading-none">
+                  <Link href={l.href} onClick={onClose} className="flex min-h-14 items-center justify-between border-b border-ink/10 font-sans text-[34px] leading-none">
                     {l.name}
                     <ArrowRight className="h-5 w-5 text-muted" />
                   </Link>

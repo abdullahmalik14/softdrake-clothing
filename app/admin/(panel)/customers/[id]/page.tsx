@@ -21,7 +21,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
     <>
       <Link href="/admin/customers" className="mb-4 inline-flex items-center gap-2 text-sm text-muted hover:text-ink"><ArrowLeft className="h-4 w-4" /> Customers</Link>
       <p className="admin-kicker mb-2">Customer book</p>
-      <h1 className="font-serif text-[40px] leading-none tracking-tight">{c.name}</h1>
+      <h1 className="font-sans text-[40px] leading-none tracking-tight">{c.name}</h1>
       <p className="mt-2 text-sm text-[color:var(--admin-muted)]">
         <a href={`tel:${c.phone}`}>{c.phone}</a> · <a href={`https://wa.me/${wa}`} target="_blank" rel="noreferrer" className="text-[color:var(--admin-ink)] underline">WhatsApp</a>
         {c.email && <> · <a href={`mailto:${c.email}`}>{c.email}</a></>} · {c.address}, {c.city}
@@ -33,17 +33,17 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
       )}
       <div className="mt-6 grid gap-4 sm:grid-cols-4">
         {[["Orders", String(c.orders.length)], ["Total spend", formatPrice(spend)], ["Items bought", String(items)], ["Customer since", c.createdAt.toLocaleDateString("en-GB", { timeZone: site.commerce.timeZone, month: "short", year: "numeric" })]].map(([l, v]) => (
-          <AdminCard key={l}><p className="admin-kicker">{l}</p><p className="mt-2 font-serif text-[28px] leading-none">{v}</p></AdminCard>
+          <AdminCard key={l}><p className="admin-kicker">{l}</p><p className="mt-2 font-sans text-[28px] leading-none">{v}</p></AdminCard>
         ))}
       </div>
       <div className="mt-6 grid gap-6 xl:grid-cols-[1.5fr_1fr]">
         <AdminCard className="p-0">
-          <div className="px-6 pt-6"><p className="admin-kicker">History</p><h2 className="mt-1 font-serif text-2xl">Orders</h2></div>
+          <div className="px-6 pt-6"><p className="admin-kicker">History</p><h2 className="mt-1 font-sans text-2xl">Orders</h2></div>
           <table className="admin-table">
             <tbody>
               {c.orders.map((o) => (
                 <tr key={o.id} >
-                  <td className="px-6 py-3"><Link href={`/admin/orders/${o.id}`} className="font-mono font-medium hover:underline">{o.number}</Link><div className="text-xs text-muted">{o.items.map((i) => `${i.name} (${i.size})`).join(", ")}</div></td>
+                  <td className="px-6 py-3"><Link href={`/admin/orders/${o.id}`} className="font-sans font-medium hover:underline">{o.number}</Link><div className="text-xs text-muted">{o.items.map((i) => `${i.name} (${i.size})`).join(", ")}</div></td>
                   <td className="whitespace-nowrap px-3 text-muted">{o.createdAt.toLocaleDateString("en-GB", { timeZone: site.commerce.timeZone })}</td>
                   <td className="px-3"><StatusBadge status={o.status} /></td>
                   <td className="whitespace-nowrap px-6 text-right font-medium tabular-nums">{formatPrice(o.total)}</td>
@@ -53,7 +53,7 @@ export default async function CustomerPage({ params }: PageProps<"/admin/custome
           </table>
         </AdminCard>
         <AdminCard className="h-fit">
-          <p className="admin-kicker">Notes</p><h2 className="mb-4 mt-1 font-serif text-2xl">The book</h2>
+          <p className="admin-kicker">Notes</p><h2 className="mb-4 mt-1 font-sans text-2xl">The book</h2>
           <CustomerForm customer={{ id: c.id, notes: c.notes, tags: c.tags }} />
         </AdminCard>
       </div>

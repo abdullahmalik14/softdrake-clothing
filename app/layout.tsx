@@ -1,12 +1,16 @@
 import type { Metadata } from "next";
 import type { CSSProperties } from "react";
-import { Fraunces, Plus_Jakarta_Sans } from "next/font/google";
+import { Inter } from "next/font/google";
 import { Toaster } from "sonner";
 import { site } from "@/lib/config";
 import "./globals.css";
 
-const sans = Plus_Jakarta_Sans({ variable: "--font-sans-face", subsets: ["latin"], display: "swap" });
-const serif = Fraunces({ variable: "--font-serif-face", subsets: ["latin"], style: ["normal", "italic"], axes: ["opsz", "SOFT"], display: "swap" });
+const sans = Inter({
+  variable: "--font-sans-face",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "900"],
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
@@ -30,8 +34,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     "--sage": site.theme.sage,
   } as CSSProperties;
   return (
-    <html lang="en" className={`${sans.variable} ${serif.variable} h-full antialiased`} style={vars}>
-      <body className="flex min-h-full flex-col">
+    <html lang="en" className={`${sans.variable} h-full antialiased`} style={vars}>
+      <body className="flex min-h-full flex-col font-sans">
         {children}
         <Toaster position="bottom-center" toastOptions={{ style: { borderRadius: 2, background: "#1E3B2F", color: "#F4ECD8", border: "none" } }} />
       </body>

@@ -26,12 +26,12 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
     <>
       <PageHeader title="Orders" description="Confirm, pack, dispatch and track every ticket on the desk." eyebrow="Incoming" />
       <DemoMark show={isAdminDemo()} />
-      <div className="no-scrollbar mb-5 flex gap-2 overflow-x-auto">
-        <Link href={tab()} className={cn("shrink-0 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]", !status ? "bg-[color:var(--admin-ink)] text-[#F4ECD8]" : "border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)]")}>
+      <div className="mb-5 flex flex-wrap gap-2">
+        <Link href={tab()} className={cn("shrink-0 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em]", !status ? "bg-[color:var(--admin-ink)] text-[#F4ECD8]" : "border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)]")}>
           All · {total}
         </Link>
         {ORDER_STATUSES.map((s) => (
-          <Link key={s} href={tab(s)} className={cn("shrink-0 px-3 py-1.5 text-[11px] font-semibold uppercase tracking-[0.12em]", status === s ? "bg-[color:var(--admin-ink)] text-[#F4ECD8]" : "border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)]")}>
+          <Link key={s} href={tab(s)} className={cn("shrink-0 px-2.5 py-1.5 text-[10px] font-semibold uppercase tracking-[0.08em]", status === s ? "bg-[color:var(--admin-ink)] text-[#F4ECD8]" : "border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)]")}>
             {STATUS_LABEL[s]} · {counts.find((c) => c.status === s)?.count ?? 0}
           </Link>
         ))}
@@ -54,7 +54,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
             {orders.map((o) => (
               <tr key={o.id}>
                 <td>
-                  <Link href={`/admin/orders/${o.id}`} className="font-mono text-[13px] font-semibold hover:underline">
+                  <Link href={`/admin/orders/${o.id}`} className="font-sans text-[13px] font-semibold hover:underline">
                     {o.number}
                   </Link>
                 </td>
@@ -71,7 +71,7 @@ export default async function OrdersPage({ searchParams }: PageProps<"/admin/ord
                 </td>
                 <td className="text-[12px]">
                   {o.courier || "—"}
-                  {o.trackingNumber && <div className="font-mono text-[color:var(--admin-muted)]">{o.trackingNumber}</div>}
+                  {o.trackingNumber && <div className="font-sans text-[color:var(--admin-muted)]">{o.trackingNumber}</div>}
                 </td>
                 <td className="whitespace-nowrap text-right font-semibold tabular-nums">{formatPrice(o.total)}</td>
               </tr>

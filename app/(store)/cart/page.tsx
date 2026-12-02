@@ -8,7 +8,7 @@ export default async function CartPage() {
   const s = await getSettings();
   return (
     <div className="container-wide pt-10 sm:pt-16">
-      <h1 className="font-serif text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]">Your bag</h1>
+      <h1 className="font-sans text-[clamp(3rem,7vw,6.5rem)] leading-[0.95]">Your bag</h1>
       <CartView shippingFee={s.shippingFee} freeShippingThreshold={s.freeShippingThreshold} />
     </div>
   );

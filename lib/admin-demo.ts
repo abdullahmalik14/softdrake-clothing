@@ -4,10 +4,11 @@ import { asStatus, type StoreOrder } from "@/lib/rows";
 import type { OrderStatusValue } from "@/lib/order-status";
 import type { CustomerDetail, CustomerListRow, OrderListRow } from "@/lib/admin-queries";
 
-/** Demo figures are on when ADMIN_DEMO=1 (or NEXT_PUBLIC_ADMIN_DEMO=1). Set ADMIN_DEMO=0 to use live data only. */
+/** Demo figures are on by default so a fresh pull looks full, with no .env required.
+ *  Set ADMIN_DEMO=0 or NEXT_PUBLIC_ADMIN_DEMO=0 (or "false") to use the database only. */
 export function isAdminDemo() {
-  const v = process.env.ADMIN_DEMO ?? process.env.NEXT_PUBLIC_ADMIN_DEMO ?? "";
-  return v === "1" || v === "true";
+  const v = (process.env.ADMIN_DEMO ?? process.env.NEXT_PUBLIC_ADMIN_DEMO ?? "1").trim().toLowerCase();
+  return v !== "0" && v !== "false" && v !== "off";
 }
 
 export function isDemoId(id: string | null | undefined) {

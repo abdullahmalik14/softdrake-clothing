@@ -36,12 +36,12 @@ export function HomeNav() {
       data-testid="home-nav"
     >
       <div className="flex h-[72px] items-center justify-between px-6 sm:px-10">
-        <Link href="/" className="font-grotesk text-[13px] font-medium tracking-[0.42em]" aria-label="SoftDrake home">
+        <Link href="/" className="font-sans text-[13px] font-medium tracking-[0.42em]" aria-label="SoftDrake home">
           SOFTDRAKE
         </Link>
         <nav className="absolute left-1/2 hidden -translate-x-1/2 items-center gap-10 md:flex" aria-label="Main">
           {LINKS.map((l) => (
-            <Link key={l.label} href={l.href} className="font-grotesk text-[12px] opacity-80 transition-opacity hover:opacity-100">
+            <Link key={l.label} href={l.href} className="font-sans text-[12px] opacity-80 transition-opacity hover:opacity-100">
               {l.label}
             </Link>
           ))}
@@ -60,7 +60,7 @@ export function HomeNav() {
           <button
             type="button"
             onClick={() => setOpen(true)}
-            className="flex items-center gap-2.5 font-grotesk text-[12px]"
+            className="flex items-center gap-2.5 font-sans text-[12px]"
             aria-label={`Open bag, ${count} items`}
             data-testid="home-bag"
           >
@@ -68,7 +68,7 @@ export function HomeNav() {
             <span
               data-bag-anchor
               className={cn(
-                "flex h-6 w-6 items-center justify-center rounded-full border font-mono-home text-[10px] transition-colors duration-300",
+                "flex h-6 w-6 items-center justify-center rounded-full border font-sans text-[10px] transition-colors duration-300",
                 count > 0 ? "border-ink bg-ink text-paper" : "border-ink/40",
               )}
             >
@@ -88,7 +88,7 @@ export function HomeNav() {
               key={l.label}
               href={l.href}
               onClick={() => setMenu(false)}
-              className="flex h-12 items-center font-grotesk text-[15px] text-ink"
+              className="flex h-12 items-center font-sans text-[15px] text-ink"
             >
               {l.label}
             </Link>

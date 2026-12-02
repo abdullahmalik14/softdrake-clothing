@@ -14,8 +14,8 @@ export default async function LoginPage() {
       <div className="relative hidden flex-col justify-between bg-[color:var(--admin-deep)] px-14 py-14 text-[#F4ECD8] lg:flex">
         <p className="text-[10px] font-semibold uppercase tracking-[0.28em] text-[#F4ECD8]/55">House back office</p>
         <div>
-          <p className="font-serif text-[72px] leading-[0.85] italic tracking-tight">softdrake</p>
-          <p className="mt-8 max-w-md font-serif text-[32px] leading-tight text-[#F4ECD8]/90">The winter rail, kept in order.</p>
+          <p className="font-sans text-[72px] leading-[0.85] font-medium tracking-tight">softdrake</p>
+          <p className="mt-8 max-w-md font-sans text-[32px] leading-tight text-[#F4ECD8]/90">The winter rail, kept in order.</p>
           <p className="mt-5 max-w-sm text-[14px] leading-relaxed text-[#F4ECD8]/65">
             Orders, the rail, and the people who wear the pieces — one desk for the house in Karachi.
           </p>
@@ -24,9 +24,9 @@ export default async function LoginPage() {
       </div>
       <div className="flex items-center justify-center px-6 py-16">
         <div className="w-full max-w-[380px]">
-          <p className="font-serif text-[28px] italic lg:hidden">softdrake</p>
+          <p className="font-sans text-[28px] font-medium lg:hidden">softdrake</p>
           <p className="admin-kicker mt-2 lg:mt-0">Atelier desk</p>
-          <h1 className="mt-3 font-serif text-[36px] leading-none tracking-normal">Sign in</h1>
+          <h1 className="mt-3 font-sans text-[36px] leading-none tracking-normal">Sign in</h1>
           <p className="mt-3 text-sm text-[color:var(--admin-muted)]">Use the house email and password from your environment settings.</p>
           <LoginForm />
         </div>

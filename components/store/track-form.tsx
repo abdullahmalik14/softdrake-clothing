@@ -34,7 +34,7 @@ export function TrackForm({ defaultOrder }: { defaultOrder?: string }) {
       </form>
       {state.order && (
         <div className="mt-10">
-          <p className="mb-4 font-mono text-sm text-muted">{state.order.number}</p>
+          <p className="mb-4 font-sans text-sm text-muted">{state.order.number}</p>
           <OrderDetails order={state.order} />
         </div>
       )}

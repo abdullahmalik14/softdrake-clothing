@@ -41,7 +41,7 @@ export default async function ProductPage({ params }: PageProps<"/product/[slug]
       {related.length > 0 && (
         <section className="mt-28">
           <p className="eyebrow text-muted">Complete the look</p>
-          <h2 className="mt-3 font-serif text-[clamp(2.2rem,4vw,3.75rem)] leading-none">You may also like</h2>
+          <h2 className="mt-3 font-sans text-[clamp(2.2rem,4vw,3.75rem)] leading-none">You may also like</h2>
           <div className="mt-10 grid grid-cols-2 gap-x-2 gap-y-10 sm:gap-x-3 lg:grid-cols-4">
             {related.map((r, i) => (
               <ProductCard key={r.id} p={toCard(r)} index={i} />

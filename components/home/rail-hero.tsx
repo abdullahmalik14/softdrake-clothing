@@ -477,7 +477,7 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
                 <p className="mono-label text-ink/55">
                   {pad(idx + 1)} / {pad(n)}
                 </p>
-                <h1 className="mt-4 font-display text-[clamp(40px,3.6vw,58px)] leading-[0.95] tracking-[-0.01em]">
+                <h1 className="mt-4 font-sans text-[clamp(40px,3.6vw,58px)] leading-[0.95] tracking-[-0.01em]">
                   {active.short}
                   <br />
                   <em className="text-ink/60">in {active.colour}</em>
@@ -493,7 +493,7 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
                   <dd>{active.sizes.map((s) => s.size).join(" / ")}</dd>
                 </dl>
                 <div className="mt-7 flex items-center gap-6 text-[13px]">
-                  <span className="font-mono-home">{active.priceLabel}</span>
+                  <span className="font-sans">{active.priceLabel}</span>
                   <Link href={active.href} className="inline-flex items-center gap-1.5 border-b border-ink pb-0.5 text-[12px]">
                     More details <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
@@ -507,11 +507,11 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
                 <p className="mono-label text-ink/55">
                   {pad(idx + 1)} / {pad(n)}
                 </p>
-                <h1 className="mt-2 font-display text-[34px] leading-none">
+                <h1 className="mt-2 font-sans text-[34px] leading-none">
                   {active.short} <em className="text-ink/60">in {active.colour}</em>
                 </h1>
                 <div className="mt-3 flex items-center gap-5 text-[13px]">
-                  <span className="font-mono-home">{active.priceLabel}</span>
+                  <span className="font-sans">{active.priceLabel}</span>
                   <Link href={active.href} className="inline-flex items-center gap-1 border-b border-ink pb-0.5 text-[12px]">
                     More details <ArrowUpRight className="h-3.5 w-3.5" />
                   </Link>
@@ -640,14 +640,14 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
                 <p className="mono-label text-[9px] text-ink/55">
                   {pad(detail.index + 1)} / {pad(n)} — {detail.category}
                 </p>
-                {g.mobile && <span className="font-mono-home text-[13px]">{detail.priceLabel}</span>}
+                {g.mobile && <span className="font-sans text-[13px]">{detail.priceLabel}</span>}
               </div>
-              <h2 className={cn("font-display leading-[0.95]", g.mobile ? "mt-2 text-[32px]" : "mt-4 text-[clamp(44px,4vw,64px)]")}>
+              <h2 className={cn("font-sans leading-[0.95]", g.mobile ? "mt-2 text-[32px]" : "mt-4 text-[clamp(44px,4vw,64px)]")}>
                 {detail.short}
                 {g.mobile ? " " : <br />}
                 <em className="text-ink/60">in {detail.colour}</em>
               </h2>
-              {!g.mobile && <p className="mt-5 font-mono-home text-[13px]">{detail.priceLabel}</p>}
+              {!g.mobile && <p className="mt-5 font-sans text-[13px]">{detail.priceLabel}</p>}
               <p className="mt-4 max-w-[400px] text-[13px] leading-[1.6] text-ink/80">{detail.description}</p>
               <div className="mt-6 flex items-center justify-between text-[12px]">
                 <span className={cn(needSize && !size && "text-[#9a3b2c]")}>{needSize && !size ? "Pick a size first" : "Size"}</span>
@@ -701,7 +701,7 @@ export function RailHero({ pieces, shippingNote }: { pieces: HomePiece[]; shippi
                     "Add to bag"
                   )}
                 </span>
-                <span className="font-mono-home text-[12px] text-paper/80">{detail.priceLabel}</span>
+                <span className="font-sans text-[12px] text-paper/80">{detail.priceLabel}</span>
               </button>
               <p className="mt-2.5 text-[11px] text-ink/55">{shippingNote}</p>
               <dl className="mt-5 divide-y divide-ink/10 border-y border-ink/10 text-[12px]">

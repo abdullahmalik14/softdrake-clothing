@@ -192,7 +192,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
               </>
             )}
           </nav>
-          <h1 className="mt-4 font-serif text-[clamp(2.4rem,4vw,3.75rem)] leading-[0.98]">{p.name}</h1>
+          <h1 className="mt-4 font-sans text-[clamp(2.4rem,4vw,3.75rem)] leading-[0.98]">{p.name}</h1>
           <div className="mt-4 flex items-baseline gap-3 text-lg">
             <span className="font-semibold">{formatPrice(p.price)}</span>
             {onSale && <span className="text-sm text-muted line-through">{formatPrice(p.compareAtPrice!)}</span>}

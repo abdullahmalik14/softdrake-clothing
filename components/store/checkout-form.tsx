@@ -45,7 +45,7 @@ export function CheckoutForm({
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center" data-testid="checkout-page">
         <p className="eyebrow text-muted">Checkout</p>
-        <p className="mt-4 font-serif text-[clamp(2.4rem,5vw,4rem)] leading-none">Your bag is empty</p>
+        <p className="mt-4 font-sans text-[clamp(2.4rem,5vw,4rem)] leading-none">Your bag is empty</p>
         <p className="mt-5 max-w-sm text-[15px] leading-relaxed text-ink/70">Add a piece from the winter line, then come back to place it on cash on delivery.</p>
         <Link href="/collections" className={buttonVariants({ className: "mt-8" })}>Continue shopping</Link>
       </div>
@@ -102,7 +102,7 @@ export function CheckoutForm({
             <span className="text-ink">Checkout</span>
           </nav>
           <p className="eyebrow mt-6 text-muted">Cash on delivery</p>
-          <h1 className="mt-3 font-serif text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95]">Checkout.</h1>
+          <h1 className="mt-3 font-sans text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95]">Checkout.</h1>
         </div>
         <p className="max-w-md text-[15px] leading-relaxed text-ink/70 lg:col-span-5 lg:justify-self-end">
           Pay in cash when your parcel arrives. We call to confirm the address, then dispatch in-stock pieces in 1–2 days.
@@ -113,7 +113,7 @@ export function CheckoutForm({
         <div className="space-y-14">
           <section>
             <p className="eyebrow text-muted">01 · Contact</p>
-            <h2 className="mt-3 font-serif text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Who should we call?</h2>
+            <h2 className="mt-3 font-sans text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Who should we call?</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               {field("name", "Full name", { autoComplete: "name", required: true })}
               {field("phone", "Phone (for delivery)", { autoComplete: "tel", inputMode: "tel", required: true, placeholder: "03xx xxxxxxx" })}
@@ -123,7 +123,7 @@ export function CheckoutForm({
 
           <section>
             <p className="eyebrow text-muted">02 · Delivery</p>
-            <h2 className="mt-3 font-serif text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Where should it go?</h2>
+            <h2 className="mt-3 font-sans text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Where should it go?</h2>
             <div className="mt-6 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">{field("address", "Street address", { autoComplete: "street-address", required: true, placeholder: "House, street, area" })}</div>
               {field("city", "City", { autoComplete: "address-level2", required: true })}
@@ -138,7 +138,7 @@ export function CheckoutForm({
 
           <section>
             <p className="eyebrow text-muted">03 · Payment</p>
-            <h2 className="mt-3 font-serif text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Cash on delivery</h2>
+            <h2 className="mt-3 font-sans text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Cash on delivery</h2>
             <p className="mt-4 max-w-md text-[15px] leading-relaxed text-ink/70">
               No card is needed. Keep the exact amount ready for the rider when your parcel arrives.
             </p>
@@ -180,7 +180,7 @@ export function CheckoutForm({
         </div>
 
         <aside className="h-fit rounded-[2px] border border-line bg-cream p-6 sm:p-8 lg:sticky lg:top-[104px]">
-          <h2 className="font-serif text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Order summary</h2>
+          <h2 className="font-sans text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Order summary</h2>
           <ul className="mt-6 space-y-4">
             {list.map((i) => (
               <li key={i.variantId} className="flex gap-3">

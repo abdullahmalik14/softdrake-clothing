@@ -33,7 +33,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
             <span className="text-ink">Order {order.number}</span>
           </nav>
           <p className="eyebrow mt-6 text-muted">Order {order.number}</p>
-          <h1 className="mt-3 font-serif text-[clamp(3rem,6vw,5.5rem)] leading-[0.95]" data-testid="order-heading">
+          <h1 className="mt-3 font-sans text-[clamp(3rem,6vw,5.5rem)] leading-[0.95]" data-testid="order-heading">
             Your order
           </h1>
         </Reveal>
@@ -54,7 +54,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
         <div className="lg:col-span-8">
           <ConfirmedMark />
           <p className="eyebrow mt-8 text-muted">Order {order.number}</p>
-          <h1 className="mt-3 font-serif text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95]" data-testid="order-heading">
+          <h1 className="mt-3 font-sans text-[clamp(3rem,6.5vw,5.75rem)] leading-[0.95]" data-testid="order-heading">
             Order confirmed.
           </h1>
           <p className="mt-5 max-w-xl text-[16px] leading-relaxed text-ink/75">
@@ -67,7 +67,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">
               {isCod ? "To pay on delivery" : "Order total"}
             </p>
-            <p className="mt-2 font-serif text-[clamp(2.2rem,4vw,3.25rem)] leading-none" data-testid="cod-amount">
+            <p className="mt-2 font-sans text-[clamp(2.2rem,4vw,3.25rem)] leading-none" data-testid="cod-amount">
               {formatPrice(order.total)}
             </p>
             {isCod && <p className="mt-2 text-sm text-ink/70">Cash on delivery · no card needed</p>}
@@ -86,7 +86,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
       <div className="mt-12 grid gap-6 lg:grid-cols-12 lg:gap-8">
         <section className="rounded-[2px] border border-line bg-cream p-6 sm:p-8 lg:col-span-5">
           <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Delivering to</h2>
-          <p className="mt-4 font-serif text-2xl leading-none">{order.name}</p>
+          <p className="mt-4 font-sans text-2xl leading-none">{order.name}</p>
           <p className="mt-3 text-[15px] leading-relaxed text-ink/75">
             {order.address}
             <br />
@@ -98,7 +98,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
 
           <div className="mt-8 border-t border-ink/10 pt-6">
             <h2 className="text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">Estimated delivery</h2>
-            <p className="mt-3 font-serif text-2xl leading-none">1–2 days after confirmation</p>
+            <p className="mt-3 font-sans text-2xl leading-none">1–2 days after confirmation</p>
             <p className="mt-3 max-w-sm text-[15px] leading-relaxed text-ink/70">
               We call first, then dispatch in-stock pieces. Use Track order for packing and courier updates.
             </p>
@@ -132,7 +132,7 @@ export default async function OrderPage({ params, searchParams }: PageProps<"/or
 
       <section className="mt-12 rounded-[2px] border border-line bg-cream p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Order status</h2>
+          <h2 className="font-sans text-[clamp(1.7rem,2.4vw,2.15rem)] leading-none">Order status</h2>
           <span className="text-sm text-muted">Placed {new Intl.DateTimeFormat("en-GB", { timeZone: site.commerce.timeZone, dateStyle: "medium", timeStyle: "short" }).format(order.createdAt)}</span>
         </div>
         <div className="mt-6 max-w-xl">

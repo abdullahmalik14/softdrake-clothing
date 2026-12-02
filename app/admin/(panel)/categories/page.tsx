@@ -14,7 +14,7 @@ export default async function CategoriesPage() {
       <PageHeader title="Categories" description="Shown in the store menu, filters and footer." eyebrow="The rail" />
       <DemoMark show={isAdminDemo()} />
       <AdminCard className="mb-6">
-        <p className="admin-kicker">New</p><h2 className="mb-4 mt-1 font-serif text-2xl">Add a category</h2>
+        <p className="admin-kicker">New</p><h2 className="mb-4 mt-1 font-sans text-2xl">Add a category</h2>
         <CategoryForm />
       </AdminCard>
       <div className="space-y-3">

@@ -67,7 +67,7 @@ function shell(title: string, body: string) {
   return `<!doctype html><html><body style="margin:0;background:${site.theme.paper};font-family:Helvetica,Arial,sans-serif;color:${site.theme.ink}">
   <div style="max-width:560px;margin:0 auto;padding:32px 24px">
     <div style="letter-spacing:.3em;font-weight:700;font-size:14px">${esc(site.brand.logoText)} <span style="color:${site.theme.accent}">${esc(site.brand.logoSubText)}</span></div>
-    <h1 style="font-family:Georgia,serif;font-weight:400;font-size:28px;margin:28px 0 12px">${esc(title)}</h1>
+    <h1 style="font-family:Helvetica,Arial,sans-serif;font-weight:400;font-size:28px;margin:28px 0 12px">${esc(title)}</h1>
     ${body}
     <p style="margin-top:32px;font-size:12px;color:${site.theme.muted}">${esc(site.brand.name)} · ${esc(site.contact.phone)} · ${esc(site.contact.email)}</p>
   </div></body></html>`;

@@ -56,7 +56,7 @@ export function CartDrawer({ freeShippingThreshold }: { freeShippingThreshold: n
             <div className="flex-1 overflow-y-auto px-6">
               {list.length === 0 ? (
                 <div className="flex h-full flex-col items-center justify-center gap-4 text-center">
-                  <p className="font-serif text-4xl">Your bag is empty</p>
+                  <p className="font-sans text-4xl">Your bag is empty</p>
                   <p className="max-w-xs text-sm text-muted">Heavyweight fleece and soft knits are waiting.</p>
                   <Link href="/collections" onClick={() => setOpen(false)} className={buttonVariants()}>
                     Explore the collection

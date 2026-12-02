@@ -22,7 +22,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
   if (hydrated && list.length === 0) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center py-24 text-center">
-        <p className="font-serif text-4xl">Your bag is empty</p>
+        <p className="font-sans text-4xl">Your bag is empty</p>
         <Link href="/collections" className={buttonVariants({ className: "mt-8" })}>
           Explore the collection
         </Link>
@@ -69,7 +69,7 @@ export function CartView({ shippingFee, freeShippingThreshold }: { shippingFee: 
         </AnimatePresence>
       </ul>
       <aside className="h-fit rounded-[2px] bg-ink p-6 text-paper sm:p-8 lg:sticky lg:top-[104px]">
-        <h2 className="font-serif text-[28px] leading-none">Summary</h2>
+        <h2 className="font-sans text-[28px] leading-none">Summary</h2>
         <dl className="mt-6 space-y-3 text-sm">
           <div className="flex justify-between"><dt className="text-paper/70">Subtotal</dt><dd>{formatPrice(subtotal)}</dd></div>
           <div className="flex justify-between"><dt className="text-paper/70">Shipping</dt><dd>{shipping === 0 ? "Free" : formatPrice(shipping)}</dd></div>

@@ -67,7 +67,7 @@ export function HomeFooter({ categories }: { categories: { name: string; slug: s
         <svg viewBox="0 0 1000 196" className="block h-auto w-full">
           <defs>
             <clipPath id="sd-wordmark">
-              <text x="500" y="186" textAnchor="middle" fontSize="246" fontWeight={900} textLength="1000" lengthAdjust="spacingAndGlyphs" style={{ fontFamily: "var(--ff-grotesk), Inter, sans-serif" }}>
+              <text x="500" y="186" textAnchor="middle" fontSize="246" fontWeight={900} textLength="1000" lengthAdjust="spacingAndGlyphs" style={{ fontFamily: "var(--font-sans-face), Inter, sans-serif" }}>
                 softdrake
               </text>
             </clipPath>

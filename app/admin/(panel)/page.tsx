@@ -38,7 +38,7 @@ export default async function Dashboard() {
       <div className="mt-6 grid gap-4 xl:grid-cols-[1.6fr_1fr]">
         <AdminCard>
           <Kicker>Ledger</Kicker>
-          <h2 className="mt-1 font-serif text-2xl">Revenue, last six weeks</h2>
+          <h2 className="mt-1 font-sans text-2xl">Revenue, last six weeks</h2>
           <p className="mt-1 text-[12px] text-[color:var(--admin-muted)]">PKR, cash on delivery. Quiet mid-weeks, busier weekends.</p>
           <div className="mt-4" data-testid="chart-revenue">
             <RevenueChart data={stats.days} />
@@ -46,7 +46,7 @@ export default async function Dashboard() {
         </AdminCard>
         <AdminCard>
           <Kicker>The floor</Kicker>
-          <h2 className="mt-1 font-serif text-2xl">Orders by status</h2>
+          <h2 className="mt-1 font-sans text-2xl">Orders by status</h2>
           <p className="mt-1 text-[12px] text-[color:var(--admin-muted)]">Where each ticket sits today.</p>
           <div className="mt-4" data-testid="chart-status">
             <StatusChart data={stats.statusCounts} />
@@ -57,7 +57,7 @@ export default async function Dashboard() {
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
         <AdminCard>
           <Kicker>The rail</Kicker>
-          <h2 className="mt-1 font-serif text-2xl">Sales by category</h2>
+          <h2 className="mt-1 font-sans text-2xl">Sales by category</h2>
           {stats.categorySales.length ? (
             <div className="mt-2" data-testid="chart-category">
               <CategoryChart data={stats.categorySales} />
@@ -68,7 +68,7 @@ export default async function Dashboard() {
         </AdminCard>
         <AdminCard>
           <Kicker>Favourites</Kicker>
-          <h2 className="mt-1 font-serif text-2xl">Top pieces</h2>
+          <h2 className="mt-1 font-sans text-2xl">Top pieces</h2>
           {stats.topProducts.length ? (
             <div className="mt-2" data-testid="chart-products">
               <TopProductsChart data={stats.topProducts} />
@@ -84,7 +84,7 @@ export default async function Dashboard() {
           <div className="flex items-end justify-between px-6 pt-6">
             <div>
               <Kicker>Incoming</Kicker>
-              <h2 className="mt-1 font-serif text-2xl">Recent orders</h2>
+              <h2 className="mt-1 font-sans text-2xl">Recent orders</h2>
             </div>
             <Link href="/admin/orders" className="text-[13px] underline-offset-4 hover:underline">
               All orders
@@ -95,7 +95,7 @@ export default async function Dashboard() {
               <tbody>
                 {stats.recent.map((o) => (
                   <tr key={o.id}>
-                    <td className="font-mono text-[13px] font-medium">
+                    <td className="font-sans text-[13px] font-medium">
                       <Link href={`/admin/orders/${o.id}`} className="hover:underline">
                         {o.number}
                       </Link>
@@ -125,7 +125,7 @@ export default async function Dashboard() {
         <div className="space-y-4">
           <AdminCard>
             <Kicker>Watch</Kicker>
-            <h2 className="mt-1 font-serif text-2xl">Low stock</h2>
+            <h2 className="mt-1 font-sans text-2xl">Low stock</h2>
             <ul className="mt-4 space-y-3 text-sm">
               {stats.lowStock.map((v) => (
                 <li key={v.id} className="flex justify-between gap-3 border-b border-[color:var(--admin-line)] pb-3 last:border-0 last:pb-0">
@@ -141,7 +141,7 @@ export default async function Dashboard() {
           {stats.activity.length > 0 && (
             <AdminCard>
               <Kicker>The book</Kicker>
-              <h2 className="mt-1 font-serif text-2xl">Recent activity</h2>
+              <h2 className="mt-1 font-sans text-2xl">Recent activity</h2>
               <ol className="mt-4 space-y-3">
                 {stats.activity.slice(0, 6).map((a) => (
                   <li key={a.at.toISOString() + a.title} className="border-l-2 border-[color:var(--admin-line)] pl-3">

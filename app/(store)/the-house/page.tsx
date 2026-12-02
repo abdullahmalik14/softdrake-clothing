@@ -47,7 +47,7 @@ export default function TheHousePage() {
               <span className="text-ink">The house</span>
             </nav>
             <p className="eyebrow mt-10 text-muted">The house · {site.contact.address}</p>
-            <SplitReveal text="Winter, cut quietly." className="mt-4 font-serif text-[clamp(3.2rem,7vw,7rem)] leading-[0.92]" />
+            <SplitReveal text="Winter, cut quietly." className="mt-4 font-sans text-[clamp(3.2rem,7vw,7rem)] leading-[0.92]" />
           </div>
           <Reveal className="mt-10 lg:mt-0">
             <p className="max-w-md text-[17px] leading-relaxed text-ink/75">
@@ -72,8 +72,8 @@ export default function TheHousePage() {
       <section className="container-wide grid gap-10 py-24 sm:py-32 lg:grid-cols-12 lg:gap-16">
         <Reveal className="lg:col-span-4">
           <p className="eyebrow text-muted">01 — Our story</p>
-          <h2 className="mt-4 font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
-            Started with one <em className="serif-italic">good</em> hoodie.
+          <h2 className="mt-4 font-sans text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
+            Started with one <em className="italic">good</em> hoodie.
           </h2>
         </Reveal>
         <Reveal delay={0.08} className="grid gap-8 text-[16px] leading-relaxed text-ink/75 sm:grid-cols-2 lg:col-span-7 lg:col-start-6">
@@ -96,7 +96,7 @@ export default function TheHousePage() {
             ["COD", "cash on delivery, nationwide"],
           ].map(([n, l], i) => (
             <Reveal key={l} delay={i * 0.06} className={cn("pr-6", i > 0 && "lg:border-l lg:border-paper/15 lg:pl-10")}>
-              <p className="font-serif text-[clamp(3rem,5vw,4.6rem)] leading-none">{n}</p>
+              <p className="font-sans text-[clamp(3rem,5vw,4.6rem)] leading-none">{n}</p>
               <p className="mt-3 max-w-[14rem] text-[14px] text-paper/70">{l}</p>
             </Reveal>
           ))}
@@ -108,8 +108,8 @@ export default function TheHousePage() {
         <div className="flex flex-wrap items-end justify-between gap-6">
           <Reveal>
             <p className="eyebrow text-muted">02 — Craft &amp; materials</p>
-            <h2 className="mt-4 max-w-2xl font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
-              Cloth first. <em className="serif-italic">Then</em> the cut.
+            <h2 className="mt-4 max-w-2xl font-sans text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
+              Cloth first. <em className="italic">Then</em> the cut.
             </h2>
           </Reveal>
           <p className="max-w-sm text-[15px] leading-relaxed text-muted">Four cloths make up almost everything we sell. Each is chosen for weight and hand-feel before a single sketch.</p>
@@ -121,7 +121,7 @@ export default function TheHousePage() {
                 <Image src={m.image} alt={m.name} fill sizes="(min-width:1024px) 24vw, (min-width:640px) 48vw, 100vw" className="object-cover transition-transform duration-700 ease-luxe group-hover:scale-[1.03]" />
               </div>
               <p className="mt-5 text-[11px] font-semibold uppercase tracking-[0.16em] text-muted">{m.spec}</p>
-              <h3 className="mt-2 font-serif text-[28px] leading-tight">{m.name}</h3>
+              <h3 className="mt-2 font-sans text-[28px] leading-tight">{m.name}</h3>
               <p className="mt-2 text-[15px] leading-relaxed text-ink/70">{m.text}</p>
             </Reveal>
           ))}
@@ -136,8 +136,8 @@ export default function TheHousePage() {
           </ImageReveal>
           <Reveal className="lg:col-span-5 lg:col-start-8">
             <p className="eyebrow text-paper/60">03 — Made in Karachi</p>
-            <h2 className="mt-4 font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
-              A Karachi house, cutting for <em className="serif-italic">cold</em> cities.
+            <h2 className="mt-4 font-sans text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
+              A Karachi house, cutting for <em className="italic">cold</em> cities.
             </h2>
             <div className="mt-6 space-y-5 text-[16px] leading-relaxed text-paper/75">
               <p>
@@ -156,15 +156,15 @@ export default function TheHousePage() {
       <section className="container-wide py-24 sm:py-32">
         <Reveal>
           <p className="eyebrow text-muted">04 — What we stand for</p>
-          <h2 className="mt-4 max-w-3xl font-serif text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
-            Four rules we <em className="serif-italic">don’t</em> bend.
+          <h2 className="mt-4 max-w-3xl font-sans text-[clamp(2.4rem,4.4vw,4rem)] leading-[0.98]">
+            Four rules we <em className="italic">don’t</em> bend.
           </h2>
         </Reveal>
         <div className="mt-14 grid border-t border-ink/12 sm:grid-cols-2 lg:grid-cols-4">
           {VALUES.map((v, i) => (
             <Reveal key={v.t} delay={i * 0.06} className={cn("border-b border-ink/12 py-8 sm:pr-8 lg:border-b-0 lg:py-10", i > 0 && "lg:border-l lg:pl-8")}>
-              <span className="font-serif text-[15px] tabular-nums text-ink/50">0{i + 1}</span>
-              <h3 className="mt-4 font-serif text-[26px] leading-tight">{v.t}</h3>
+              <span className="font-sans text-[15px] tabular-nums text-ink/50">0{i + 1}</span>
+              <h3 className="mt-4 font-sans text-[26px] leading-tight">{v.t}</h3>
               <p className="mt-3 text-[15px] leading-relaxed text-ink/70">{v.d}</p>
             </Reveal>
           ))}
@@ -185,8 +185,8 @@ export default function TheHousePage() {
       {/* CTA */}
       <section className="container-wide pt-24 sm:pt-32">
         <Reveal className="grid items-end gap-8 border-t border-ink/12 pt-12 lg:grid-cols-12">
-          <h2 className="font-serif text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95] lg:col-span-8">
-            Find your <em className="serif-italic">layer.</em>
+          <h2 className="font-sans text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.95] lg:col-span-8">
+            Find your <em className="italic">layer.</em>
           </h2>
           <div className="flex flex-wrap gap-3 lg:col-span-4 lg:justify-self-end">
             <Link href="/collections" className="inline-flex h-12 items-center gap-2 rounded-[2px] bg-ink px-7 text-sm font-semibold text-paper transition-colors hover:bg-ink-deep" data-testid="house-cta">

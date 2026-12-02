@@ -31,7 +31,7 @@ export function AdminSidebar({ brand, email, pendingCount }: { brand: string; em
     <div className="flex h-full flex-col bg-[color:var(--admin-deep)] text-[#F4ECD8]">
       <div className="flex h-[88px] items-center px-6">
         <Link href="/admin" className="block leading-none">
-          <span className="font-serif text-[28px] italic tracking-tight">softdrake</span>
+          <span className="font-sans text-[28px] font-medium tracking-tight">softdrake</span>
           <span className="mt-1 block text-[10px] font-medium uppercase tracking-[0.22em] text-[#F4ECD8]/55">Atelier desk</span>
         </Link>
       </div>
@@ -83,7 +83,7 @@ export function AdminSidebar({ brand, email, pendingCount }: { brand: string; em
         <button onClick={() => setOpen(true)} aria-label="Open admin menu" className="flex h-10 w-10 items-center justify-center border border-[color:var(--admin-line)] bg-[color:var(--admin-panel)]">
           <Menu className="h-4 w-4" />
         </button>
-        <span className="font-serif text-lg italic">{current?.label ?? "Dashboard"}</span>
+        <span className="font-sans text-lg italic">{current?.label ?? "Dashboard"}</span>
         <span className="ml-auto text-[10px] font-semibold uppercase tracking-[0.18em]">{brand}</span>
       </div>
       <AnimatePresence>

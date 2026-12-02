@@ -27,14 +27,14 @@ export function FirstLight({ piece }: { piece?: HomePiece }) {
       <img ref={imgRef} src="/home/ed-street.webp" alt="Our model walking down a quiet street in the charcoal overcoat" className="absolute inset-0 h-full w-full object-cover object-[70%_50%]" />
       <div className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,18,0.55),transparent_45%)]" />
       <div ref={textRef} className="absolute bottom-10 left-6 right-6 flex flex-col gap-5 text-paper sm:bottom-14 sm:left-10 md:flex-row md:items-end md:justify-between">
-        <h2 className="font-display text-[44px] leading-[0.92] md:text-[clamp(56px,6vw,96px)]">
+        <h2 className="font-sans text-[44px] leading-[0.92] md:text-[clamp(56px,6vw,96px)]">
           First light,
           <br />
           <em className="text-paper/75">first layer.</em>
         </h2>
         {piece && (
           <Link href={piece.href} className="inline-flex w-fit items-center gap-3 rounded-[9px] bg-paper/90 px-4 py-2.5 text-[12px] text-ink backdrop-blur transition hover:bg-paper">
-            {piece.short} in {piece.colour} · <span className="font-mono-home">{piece.priceLabel}</span>
+            {piece.short} in {piece.colour} · <span className="font-sans">{piece.priceLabel}</span>
             <span className="border-b border-ink">View</span>
           </Link>
         )}

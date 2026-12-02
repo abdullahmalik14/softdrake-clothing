@@ -119,7 +119,7 @@ export function CategoryChart({ data }: { data: { category: string; revenue: num
         </ResponsiveContainer>
         <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
           <p className="admin-kicker">Atelier</p>
-          <p className="font-serif text-lg tabular-nums">{formatPrice(total)}</p>
+          <p className="font-sans text-lg tabular-nums">{formatPrice(total)}</p>
         </div>
       </div>
       <ul className="w-full space-y-2 text-[12px] md:w-[46%]">

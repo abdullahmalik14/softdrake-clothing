@@ -105,7 +105,7 @@ export function MaskZoom({ piece }: { piece?: HomePiece }) {
               letterSpacing={-fs * 0.045}
               textLength={box.w * (box.w < 768 ? 0.9 : 0.82)}
               lengthAdjust="spacingAndGlyphs"
-              style={{ fontFamily: "var(--ff-grotesk), Inter, sans-serif" }}
+              style={{ fontFamily: "var(--font-sans-face), Inter, sans-serif" }}
               fill="black"
             >
               softdrake
@@ -114,16 +114,16 @@ export function MaskZoom({ piece }: { piece?: HomePiece }) {
         </defs>
         <rect width={box.w} height={box.h} fill="var(--paper)" mask="url(#sd-mask)" />
       </svg>
-      <p ref={topRef} className="absolute inset-x-0 top-[18%] text-center font-display text-[32px] md:top-[17%] md:text-[clamp(36px,3.4vw,54px)]">
+      <p ref={topRef} className="absolute inset-x-0 top-[18%] text-center font-sans text-[32px] md:top-[17%] md:text-[clamp(36px,3.4vw,54px)]">
         Made slowly.
       </p>
-      <p ref={bottomRef} className="absolute inset-x-0 bottom-[17%] text-center font-display text-[32px] italic text-ink/70 md:text-[clamp(36px,3.4vw,54px)]">
+      <p ref={bottomRef} className="absolute inset-x-0 bottom-[17%] text-center font-sans text-[32px] italic text-ink/70 md:text-[clamp(36px,3.4vw,54px)]">
         Kept for years.
       </p>
 
       <div ref={shadeRef} className="absolute inset-0 bg-[linear-gradient(to_top,rgba(16,22,18,0.7),transparent_60%)] opacity-0 md:bg-[linear-gradient(to_right,rgba(16,22,18,0.55),rgba(16,22,18,0.1)_55%,transparent)]" />
       <div ref={capRef} className="absolute bottom-[12%] left-6 max-w-[420px] text-paper sm:left-10 md:top-[22%] md:bottom-auto">
-        <h2 className="font-display text-[44px] leading-[0.92] opacity-0 md:text-[clamp(52px,5vw,80px)]">
+        <h2 className="font-sans text-[44px] leading-[0.92] opacity-0 md:text-[clamp(52px,5vw,80px)]">
           Made slowly.
           <br />
           <em className="text-paper/80">Kept for years.</em>
@@ -134,7 +134,7 @@ export function MaskZoom({ piece }: { piece?: HomePiece }) {
         </p>
         {piece && (
           <Link href={piece.href} className="mt-6 inline-flex items-center gap-3 rounded-[9px] bg-paper px-4 py-2.5 text-[12px] text-ink opacity-0 transition hover:bg-white" data-testid="mask-piece">
-            {piece.short} in {piece.colour} · <span className="font-mono-home">{piece.priceLabel}</span>
+            {piece.short} in {piece.colour} · <span className="font-sans">{piece.priceLabel}</span>
             <span className="border-b border-ink">View</span>
           </Link>
         )}

@@ -38,7 +38,7 @@ export function Kpi({
     <div className="admin-card relative overflow-hidden p-5 sm:p-6" data-testid="admin-kpi">
       <span className={cn("absolute inset-y-0 left-0 w-[3px]", bar)} />
       <p className="admin-kicker">{label}</p>
-      <p className="mt-3 font-serif text-[28px] leading-none tracking-tight text-[color:var(--admin-ink)] sm:text-[32px]">{value}</p>
+      <p className="mt-3 whitespace-nowrap font-sans text-[22px] leading-none tracking-tight text-[color:var(--admin-ink)] tabular-nums sm:text-[26px] xl:text-[28px]">{value}</p>
       {hint && <p className="mt-2 text-[12px] text-[color:var(--admin-muted)]">{hint}</p>}
     </div>
   );
@@ -60,7 +60,7 @@ export function AdminSearch({ defaultValue, placeholder }: { defaultValue?: stri
 export function EmptyState({ title, body }: { title: string; body: string }) {
   return (
     <div className="px-6 py-16 text-center">
-      <p className="font-serif text-2xl text-[color:var(--admin-ink)]">{title}</p>
+      <p className="font-sans text-2xl text-[color:var(--admin-ink)]">{title}</p>
       <p className="mx-auto mt-2 max-w-md text-sm text-[color:var(--admin-muted)]">{body}</p>
     </div>
   );

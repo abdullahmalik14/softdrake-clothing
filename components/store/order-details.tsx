@@ -71,7 +71,7 @@ export function StatusTimeline({ order }: { order: OrderForView }) {
               {at && <p className="text-xs text-muted">{fmt(at)}</p>}
               {s === "SHIPPED" && done && (order.courier || order.trackingNumber) && (
                 <p className="mt-1 text-sm">
-                  {order.courier} {order.trackingNumber && <>· <span className="font-mono">{order.trackingNumber}</span></>}
+                  {order.courier} {order.trackingNumber && <>· <span className="font-sans">{order.trackingNumber}</span></>}
                   {order.trackingUrl && (
                     <a href={order.trackingUrl} target="_blank" rel="noreferrer" className="ml-2 underline">
                       Track with courier
@@ -92,7 +92,7 @@ export function OrderDetails({ order }: { order: OrderForView }) {
     <div className="grid gap-8 lg:grid-cols-[1fr_380px]">
       <div className="rounded-[2px] border border-line bg-cream p-6 sm:p-8">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h2 className="font-serif text-[28px] leading-none">Order status</h2>
+          <h2 className="font-sans text-[28px] leading-none">Order status</h2>
           <span className="text-sm text-muted">Placed {fmt(order.createdAt)}</span>
         </div>
         <div className="mt-6">

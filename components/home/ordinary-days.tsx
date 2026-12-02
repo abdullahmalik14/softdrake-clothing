@@ -44,7 +44,7 @@ export function OrdinaryDays({ pieces }: { pieces: HomePiece[] }) {
       <div ref={trackRef} className="flex h-full w-max items-center gap-[8vw] pl-6 pr-[8vw] will-change-transform sm:pl-10 md:gap-[4vw]">
         <div className="w-[78vw] shrink-0 md:w-[26vw]">
           <p className="mono-label text-[9px] text-ink/55">In the wild</p>
-          <h2 className="mt-4 font-display text-[48px] leading-[0.92] md:text-[clamp(52px,4.6vw,76px)]">
+          <h2 className="mt-4 font-sans text-[48px] leading-[0.92] md:text-[clamp(52px,4.6vw,76px)]">
             Clothes for
             <br />
             <em className="text-ink/60">the long week.</em>

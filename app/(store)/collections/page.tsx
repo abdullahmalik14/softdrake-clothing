@@ -36,7 +36,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/coll
           )}
         </nav>
         <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <SplitReveal key={title} text={title} className="font-serif text-[clamp(3rem,8vw,7.5rem)] leading-[0.92] lg:col-span-8" />
+          <SplitReveal key={title} text={title} className="font-sans text-[clamp(3rem,8vw,7.5rem)] leading-[0.92] lg:col-span-8" />
           <p className="max-w-md text-[15px] leading-relaxed text-muted lg:col-span-4 lg:justify-self-end">
             {current?.description || (q ? `Results for your search across the ${site.brand.shortName} collection.` : site.brand.description)}
           </p>
@@ -48,7 +48,7 @@ export default async function CollectionsPage({ searchParams }: PageProps<"/coll
       <div className="container-wide">
         {products.length === 0 ? (
           <div className="py-28 text-center">
-            <p className="font-serif text-4xl">Nothing matches yet.</p>
+            <p className="font-sans text-4xl">Nothing matches yet.</p>
             <p className="mt-3 text-muted">Try another category, size or search.</p>
             <Link href="/collections" className="mt-8 inline-block border-b border-ink pb-1 text-[12px] font-medium uppercase tracking-[0.16em]">Clear filters</Link>
           </div>
