@@ -72,6 +72,9 @@
   --ease-luxe: cubic-bezier(0.22, 1, 0.36, 1);
   --font-sans: var(--font-sans-face);
   --font-serif: var(--font-serif-face);
+  --font-display: var(--ff-display), var(--font-serif-face), serif;
+  --font-grotesk: var(--ff-grotesk), var(--font-sans-face), sans-serif;
+  --font-mono-home: var(--ff-mono), ui-monospace, monospace;
 }
 
 html {
@@ -166,4 +169,40 @@ em.font-serif,
   padding-inline: 1.25rem;
   @media (width >= 48rem) { padding-inline: 2.5rem; }
   @media (width >= 80rem) { padding-inline: 4rem; }
+}
+
+/* ── Home page (rail) ─────────────────────────────────────────── */
+.home-root {
+  font-family: var(--ff-grotesk), var(--font-sans-face), sans-serif;
+  background: var(--paper);
+  color: var(--ink);
+}
+.home-root .mono-label {
+  font-family: var(--ff-mono), ui-monospace, monospace;
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+.home-root .fade-up {
+  animation: home-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes home-fade-up {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.home-root .swing:hover .swing-body,
+.home-root .swing:focus-visible .swing-body {
+  animation: home-swing 1.6s cubic-bezier(0.3, 0.7, 0.4, 1);
+}
+@keyframes home-swing {
+  0% { transform: rotate(0deg); }
+  18% { transform: rotate(7deg); }
+  38% { transform: rotate(-4.5deg); }
+  58% { transform: rotate(2.4deg); }
+  78% { transform: rotate(-1deg); }
+  100% { transform: rotate(0deg); }
+}
+.home-root .face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }

@@ -22,7 +22,8 @@ type CartState = {
   items: CartItem[];
   open: boolean;
   setOpen: (open: boolean) => void;
-  add: (item: CartItem) => void;
+  /** Adds a line and opens the drawer unless `open` is false (e.g. while a fly-to-bag animation plays). */
+  add: (item: CartItem, opts?: { open?: boolean }) => void;
   setQty: (variantId: string, qty: number) => void;
   remove: (variantId: string) => void;
   clear: () => void;
@@ -34,18 +35,19 @@ export const useCart = create<CartState>()(
       items: [],
       open: false,
       setOpen: (open) => set({ open }),
-      add: (item) =>
+      add: (item, opts) =>
         set((s) => {
+          const open = opts?.open ?? true;
           const existing = s.items.find((i) => i.variantId === item.variantId);
           if (existing) {
             return {
-              open: true,
+              open: open || s.open,
               items: s.items.map((i) =>
                 i.variantId === item.variantId ? { ...i, quantity: Math.min(i.quantity + item.quantity, item.maxStock) } : i,
               ),
             };
           }
-          return { open: true, items: [...s.items, { ...item, quantity: Math.min(item.quantity, item.maxStock) }] };
+          return { open: open || s.open, items: [...s.items, { ...item, quantity: Math.min(item.quantity, item.maxStock) }] };
         }),
       setQty: (variantId, qty) =>
         set((s) => ({
