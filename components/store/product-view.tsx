@@ -6,7 +6,8 @@ import { Minus, Plus } from "lucide-react";
 import Link from "next/link";
 import { toast } from "sonner";
 import { formatPrice, site } from "@/lib/config";
-import { useCart } from "@/lib/cart-store";
+import { useFlyToBag } from "@/hooks/use-fly-to-bag";
+import { visibleSource } from "@/lib/fly-to-bag";
 import { ProductThumb } from "@/components/store/product-thumb";
 import { cn } from "@/lib/utils";
 
@@ -27,7 +28,7 @@ export type ProductViewData = {
 };
 
 export function ProductView({ p }: { p: ProductViewData }) {
-  const add = useCart((s) => s.add);
+  const { addWithFly, flying } = useFlyToBag();
   const colors = React.useMemo(() => {
     const map = new Map<string, string>();
     p.variants.forEach((v) => map.set(v.colorName, v.colorHex));
@@ -56,22 +57,24 @@ export function ProductView({ p }: { p: ProductViewData }) {
       toast.error("Please choose a size");
       return;
     }
-    if (variant.stock <= 0) return;
-    add({
-      variantId: variant.id,
-      productId: p.id,
-      slug: p.slug,
-      name: p.name,
-      size: variant.size,
-      colorName: variant.colorName,
-      colorHex: variant.colorHex,
-      price: p.price,
-      image: p.images[0] ?? null,
-      garment: p.garment,
-      quantity: qty,
-      maxStock: variant.stock,
-    });
-    toast.success(`${p.name} added to your bag`);
+    if (variant.stock <= 0 || flying) return;
+    void addWithFly(
+      {
+        variantId: variant.id,
+        productId: p.id,
+        slug: p.slug,
+        name: p.name,
+        size: variant.size,
+        colorName: variant.colorName,
+        colorHex: variant.colorHex,
+        price: p.price,
+        image: p.images[0] ?? null,
+        garment: p.garment,
+        quantity: qty,
+        maxStock: variant.stock,
+      },
+      visibleSource(),
+    );
   }
 
   const onSale = p.compareAtPrice != null && p.compareAtPrice > p.price;
@@ -114,7 +117,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
             }}
           >
             {slides.map((s, i) => (
-              <div key={s.key} className="w-full shrink-0 snap-center" style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}>
+              <div key={s.key} data-fly-source className="w-full shrink-0 snap-center" style={{ transform: s.rotate ? `rotate(${s.rotate}deg)` : undefined }}>
                 <ProductThumb image={s.image} garment={p.garment} color={hex} name={p.name} className="aspect-[4/5]" sizes="100vw" priority={i === 0} artClassName="p-[16%]" />
               </div>
             ))}
@@ -134,7 +137,7 @@ export function ProductView({ p }: { p: ProductViewData }) {
         </div>
         {/* desktop: one hero plus a compact thumb row — never a lone half-width tile */}
         <div className="hidden lg:block">
-          <div className="group overflow-hidden rounded-[2px]">
+          <div data-fly-source className="group overflow-hidden rounded-[2px]">
             <ProductThumb
               image={slides[active]?.image ?? null}
               garment={p.garment}
@@ -262,13 +265,13 @@ export function ProductView({ p }: { p: ProductViewData }) {
             </div>
             <button
               onClick={onAdd}
-              disabled={variant ? variant.stock <= 0 : false}
+              disabled={flying || (variant ? variant.stock <= 0 : false)}
               data-testid="add-to-cart"
               className="group relative h-14 flex-1 overflow-hidden rounded-[2px] bg-ink text-[15px] font-semibold text-paper disabled:opacity-50"
             >
               <span className="absolute inset-0 origin-left scale-x-0 bg-ink-deep transition-transform duration-700 ease-luxe group-hover:scale-x-100" />
               <span className="relative">
-                {variant && variant.stock <= 0 ? "Sold out" : `Add to bag — ${formatPrice(p.price * qty)}`}
+                {variant && variant.stock <= 0 ? "Sold out" : flying ? "Adding…" : `Add to bag — ${formatPrice(p.price * qty)}`}
               </span>
             </button>
           </div>
